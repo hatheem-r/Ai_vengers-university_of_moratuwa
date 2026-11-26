@@ -71,7 +71,7 @@ export function ComparePage() {
       auto_approve: false,
     });
     setActiveRunId(res.run_id);
-    navigate(`/run/${res.run_id}`);
+    navigate(`/details/run/${res.run_id}`);
   };
 
   const bundleOptions = useMemo(() => {
