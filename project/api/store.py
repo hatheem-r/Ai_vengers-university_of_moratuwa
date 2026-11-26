@@ -10,9 +10,11 @@ from __future__ import annotations
 import importlib
 import io
 import json
+import os
 import secrets
 import sys
 import threading
+import time
 import zipfile
 from pathlib import Path
 from typing import Any, Optional
@@ -79,6 +81,17 @@ def _results_root() -> Path:
         if candidate.is_dir():
             return candidate
     return REPO_ROOT / "results"
+
+
+def _load_spilled_payload(run_dir: Path, ref: str) -> Optional[dict[str, Any]]:
+    """Read a payload TraceWriter moved to payloads/<seq>.json (None if missing or unsafe)."""
+    path = (run_dir / ref).resolve()
+    if run_dir.resolve() not in path.parents or not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
 
 
 def _runs_root() -> Path:
@@ -398,7 +411,7 @@ class LiveStore:
                 auto_approve=req.auto_approve,
                 seed=req.seed,
             )
-            result = runner_mod.start_run(run_id, bundle_dir, config, lambda ev: self._on_trace_event(run_id, ev))
+            result = runner_mod.start_run(run_id, bundle_dir, config, self._trace_writer(runner_mod, run_id))
             self._apply_run_result(run_id, result)
         except Exception as exc:
             self._mark_failed(run_id, "internal", f"{type(exc).__name__}: {exc}")
@@ -478,7 +491,7 @@ class LiveStore:
             result = runner_mod.resume_run(
                 run_id,
                 dec_obj,
-                lambda ev: self._on_trace_event(run_id, ev),
+                self._trace_writer(runner_mod, run_id),
                 config=config,
             )
             self._apply_run_result(run_id, result)
@@ -486,20 +499,32 @@ class LiveStore:
             if decision != "approve":
                 self._mark_failed(run_id, "internal", f"{type(exc).__name__}: {exc}")
 
+    def _trace_writer(self, runner_mod: Any, run_id: str) -> Any:
+        """The `emit` callback for a run: core.tracing.TraceWriter on runs/<run_id>/.
+
+        TraceWriter is the only thing that writes trace.jsonl (same as the CLI and the
+        benchmark): it numbers `seq`, fills `cost_usd` on llm_call events from the price
+        table and moves large payloads to payloads/<seq>.json. The store only listens to
+        the finished events to update meta.json for the progress view."""
+        tracing_mod = importlib.import_module(f"{runner_mod.__package__}.tracing")
+
+        def listener(ev: Any) -> None:
+            # A progress-view update must never fail the run itself.
+            try:
+                self._on_trace_event(run_id, ev)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[api] meta update failed for {run_id}: {type(exc).__name__}: {exc}", file=sys.stderr)
+
+        return tracing_mod.TraceWriter(_runs_root() / run_id, listeners=[listener])
+
     def _on_trace_event(self, run_id: str, event: Any) -> None:
+        """Listener on the run's TraceWriter: update meta.json (the event is already written)."""
         run_dir = _runs_root() / run_id
-        trace_path = run_dir / "trace.jsonl"
         raw = event.model_dump(mode="json") if hasattr(event, "model_dump") else dict(event)
+        if raw.get("payload") is None and raw.get("payload_ref"):
+            raw["payload"] = _load_spilled_payload(run_dir, raw["payload_ref"])
 
         with self._lock:
-            existing_lines = (
-                trace_path.read_text(encoding="utf-8").splitlines() if trace_path.is_file() else []
-            )
-            seq = len(existing_lines) + 1
-            raw["seq"] = seq
-            with trace_path.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(raw) + "\n")
-
             meta = self._read_meta(run_id)
             ev_type = raw.get("type")
             agent = raw.get("agent")
@@ -665,12 +690,18 @@ class LiveStore:
         if not trace_path.is_file():
             return []
         events: list[dict[str, Any]] = []
+        run_dir = trace_path.parent
         for line in trace_path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if not line:
                 continue
-            ev = json.loads(line)
+            try:
+                ev = json.loads(line)
+            except json.JSONDecodeError:
+                continue  # the last line is still being written; the next poll gets it
             if int(ev.get("seq", 0)) > after_seq:
+                if ev.get("payload") is None and ev.get("payload_ref"):
+                    ev["payload"] = _load_spilled_payload(run_dir, ev["payload_ref"])
                 events.append(ev)
         return events
 
@@ -750,12 +781,26 @@ class LiveStore:
         return json.loads(meta_file.read_text(encoding="utf-8"))
 
     def _write_meta(self, run_id: str, meta: dict[str, Any]) -> None:
+        """Write meta.json atomically, so a status poll never reads a half-written file."""
         meta_file = _runs_root() / run_id / "meta.json"
-        meta_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        tmp = meta_file.with_name(f"meta.json.{threading.get_ident()}.tmp")
+        tmp.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        for attempt in range(10):
+            try:
+                os.replace(tmp, meta_file)
+                return
+            except PermissionError:  # Windows: a reader has the file open; retry briefly
+                if attempt == 9:
+                    raise
+                time.sleep(0.02)
 
+    # The backends import `core.*` with project/ on sys.path (multi_agent.graph, baseline.agent).
+    # Import the runner and schemas under the same names: `project.core.*` would be a second copy
+    # of every class, and the runner's isinstance(result, RunResult) check would fail every run.
     @staticmethod
     def _import_runner() -> Any:
-        for mod_name in ("project.core.runner", "core.runner"):
+        _ensure_project_on_path()
+        for mod_name in ("core.runner", "project.core.runner"):
             try:
                 return importlib.import_module(mod_name)
             except ImportError:
@@ -764,7 +809,8 @@ class LiveStore:
 
     @staticmethod
     def _import_schemas() -> Any:
-        for mod_name in ("project.core.schemas", "core.schemas"):
+        _ensure_project_on_path()
+        for mod_name in ("core.schemas", "project.core.schemas"):
             try:
                 return importlib.import_module(mod_name)
             except ImportError:
