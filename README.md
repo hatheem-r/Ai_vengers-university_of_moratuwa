@@ -87,8 +87,28 @@ $env:MOCK="0"; uvicorn project.api.app:app --reload --port 8000
 ### CLI Entry Point
 
 ```bash
-python project/main.py --input path/to/document/bundle
+cd project
+uv run python main.py data/bundles/dev_A_S1_clean --approve                 # multi-agent (Haiku/Sonnet mix)
+uv run python main.py data/bundles/dev_A_S1_clean --approve --mode baseline # single agent
+uv run python main.py data/bundles/dev_A_S1_clean --approve --fake          # fake models, no API key
 ```
+
+Each run is saved in `project/runs/<run_id>/` (trace, plans, `meta.json` with tokens, cost and time).
+
+### Score and benchmark
+
+```bash
+# score one recorded run against its bundle's answer key (writes score.json in the run folder)
+uv run python -c "from evaluation.plan_scoring import score_run_dir; print(score_run_dir('project/runs/<run_id>', 'project/data/bundles/dev_A_S1_clean')['pqs'])"
+
+uv run python -m evaluation.benchmark --fake --bundles dev                        # free dry run
+uv run python -m evaluation.benchmark --bundles dev --repeats 1 --yes             # small real slice
+uv run python -m evaluation.benchmark --bundles test,scale --yes                  # full benchmark
+```
+
+The benchmark writes `results/<eval_id>/` (summary.json, runs.csv, charts), which the UI's
+Evaluation page shows. See `evaluation/benchmark.py` and `evaluation/plan_scoring.py` for the
+scoring rules.
 
 ### API Contract Tests
 

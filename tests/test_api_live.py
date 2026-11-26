@@ -73,6 +73,14 @@ def test_fake_multi_agent_run_is_traced_by_trace_writer(client: TestClient) -> N
         assert [e["seq"] for e in events_after] == list(range(1, len(events_after) + 1))
         assert len(events_after) > len(events)  # resume appended, numbering continued
         assert _wait(client, run_id, {"completed"})["status"] == "completed"
+
+        res = client.get(f"/api/v1/runs/{run_id}/score")  # evaluation.plan_scoring on the run folder
+        assert res.status_code == 200, res.text
+        score = res.json()
+        assert score["run_id"] == run_id and score["bundle_id"] == BUNDLE
+        assert score["metrics"]["q1_extraction_f1"] == pytest.approx(1.0)  # Intake extractions from the trace
+        assert 0 <= score["pqs"] <= 100 and isinstance(score["passed"], bool)
+        assert (store_mod._runs_root() / run_id / "score.json").is_file()
     finally:
         fakes.uninstall()
 
@@ -109,3 +117,19 @@ def test_cost_is_filled_and_spilled_payloads_are_served(client: TestClient,
     assert verdict["payload_ref"] == f"payloads/{verdict['seq']}.json"  # spilled by TraceWriter
     assert verdict["payload"]["verdict"] == "revise"                   # served inline again
     assert meta["revisions"]["checker"] == 1
+
+
+def test_latest_evaluation_is_the_newest_measured_one(client: TestClient, tmp_path: Path,
+                                                      monkeypatch: pytest.MonkeyPatch) -> None:
+    root = tmp_path / "results"
+    for eval_id, created, mock in (("eval_old", "2026-11-27T10:00:00+00:00", False),
+                                   ("eval_new", "2026-11-28T10:00:00+00:00", False),
+                                   ("fake_newest", "2026-11-29T10:00:00+00:00", True)):
+        (root / eval_id).mkdir(parents=True)
+        (root / eval_id / "summary.json").write_text(json.dumps(
+            {"eval_id": eval_id, "created_at": created, "status": "complete", "is_mock": mock, "runs": []}))
+    monkeypatch.setattr(store_mod, "_results_root", lambda: root)
+    listed = client.get("/api/v1/evaluations").json()
+    listed = listed["evaluations"] if isinstance(listed, dict) else listed
+    assert [e["eval_id"] for e in listed] == ["fake_newest", "eval_new", "eval_old"]
+    assert client.get("/api/v1/evaluations/latest").json()["eval_id"] == "eval_new"

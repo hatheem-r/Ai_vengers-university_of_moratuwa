@@ -37,9 +37,19 @@ const SCENARIO_LABELS: Record<string, string> = {
   S9: "S9 Compliance",
 };
 
+// Real reports can hold nulls (no runs for a metric yet, no human sessions yet).
+function fmt(value: number | null | undefined, digits: number): string {
+  return value === null || value === undefined ? "—" : value.toFixed(digits);
+}
+
+function pct(value: number | null | undefined): string {
+  return value === null || value === undefined ? "—" : `${(value * 100).toFixed(0)}%`;
+}
+
 export function EvaluationPage() {
   const evalQuery = useEvaluationSummary("latest");
   const summary = evalQuery.data;
+  const humanSummary = summary?.human.summary ?? null;
 
   const scenarioChartData = useMemo(() => {
     if (!summary) return [];
@@ -49,7 +59,7 @@ export function EvaluationPage() {
         scenario: SCENARIO_LABELS[sc] || sc,
       };
       for (const item of summary.by_scenario) {
-        if (item.scenario === sc) {
+        if (item.scenario === sc && item.pqs_mean !== null) {
           row[item.system_id] = item.pqs_mean;
         }
       }
@@ -63,8 +73,8 @@ export function EvaluationPage() {
       const row: Record<string, string | number> = { mess_level: lvl.toUpperCase() };
       for (const item of summary.by_mess_level) {
         if (item.mess_level === lvl) {
-          row[item.system_id] = item.pqs_mean;
-          row[`${item.system_id}_q1`] = Math.round(item.q1 * 100);
+          if (item.pqs_mean !== null) row[item.system_id] = item.pqs_mean;
+          if (item.q1 !== null) row[`${item.system_id}_q1`] = Math.round(item.q1 * 100);
         }
       }
       return row;
@@ -79,7 +89,7 @@ export function EvaluationPage() {
         if (item.n_orders === orders) {
           row[`${item.system_id}_latency`] = item.latency_median_s;
           row[`${item.system_id}_cost`] = item.cost_mean_usd;
-          row[`${item.system_id}_tokens`] = Math.round(item.tokens_mean / 1000);
+          row[`${item.system_id}_tokens`] = Math.round((item.tokens_mean ?? 0) / 1000);
         }
       }
       return row;
@@ -185,25 +195,26 @@ export function EvaluationPage() {
                     </td>
                     <td className="py-3 px-4 text-right">{row.n_runs}</td>
                     <td className="py-3 px-4 text-right font-semibold text-ink">
-                      {row.pqs_mean.toFixed(1)}{" "}
-                      <span className="text-muted font-normal">±{row.pqs_std.toFixed(1)}</span>
+                      {fmt(row.pqs_mean, 1)}{" "}
+                      <span className="text-muted font-normal">±{fmt(row.pqs_std, 1)}</span>
                     </td>
                     <td className="py-3 px-4 text-right">
                       <Badge tone={row.pass_rate >= 0.8 ? "nominal" : "warning"} mono>
                         {(row.pass_rate * 100).toFixed(1)}%
                       </Badge>
                     </td>
-                    <td className="py-3 px-4 text-right">{(row.metrics.q7 * 100).toFixed(0)}%</td>
-                    <td className="py-3 px-4 text-right">{formatDuration(row.latency_median_s)}</td>
-                    <td className="py-3 px-4 text-right">{formatTokens(row.tokens_mean)}</td>
+                    <td className="py-3 px-4 text-right">{pct(row.metrics.q7)}</td>
+                    <td className="py-3 px-4 text-right">{formatDuration(row.latency_median_s ?? 0)}</td>
+                    <td className="py-3 px-4 text-right">{formatTokens(row.tokens_mean ?? 0)}</td>
                     <td className="py-3 px-4 text-right font-semibold">
-                      {formatUsd(row.cost_mean_usd)}
+                      {formatUsd(row.cost_mean_usd ?? 0)}
                     </td>
                   </tr>
                 );
               })}
 
-              {/* Human Baseline Summary Row */}
+              {/* Human Baseline Summary Row (only once human sessions are scored) */}
+              {humanSummary && (
               <tr className="bg-subtle/25">
                 <td className="py-3 px-4 font-sans">
                   <div className="font-semibold text-ink">H (Human Baseline)</div>
@@ -214,22 +225,23 @@ export function EvaluationPage() {
                 </td>
                 <td className="py-3 px-4 text-right">{summary.human.results.length}</td>
                 <td className="py-3 px-4 text-right font-semibold">
-                  {summary.human.summary.pqs_mean.toFixed(1)}
+                  {fmt(humanSummary?.pqs_mean, 1)}
                 </td>
                 <td className="py-3 px-4 text-right text-muted">—</td>
                 <td className="py-3 px-4 text-right text-muted">—</td>
                 <td className="py-3 px-4 text-right">
-                  {summary.human.summary.minutes_mean.toFixed(1)} min
+                  {fmt(humanSummary?.minutes_mean, 1)} min
                 </td>
                 <td className="py-3 px-4 text-right text-muted">0</td>
                 <td className="py-3 px-4 text-right text-muted">
-                  {summary.human.hourly_rate_lkr
+                  {summary.human.hourly_rate_lkr && humanSummary?.minutes_mean != null
                     ? `LKR ${Math.round(
-                        (summary.human.summary.minutes_mean / 60) * summary.human.hourly_rate_lkr
+                        (humanSummary.minutes_mean / 60) * summary.human.hourly_rate_lkr
                       )}`
                     : "—"}
                 </td>
               </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -246,8 +258,12 @@ export function EvaluationPage() {
               <span className="font-mono text-xs font-semibold">
                 {pair.a} vs. {pair.b}
               </span>
-              <Badge tone={pair.mean_pqs_diff >= 0 ? "nominal" : "warning"} mono>
-                {pair.mean_pqs_diff >= 0 ? `+${pair.mean_pqs_diff.toFixed(1)}` : pair.mean_pqs_diff.toFixed(1)}{" "}
+              <Badge tone={(pair.mean_pqs_diff ?? 0) >= 0 ? "nominal" : "warning"} mono>
+                {pair.mean_pqs_diff === null
+                  ? "n/a"
+                  : pair.mean_pqs_diff >= 0
+                    ? `+${pair.mean_pqs_diff.toFixed(1)}`
+                    : pair.mean_pqs_diff.toFixed(1)}{" "}
                 PQS
               </Badge>
             </div>
@@ -409,8 +425,8 @@ export function EvaluationPage() {
                     <td className="py-2 px-3">{h.participant}</td>
                     <td className="py-2 px-3 font-semibold">{h.bundle_id}</td>
                     <td className="py-2 px-3 text-right">{h.pqs.toFixed(1)}</td>
-                    <td className="py-2 px-3 text-right">{h.minutes.toFixed(1)} min</td>
-                    <td className="py-2 px-3 text-right">{h.cost_lkr.toFixed(0)}</td>
+                    <td className="py-2 px-3 text-right">{fmt(h.minutes, 1)} min</td>
+                    <td className="py-2 px-3 text-right">{fmt(h.cost_lkr, 0)}</td>
                   </tr>
                 ))}
               </tbody>

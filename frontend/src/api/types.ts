@@ -383,24 +383,25 @@ export interface EvaluationSummary {
   overall: Array<{
     system_id: SystemId;
     n_runs: number;
-    pqs_mean: number;
-    pqs_std: number;
+    pqs_mean: number | null;
+    pqs_std: number | null;
     pass_rate: number;
     run_success_rate: number;
-    latency_median_s: number;
-    latency_max_s: number;
-    cost_mean_usd: number;
-    tokens_mean: number;
+    latency_median_s: number | null;
+    latency_max_s: number | null;
+    cost_mean_usd: number | null;
+    tokens_mean: number | null;
+    // A metric is missing when no run of the system has it (e.g. q1 for the single agent).
     metrics: {
-      q1: number;
-      q2: number;
-      q3: number;
-      q3_recall: number;
-      q4: number;
-      q5: number;
-      q6: number;
-      q7: number;
-      false_flags_mean: number;
+      q1?: number;
+      q2?: number;
+      q3?: number;
+      q3_recall?: number;
+      q4?: number;
+      q5?: number;
+      q6?: number;
+      q7?: number;
+      false_flags_mean?: number;
     };
   }>;
   by_scenario: Array<{
@@ -414,14 +415,14 @@ export interface EvaluationSummary {
     system_id: SystemId;
     mess_level: MessLevel;
     n_runs: number;
-    pqs_mean: number;
-    q1: number;
+    pqs_mean: number | null;
+    q1: number | null;
   }>;
   paired: Array<{
     a: SystemId;
     b: SystemId;
     n_bundles: number;
-    mean_pqs_diff: number;
+    mean_pqs_diff: number | null;
     wins: number;
     ties: number;
     losses: number;
@@ -445,13 +446,13 @@ export interface EvaluationSummary {
       participant: string;
       bundle_id: string;
       pqs: number;
-      minutes: number;
-      cost_lkr: number;
+      minutes: number | null;
+      cost_lkr: number | null;
     }>;
     summary: {
-      pqs_mean: number;
-      minutes_mean: number;
-    };
+      pqs_mean: number | null;
+      minutes_mean: number | null;
+    } | null; // null until human baseline sessions are scored
   };
   runs: Array<{
     run_id: string;

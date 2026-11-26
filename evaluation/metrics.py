@@ -198,21 +198,28 @@ def schedule_feasibility_score(violations: object) -> float:
     return max(0.0, 1.0 - 0.25 * len(_records("schedule violations", violations)))
 
 
-def _working_day_distance(left: date, right: date, holidays: set[date]) -> int:
+def _working_day_distance(left: date, right: date, holidays: set[date],
+                          rest_weekdays: frozenset[int] = frozenset({5, 6})) -> int:
     if left == right:
         return 0
     start, end = sorted((left, right))
     distance = sum(
         1
         for offset in range(1, (end - start).days + 1)
-        if (candidate := date.fromordinal(start.toordinal() + offset)).weekday() < 5 and candidate not in holidays
+        if (candidate := date.fromordinal(start.toordinal() + offset)).weekday() not in rest_weekdays
+        and candidate not in holidays
     )
     return distance
 
 
-def due_date_accuracy(predicted: object, expected: object, *, holidays: Sequence[object] = ()) -> dict[str, float]:
-    """Q6: mean of finish-date accuracy (±1 working day) and late-status F1."""
+def due_date_accuracy(predicted: object, expected: object, *, holidays: Sequence[object] = (),
+                      rest_weekdays: Sequence[int] = (5, 6)) -> dict[str, float]:
+    """Q6: mean of finish-date accuracy (±1 working day) and late-status F1.
+
+    ``rest_weekdays`` are the factory's days off (Monday = 0). The default is Saturday and
+    Sunday; the generated factories work Monday to Saturday, so their adapter passes (6,)."""
     holiday_dates = {_date("holiday", value) for value in holidays}
+    rest = frozenset(int(day) for day in rest_weekdays)
     actual_records = _records("predicted work orders", predicted)
     truth_records = _records("expected work orders", expected)
     actual = {record.get("wo_id"): record for record in actual_records}
@@ -227,7 +234,7 @@ def due_date_accuracy(predicted: object, expected: object, *, holidays: Sequence
             predicted_order = actual.get(wo_id)
             if predicted_order is None or "planned_finish" not in predicted_order or "planned_finish" not in expected_order:
                 continue
-            if _working_day_distance(_date("planned_finish", predicted_order["planned_finish"]), _date("planned_finish", expected_order["planned_finish"]), holiday_dates) <= 1:
+            if _working_day_distance(_date("planned_finish", predicted_order["planned_finish"]), _date("planned_finish", expected_order["planned_finish"]), holiday_dates, rest) <= 1:
                 correct += 1
         finish_accuracy = correct / len(truth)
     predicted_late = {wo_id for wo_id, record in actual.items() if record.get("is_late") is True}
@@ -297,6 +304,8 @@ def flag_scores(predicted: object, expected: object) -> dict[str, Any]:
     recall = len(matched_expected) / len(required) if required else (1.0 if len(actual) == len(used) else 0.0)
     false_flags = len(actual) - len(used)
     return {
+        "missed_indices": [index for index in required if index not in matched_expected],
+        "false_flag_indices": [index for index in range(len(actual)) if index not in used],
         "recall": recall,
         "matched": len(matched_expected),
         "missed": len(required) - len(matched_expected),

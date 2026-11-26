@@ -714,14 +714,15 @@ class LiveStore:
         meta = self._read_meta(run_id)
         if not meta.get("has_answer_key"):
             raise ApiError(404, "no_answer_key", f"Bundle '{meta['bundle_id']}' has no answer key.")
-        plan_resp = self.get_plan(run_id)
+        plan_resp = self.get_plan(run_id)  # 404/409 when there is no plan yet
         bundle_dir, _ = self._resolve_bundle_dir(meta["bundle_id"])
         _ensure_project_on_path()
         try:
-            score_mod = importlib.import_module("evaluation.score")
-            result = score_mod.score_run(plan_resp["plan"], bundle_dir)
-            out = result.model_dump(mode="json") if hasattr(result, "model_dump") else dict(result)
-            out.setdefault("run_id", run_id)
+            # scores the latest plan with the run's Intake extractions (Q1) and status, and
+            # writes runs/<run_id>/score.json (evaluation/plan_scoring.py)
+            scoring = importlib.import_module("evaluation.plan_scoring")
+            out = dict(scoring.score_run_dir(_runs_root() / run_id, bundle_dir))
+            out["run_id"] = run_id
             out.setdefault("bundle_id", meta["bundle_id"])
             out.setdefault("plan_version", plan_resp["plan_version"])
             return out
@@ -752,6 +753,7 @@ class LiveStore:
                 )
             except Exception:
                 continue
+        evals.sort(key=lambda e: str(e.get("created_at") or ""), reverse=True)  # newest first
         return evals
 
     def get_evaluation(self, eval_id: str) -> dict[str, Any]:
@@ -760,7 +762,9 @@ class LiveStore:
             evals = self.list_evaluations()
             if not evals:
                 raise ApiError(404, "not_found", "No benchmark evaluation results found yet.")
-            eval_id = evals[0]["eval_id"]
+            # newest measured result; a fake dry run (is_mock) only when nothing measured exists
+            measured = [e for e in evals if not e["is_mock"]]
+            eval_id = (measured or evals)[0]["eval_id"]
 
         if "/" in eval_id or "\\" in eval_id or ".." in eval_id:
             raise ApiError(404, "not_found", f"Evaluation '{eval_id}' not found.")

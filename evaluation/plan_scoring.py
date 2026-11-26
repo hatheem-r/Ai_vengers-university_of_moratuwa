@@ -1,0 +1,367 @@
+"""Score one run's plan against its bundle's answer key (API.md 4.10, PQS Q1-Q9).
+
+This is the adapter between the real formats and the pure metric functions:
+
+    plan (WorkOrderPlan JSON)  +  bundle/answer_key.json, extraction_key.json, state.json
+        -> Q1-Q9, PQS, pass/fail, schedule violations, missed and false flags
+
+``score_run(plan, bundle_dir, extractions=...)`` scores a plan. ``score_run_dir(run_dir,
+bundle_dir)`` scores a recorded run folder (latest plan, Intake extractions from the trace,
+run status and budget from meta.json) and is what the API and the benchmark call.
+
+Scoring choices (also in the report's limitations):
+
+- **Two PQS values.** ``pqs`` leaves Q1 out (total weight 80) and is the score every system
+  is compared and passed on, because the single-agent baseline produces no separate
+  extraction. ``pqs_with_q1`` uses all of Q1-Q7 (weight 95) and exists only when the run
+  saved Intake extractions (multi-agent). ``metrics.q1_extraction_f1`` is None otherwise.
+- **Work orders are matched by content**, not by ID: customer PO + item code (+ variant colour,
+  then quantity). A plan that numbers its work orders differently is not penalised. The
+  predicted IDs are renamed to the key's IDs before Q6 and the schedule check.
+- **Quantities** are compared after the answer key's rounding rule: whole units for
+  countable UoMs (pcs, cone, set, box, roll), 0.01 otherwise.
+- **Q5 feasibility** re-checks the plan's operations with ``feasibility.evaluate_schedule``:
+  one resource per work centre, down work centres (state.json ``downtime``) and material
+  readiness. Material is ready on the date the reference solver computes for each work order
+  (free stock, then open POs by ETA, with the real delayed ETAs). Shift hours and rest days
+  are not checked, because a plan's operation is one interval that pauses overnight.
+- **Better than the key is not penalised (Q6).** When the schedule has no hard violation, a
+  work order that finishes earlier than the key's and on or before its due date counts as
+  correct, and as not late. The answer key comes from a simple greedy solver, so a good plan
+  can beat it.
+- **Working days** for Q6 are Monday to Saturday minus the generator's public holidays.
+"""
+from __future__ import annotations
+
+import json
+import math
+from collections.abc import Mapping, Sequence
+from datetime import date, datetime, time
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+from evaluation._core import ensure_project_on_path, schemas, tracing
+from evaluation.feasibility import evaluate_schedule
+from evaluation.metrics import (due_date_accuracy, field_level_f1, flag_scores,
+                                material_requirements_accuracy, schedule_feasibility_score,
+                                shortage_scores, suggested_po_coverage)
+from evaluation.score import calculate_pqs, determine_pass
+
+COUNTABLE_UOMS = {"pcs", "cone", "set", "box", "roll"}
+UNIT_CONVERSIONS: dict[str, tuple[str, float]] = {
+    "g": ("kg", 0.001), "kg": ("kg", 1.0),
+    "mm": ("m", 0.001), "cm": ("m", 0.01), "m": ("m", 1.0),
+}
+REST_WEEKDAYS = (6,)  # Sunday; the generated factories work Monday to Saturday
+Q1 = "q1_extraction_f1"
+
+
+# --- bundle data ---------------------------------------------------------------------------
+
+def _read_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _generator():
+    ensure_project_on_path()
+    from data.generator import common, solver
+    from data.generator.masters import MASTERS
+    return common, solver, MASTERS
+
+
+@lru_cache(maxsize=64)
+def _reference(bundle_dir: str) -> dict[str, Any]:
+    """What the scorer needs from a bundle, read once per bundle."""
+    bundle = Path(bundle_dir)
+    key = _read_json(bundle / "answer_key.json")
+    state = _read_json(bundle / "state.json")
+    extraction_key_path = bundle / "extraction_key.json"
+    extraction_key = _read_json(extraction_key_path) if extraction_key_path.is_file() else None
+    common, solver, masters = _generator()
+    ready = solver.solve(state, masters[state["profile"]])["ready"]
+    return {
+        "key": key,
+        "state": state,
+        "extraction_key": extraction_key,
+        "material_ready": ready,  # key WO id -> ISO date
+        "holidays": sorted(d.isoformat() for d in common.HOLIDAYS),
+    }
+
+
+# --- normalisation -------------------------------------------------------------------------
+
+def _round_qty(value: Any, uom: Any) -> Any:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return value
+    if uom in COUNTABLE_UOMS:
+        return float(math.ceil(round(value, 6)))
+    return round(float(value), 2)
+
+
+def _rounded(records: Sequence[Mapping[str, Any]], *fields: str) -> list[dict[str, Any]]:
+    out = []
+    for record in records:
+        record = dict(record)
+        for field in fields:
+            if field in record:
+                record[field] = _round_qty(record[field], record.get("uom"))
+        out.append(record)
+    return out
+
+
+def _colour(work_order: Mapping[str, Any]) -> Any:
+    variant = work_order.get("variant") or {}
+    return variant.get("colour") if isinstance(variant, Mapping) else None
+
+
+def match_work_orders(predicted: Sequence[Mapping[str, Any]],
+                      expected: Sequence[Mapping[str, Any]]) -> dict[str, str]:
+    """Predicted wo_id -> key wo_id, matched on customer PO and item code, then variant
+    colour, then the closest quantity. Each key work order is used at most once."""
+    unused = list(expected)
+    mapping: dict[str, str] = {}
+    for wo in predicted:
+        candidates = [k for k in unused
+                      if k.get("customer_po") == wo.get("customer_po") and k.get("item_code") == wo.get("item_code")]
+        if not candidates:
+            continue
+        same_colour = [k for k in candidates if _colour(k) == _colour(wo)]
+        pool = same_colour or candidates
+        best = min(pool, key=lambda k: abs(float(k.get("qty") or 0) - float(wo.get("qty") or 0)))
+        mapping[wo["wo_id"]] = best["wo_id"]
+        unused.remove(best)
+    return mapping
+
+
+def _comparable_extraction(document: Mapping[str, Any]) -> dict[str, Any] | None:
+    from evaluation.model_eval.intake_adapter import comparable
+    try:
+        return comparable(document)
+    except Exception:  # an extraction that no longer parses scores zero fields
+        return None
+
+
+def _extraction_map(documents: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for doc in documents:
+        name = doc.get("document")
+        value = _comparable_extraction(doc)
+        if name and value is not None:
+            out[str(name)] = value
+    return out
+
+
+# --- schedule ------------------------------------------------------------------------------
+
+def _start_of_day(iso_day: str) -> str:
+    return datetime.combine(date.fromisoformat(iso_day), time(0, 0), schemas.FACTORY_TZ).isoformat()
+
+
+def _downtime_windows(state: Mapping[str, Any]) -> dict[str, list[dict[str, str]]]:
+    windows: dict[str, list[dict[str, str]]] = {}
+    for item in state.get("downtime") or []:
+        start = date.fromisoformat(str(item["start"]))
+        end = date.fromisoformat(str(item["end"]))  # inclusive
+        windows.setdefault(item["wc"], []).append({
+            "start": datetime.combine(start, time(0, 0), schemas.FACTORY_TZ).isoformat(),
+            "end": datetime.combine(date.fromordinal(end.toordinal() + 1), time(0, 0), schemas.FACTORY_TZ).isoformat(),
+        })
+    return windows
+
+
+def _operations(work_orders: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    return [{"work_order_id": wo["wo_id"], "machine_id": op["machine_id"], "start": op["start"],
+             "end": op["end"], "operation_id": f"{wo['wo_id']}/{op.get('seq')}"}
+            for wo in work_orders for op in wo.get("operations") or []]
+
+
+def _describe_violation(v: Mapping[str, Any]) -> str:
+    kind = v.get("type", "violation")
+    if kind == "validation_error":
+        return f"validation_error: {v.get('field')}: {v.get('message')}"
+    wos = ", ".join(v.get("work_order_ids") or [])
+    ts = v.get("timestamps") or {}
+    when = f"{ts.get('start', '?')} to {ts.get('end', '?')}"
+    extra = ""
+    if kind == "material_unavailable":
+        extra = f"; material ready {ts.get('material_ready_at')}"
+    elif kind == "downtime_overlap":
+        extra = f"; down {ts.get('downtime_start')} to {ts.get('downtime_end')}"
+    return f"{kind} on {v.get('machine_id')}: {wos} {when}{extra}"
+
+
+def _is_on_time(work_order: Mapping[str, Any]) -> bool:
+    finish = str(work_order.get("planned_finish", ""))[:10]
+    return bool(finish) and finish <= str(work_order.get("due_date", ""))[:10]
+
+
+# --- scoring -------------------------------------------------------------------------------
+
+def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mapping[str, Any]] | None = None,
+              run_success: bool = True, within_budget: bool = True) -> dict[str, Any]:
+    """Score one plan (WorkOrderPlan or its JSON) against ``bundle_dir``'s answer key.
+
+    ``extractions`` are the Intake documents of the run (None when the system has no Intake
+    step, e.g. the baseline): Q1 and ``pqs_with_q1`` are then None."""
+    bundle_dir = Path(bundle_dir)
+    if not (bundle_dir / "answer_key.json").is_file():
+        raise FileNotFoundError(f"{bundle_dir.name} has no answer_key.json")
+    ref = _reference(str(bundle_dir.resolve()))
+    key = ref["key"]
+
+    schema_valid = True
+    schema_error = None
+    if isinstance(plan, schemas.WorkOrderPlan):
+        plan_json = plan.model_dump(mode="json")
+    else:
+        plan_json = json.loads(json.dumps(plan, default=str))
+        try:
+            plan_json = schemas.WorkOrderPlan.model_validate(plan_json).model_dump(mode="json")
+        except ValueError as exc:
+            schema_valid = False
+            schema_error = str(exc).splitlines()[0]
+
+    # Work orders: rename predicted IDs to the key's, so Q6 and the schedule check line up.
+    mapping = match_work_orders(plan_json.get("work_orders") or [], key["work_orders"])
+    predicted_wos = []
+    for wo in plan_json.get("work_orders") or []:
+        wo = dict(wo)
+        wo["wo_id"] = mapping.get(wo["wo_id"], f"unmatched:{wo['wo_id']}")
+        predicted_wos.append(wo)
+
+    material_ready = {wo_id: _start_of_day(day) for wo_id, day in ref["material_ready"].items()}
+    raw_violations = evaluate_schedule(_operations(predicted_wos),
+                                       downtime=_downtime_windows(ref["state"]),
+                                       material_ready=material_ready)
+    hard_violations = [v for v in raw_violations if v.get("type") != "validation_error"] or raw_violations
+
+    # Q6 with "better than the key" credit, only for a schedule without hard violations.
+    expected_wos = [dict(wo) for wo in key["work_orders"]]
+    better_than_key = []
+    if not raw_violations:
+        by_id = {wo["wo_id"]: wo for wo in predicted_wos}
+        for exp in expected_wos:
+            got = by_id.get(exp["wo_id"])
+            if got and _is_on_time(got) and str(got["planned_finish"])[:10] < str(exp["planned_finish"])[:10]:
+                exp["planned_finish"] = got["planned_finish"]
+                exp["is_late"] = False
+                better_than_key.append(exp["wo_id"])
+
+    q2 = material_requirements_accuracy(_rounded(plan_json.get("material_requirements") or [], "required_qty"),
+                                        _rounded(key["material_requirements"], "required_qty"),
+                                        unit_conversions=UNIT_CONVERSIONS)
+    q3 = shortage_scores(_rounded(plan_json.get("shortages") or [], "shortfall_qty"),
+                         _rounded(key["shortages"], "shortfall_qty"), unit_conversions=UNIT_CONVERSIONS)
+    q4 = suggested_po_coverage(_rounded(plan_json.get("suggested_pos") or [], "qty"),
+                               _rounded(key["shortages"], "shortfall_qty"), unit_conversions=UNIT_CONVERSIONS)
+    q5 = schedule_feasibility_score(hard_violations)
+    q6 = due_date_accuracy(predicted_wos, expected_wos, holidays=ref["holidays"], rest_weekdays=REST_WEEKDAYS)
+    predicted_flags = plan_json.get("flags") or []
+    flags = flag_scores(predicted_flags, key["flags"])
+
+    q1 = None
+    if extractions is not None and ref["extraction_key"] is not None:
+        q1 = field_level_f1(_extraction_map(extractions),
+                            _extraction_map(ref["extraction_key"]["documents"]))["f1"]
+
+    metrics: dict[str, Any] = {
+        Q1: q1,
+        "q2_material_reqs": q2,
+        "q3_shortage_f1": q3["f1"],
+        "q3_shortage_recall": q3["recall"],
+        "q4_suggested_pos": q4,
+        "q5_schedule_feasibility": q5,
+        "q6_due_dates": q6["score"],
+        "q7_flag_recall": flags["recall"],
+        "q8_false_flags": flags["false_flags"],
+        "q8_penalty": -min(2 * flags["false_flags"], 10),
+        "q9_gate_triggered": flags["q9_gate_triggered"],
+    }
+    if not schema_valid:  # nothing in an invalid plan can be trusted
+        for name in ("q2_material_reqs", "q3_shortage_f1", "q3_shortage_recall", "q4_suggested_pos",
+                     "q5_schedule_feasibility", "q6_due_dates", "q7_flag_recall"):
+            metrics[name] = 0.0
+    pqs = calculate_pqs(metrics, false_flags=flags["false_flags"], exclude=(Q1,))
+    pqs_with_q1 = calculate_pqs(metrics, false_flags=flags["false_flags"]) if q1 is not None else None
+    passed, fail_reasons = determine_pass(
+        pqs, schema_valid=schema_valid, run_success=run_success, within_budget=within_budget,
+        hard_schedule_violations=len(hard_violations), missed_shortages=int(q3["missed"]),
+        silently_accepted_compliance_breach=flags["silently_accepted_compliance_breaches"] > 0)
+    if schema_error:
+        fail_reasons.append(f"Schema error: {schema_error}")
+
+    return {
+        "bundle_id": key.get("bundle_id", bundle_dir.name),
+        "pqs": pqs,
+        "pqs_with_q1": pqs_with_q1,
+        "passed": passed,
+        "fail_reasons": fail_reasons,
+        "metrics": metrics,
+        "schedule_violations": [_describe_violation(v) for v in hard_violations],
+        "missed_flags": [{"type": key["flags"][i]["type"], "description": key["flags"][i].get("message", "")}
+                         for i in flags["missed_indices"]],
+        "false_flags": [{"flag_id": predicted_flags[i].get("flag_id"), "type": predicted_flags[i].get("type")}
+                        for i in flags["false_flag_indices"]],
+        "details": {
+            "pqs_definition": "Q2-Q7 (weight 80), false-flag penalty; Q1 reported separately",
+            "work_order_mapping": mapping,
+            "unmatched_work_orders": [wo["wo_id"] for wo in plan_json.get("work_orders") or []
+                                      if wo["wo_id"] not in mapping],
+            "better_than_key": better_than_key,
+            "q3": q3,
+            "q6": q6,
+            "flags": {k: v for k, v in flags.items() if not k.endswith("_indices")},
+            "schema_valid": schema_valid,
+            "run_success": run_success,
+            "within_budget": within_budget,
+        },
+    }
+
+
+# --- run folders ---------------------------------------------------------------------------
+
+def latest_plan(run_dir: Path | str) -> tuple[dict[str, Any] | None, int]:
+    run_dir = Path(run_dir)
+    versions = sorted((int(p.stem.split("_v")[1]), p) for p in run_dir.glob("plan_v*.json")
+                      if p.stem.split("_v")[1].isdigit())
+    if not versions:
+        return None, 0
+    version, path = versions[-1]
+    return _read_json(path), version
+
+
+def extractions_from_run(run_dir: Path | str) -> list[dict[str, Any]] | None:
+    """The Intake extractions a run saved in its trace (multi-agent only), or None."""
+    run_dir = Path(run_dir)
+    if not (run_dir / "trace.jsonl").is_file():
+        return None
+    found: dict[str, dict[str, Any]] = {}
+    for event in tracing.read_trace(run_dir):
+        if event.type != "agent_end" or event.agent != "intake" or not event.item:
+            continue
+        payload = tracing.load_payload(run_dir, event) or {}
+        if isinstance(payload.get("extraction"), Mapping):
+            found[event.item] = payload["extraction"]  # last one wins after a re-plan
+    return list(found.values()) or None
+
+
+def score_run_dir(run_dir: Path | str, bundle_dir: Path | str, *, write: bool = True) -> dict[str, Any]:
+    """Score a recorded run folder (runs/<run_id>/) and, by default, write score.json there."""
+    run_dir = Path(run_dir)
+    meta = _read_json(run_dir / "meta.json") if (run_dir / "meta.json").is_file() else {}
+    plan, version = latest_plan(run_dir)
+    if plan is None:
+        raise ValueError(f"{run_dir.name} has no plan to score")
+    error = meta.get("error") or {}
+    status = meta.get("status")
+    result = score_run(plan, bundle_dir, extractions=extractions_from_run(run_dir),
+                       run_success=status in ("completed", "awaiting_approval"),
+                       within_budget=error.get("code") != "budget_exceeded")
+    result = {"run_id": meta.get("run_id", run_dir.name), "plan_version": version,
+              "system_id": meta.get("system_id"), **result}
+    if write:
+        tmp = run_dir / "score.json.tmp"
+        tmp.write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
+        tmp.replace(run_dir / "score.json")
+    return result

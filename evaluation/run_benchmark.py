@@ -54,6 +54,10 @@ SYSTEMS = (
 )
 
 
+# Failures that say nothing about the system, so a resumed benchmark runs them again.
+RETRYABLE_ERRORS = frozenset({"benchmark_adapter_error", "stub_tool_used", "model_error"})
+
+
 def planned_runs(bundle_dirs: Sequence[Path], *, base_seed: int = 0, systems: Sequence[SystemSpec] = SYSTEMS) -> list[dict[str, Any]]:
     if not bundle_dirs:
         raise ValueError("At least one bundle is required.")
@@ -162,8 +166,14 @@ def execute_benchmark(
     base_seed: int = 0,
     systems: Sequence[SystemSpec] = SYSTEMS,
     dry_run_only: bool = False,
+    retry_failed: bool = False,
 ) -> list[dict[str, Any]]:
-    """Execute or resume benchmark plans and return one current row per run."""
+    """Execute or resume benchmark plans and return one current row per run.
+
+    On resume, completed runs are kept. A failed run is retried when its error code is in
+    ``RETRYABLE_ERRORS`` (a crash of the adapter, a stub tool, an API/model error) and kept
+    as a final result otherwise (e.g. schema_invalid, budget_exceeded), because those are the
+    system's own outcomes. ``retry_failed=True`` retries every failed run."""
     plans = planned_runs(bundle_dirs, base_seed=base_seed, systems=systems)
     if dry_run_only and any(plan["dataset"] != "development" for plan in plans):
         raise ValueError("dry_run_only accepts only dev_ bundles.")
@@ -173,7 +183,9 @@ def execute_benchmark(
         record = _load_record(record_path) or {
             key: value for key, value in plan.items() if key != "bundle_dir"
         } | {"attempts": []}
-        if record.get("status") == "completed":
+        if record.get("status") == "completed" or (
+                record.get("status") == "failed" and not retry_failed
+                and (record.get("error") or {}).get("code") not in RETRYABLE_ERRORS):
             rows.append(record)
             continue
 
