@@ -19,12 +19,16 @@ completed result after execution.
 from __future__ import annotations
 
 import json
+import logging
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 from typing import Any
+
+
+log = logging.getLogger("evaluation.benchmark")
 
 
 @dataclass(frozen=True)
@@ -92,7 +96,9 @@ def summarize_trace(events: object) -> dict[str, int | float]:
             raise ValueError(f"trace_events[{index}] must be a mapping.")
         numeric = {}
         for field in ("input_tokens", "output_tokens", "cost_usd", "latency_ms"):
-            value = event.get(field, 0)
+            value = event.get(field)
+            if value is None:  # real traces leave these fields null on non-LLM events
+                value = 0
             if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
                 raise ValueError(f"trace_events[{index}].{field} must be nonnegative.")
             numeric[field] = value
@@ -110,6 +116,25 @@ def summarize_trace(events: object) -> dict[str, int | float]:
         "cost_usd": cost_usd,
         "latency_s": latency_ms / 1000,
     }
+
+
+def stub_tool_calls(events: object) -> list[str]:
+    """Names of tools that ran as stubs in a trace (multi_agent/tools.py marks these
+    `tool_call` events with payload.stub = true). A run with any stub call is invalid."""
+    if isinstance(events, (str, bytes)) or not isinstance(events, Sequence):
+        raise ValueError("trace_events must be a sequence.")
+    stubs: list[str] = []
+    for event in events:
+        if not isinstance(event, Mapping) or event.get("type") != "tool_call":
+            continue
+        payload = event.get("payload")
+        if isinstance(payload, Mapping):
+            used_stub = payload.get("stub") is True
+        else:  # payload moved out of the trace: fall back to the summary marker
+            used_stub = "(stub)" in str(event.get("summary") or "")
+        if used_stub:
+            stubs.append(str(event.get("tool") or "unknown"))
+    return stubs
 
 
 def _load_record(path: Path) -> dict[str, Any] | None:
@@ -167,6 +192,7 @@ def execute_benchmark(
             if not isinstance(result, Mapping):
                 raise ValueError("Runner adapter must return a mapping.")
             trace = summarize_trace(result.get("trace_events"))
+            stubs = stub_tool_calls(result.get("trace_events"))
             elapsed = perf_counter() - started
             budget_failures = []
             if trace["llm_calls"] > budget.max_llm_calls:
@@ -182,6 +208,15 @@ def execute_benchmark(
             if budget_failures:
                 status = "failed"
                 error = {"code": "budget_exceeded", "limits": budget_failures}
+            if stubs:
+                status = "failed"
+                error = {
+                    "code": "stub_tool_used",
+                    "tools": sorted(set(stubs)),
+                    "message": "A stub tool ran instead of the real one; this run is not valid "
+                               "for the benchmark and will be retried on the next resume.",
+                }
+                log.warning("%s refused: stub tool(s) used: %s", plan["run_id"], ", ".join(sorted(set(stubs))))
             score = None
             if status == "completed" and evaluator is not None:
                 score = dict(evaluator(result, plan["bundle_dir"]))

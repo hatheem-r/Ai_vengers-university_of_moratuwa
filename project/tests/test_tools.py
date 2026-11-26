@@ -422,3 +422,35 @@ def test_graph_end_to_end_with_real_tools(bundle, monkeypatch):
         assert r.status == "completed"
     finally:
         fakes.uninstall()
+
+
+# --- stub fallback is never silent ---------------------------------------------------------------
+
+def test_stub_fallback_is_logged_traced_and_reported(monkeypatch, caplog):
+    """A real tool that fails to import falls back to the stub, but loudly."""
+    from multi_agent import tools as registry
+    from multi_agent.context import RunContext  # noqa: F401  (import check)
+
+    monkeypatch.delenv("WOP_STUB_TOOLS", raising=False)
+    monkeypatch.setattr(registry, "_LOGGED", set())
+    spec = registry.SPECS["mrp_tool"]
+    monkeypatch.setitem(registry.SPECS, "mrp_tool",
+                        registry.ToolSpec(spec.name, spec.description, spec.input_model, spec.output_model,
+                                          ("tools.does_not_exist", "mrp_tool"), spec.stub))
+    with caplog.at_level("WARNING", logger="wop.tools"):
+        fn, reason = registry._resolve("mrp_tool")
+        registry._resolve("mrp_tool")                      # second time: not logged again
+    assert fn is spec.stub and "could not import tools.does_not_exist" in reason
+    assert registry.resolve("mrp_tool")[1] is True
+    assert caplog.text.count("FALLING BACK TO THE STUB") == 1
+    assert registry.real_tool_problems() == {"mrp_tool": reason}
+
+
+def test_stubs_on_purpose_are_reported_with_their_reason(monkeypatch):
+    from multi_agent import tools as registry
+
+    monkeypatch.setenv("WOP_STUB_TOOLS", "1")
+    assert set(registry.real_tool_problems()) == {"mrp_tool", "schedule_tool", "rule_check"}
+    assert registry._resolve("rule_check")[1] == "WOP_STUB_TOOLS=1"
+    monkeypatch.delenv("WOP_STUB_TOOLS")
+    assert registry.real_tool_problems() == {}

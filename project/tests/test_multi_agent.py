@@ -140,6 +140,8 @@ def test_end_to_end_on_sample_bundle(key, answer):
     assert {e.agent for e in events if e.type in ("agent_start", "agent_end")} == {"intake", "planner", "checker"}
     assert [e.type for e in events][-1] == "interrupt"
     assert {e.tool for e in events if e.type == "tool_call"} == {"mrp_tool", "schedule_tool", "rule_check"}
+    assert all(e.payload["stub"] is True and e.payload["stub_reason"] == "WOP_STUB_TOOLS=1"
+               and e.summary.startswith(f"{e.tool} (stub)") for e in events if e.type == "tool_call")
     assert all(isinstance(e, TraceEvent) for e in events)
 
     r = runner.resume_run(rid, ApprovalDecision(decision="approve"), events.append)
