@@ -1,4 +1,4 @@
-"""Restartable benchmark orchestration without importing unfinished runner code.
+"""Restartable benchmark orchestration.
 
 ``execute_benchmark`` accepts an injected adapter with this temporary shape::
 
@@ -21,21 +21,22 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 from typing import Any
 
+from evaluation._core import schemas as core_schemas
+from evaluation._core import tracing as core_tracing
+
 
 log = logging.getLogger("evaluation.benchmark")
 
 
-@dataclass(frozen=True)
-class Budget:
-    max_llm_calls: int = 40
-    max_tokens: int = 1_500_000
-    max_seconds: float = 600.0
+# The one budget definition both systems run under (core/schemas.py), re-exported here so
+# the benchmark can never check a different limit than the runner enforces.
+Budget = core_schemas.Budget
 
 
 @dataclass(frozen=True)
@@ -86,36 +87,32 @@ def planned_runs(bundle_dirs: Sequence[Path], *, base_seed: int = 0, systems: Se
     return plans
 
 
-def summarize_trace(events: object) -> dict[str, int | float]:
+def summarize_trace(events: object) -> dict[str, Any]:
+    """Run metrics from a trace, computed by core.tracing.summarize (the same numbers the
+    CLI and meta.json show). Events may be TraceEvent objects or their JSON dicts.
+
+    ``latency_s`` is the run's completion time: first to last event, minus any time spent
+    waiting for a human (``active_seconds``)."""
+    summary = core_tracing.summarize(_trace_events(events))
+    summary["latency_s"] = summary["active_seconds"]
+    return summary
+
+
+def _trace_events(events: object) -> list[Any]:
     if isinstance(events, (str, bytes)) or not isinstance(events, Sequence):
         raise ValueError("trace_events must be a sequence.")
-    llm_calls = input_tokens = output_tokens = 0
-    cost_usd = latency_ms = 0.0
+    parsed = []
     for index, event in enumerate(events):
+        if isinstance(event, core_schemas.TraceEvent):
+            parsed.append(event)
+            continue
         if not isinstance(event, Mapping):
-            raise ValueError(f"trace_events[{index}] must be a mapping.")
-        numeric = {}
-        for field in ("input_tokens", "output_tokens", "cost_usd", "latency_ms"):
-            value = event.get(field)
-            if value is None:  # real traces leave these fields null on non-LLM events
-                value = 0
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
-                raise ValueError(f"trace_events[{index}].{field} must be nonnegative.")
-            numeric[field] = value
-        if event.get("type") in {"llm_call", "model_call"} or numeric["input_tokens"] or numeric["output_tokens"]:
-            llm_calls += 1
-        input_tokens += int(numeric["input_tokens"])
-        output_tokens += int(numeric["output_tokens"])
-        cost_usd += float(numeric["cost_usd"])
-        latency_ms += float(numeric["latency_ms"])
-    return {
-        "llm_calls": llm_calls,
-        "input_tokens": input_tokens,
-        "output_tokens": output_tokens,
-        "tokens": input_tokens + output_tokens,
-        "cost_usd": cost_usd,
-        "latency_s": latency_ms / 1000,
-    }
+            raise ValueError(f"trace_events[{index}] must be a trace event or a mapping.")
+        try:
+            parsed.append(core_schemas.TraceEvent.model_validate(event))
+        except ValueError as exc:
+            raise ValueError(f"trace_events[{index}] is not a valid trace event: {exc}") from exc
+    return parsed
 
 
 def stub_tool_calls(events: object) -> list[str]:
@@ -125,6 +122,8 @@ def stub_tool_calls(events: object) -> list[str]:
         raise ValueError("trace_events must be a sequence.")
     stubs: list[str] = []
     for event in events:
+        if isinstance(event, core_schemas.TraceEvent):
+            event = event.model_dump(mode="json")
         if not isinstance(event, Mapping) or event.get("type") != "tool_call":
             continue
         payload = event.get("payload")
@@ -182,7 +181,7 @@ def execute_benchmark(
             "mode": plan["mode"],
             "model_profile": plan["model_profile"],
             "auto_approve": True,
-            "budgets": asdict(budget),
+            "budget": budget.model_dump(),
             "seed": plan["seed"],
         }
         started = perf_counter()

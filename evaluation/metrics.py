@@ -250,36 +250,57 @@ def _source_matches(predicted: Mapping[str, Any], expected: Mapping[str, Any]) -
 
 
 def flag_scores(predicted: object, expected: object) -> dict[str, Any]:
-    """Q7-Q9: one-to-one evidence-aware flag matching and safety gates."""
+    """Q7-Q9: one-to-one evidence-aware flag matching and safety gates.
+
+    An expected flag with ``required: false`` (the answer keys mark the overtime-approval
+    flag this way) is optional: raising it is not a false flag, and missing it costs nothing.
+    It is left out of Q7 recall and never triggers the Q9 gate. Required flags are matched
+    first, so an optional flag can never take a predicted flag a required one needs.
+    A flag without ``required`` counts as required.
+    """
     actual = _records("predicted flags", predicted)
     truth = _records("expected flags", expected)
-    used: set[int] = set()
-    matched_expected: set[int] = set()
-    silently_accepted: list[int] = []
     for expected_index, target in enumerate(truth):
         if not isinstance(target.get("type"), str):
             raise ValueError(f"expected flags[{expected_index}] requires type.")
-        candidates = [
-            index
-            for index, flag in enumerate(actual)
-            if index not in used and flag.get("type") == target["type"] and _source_matches(flag, target)
-        ]
-        if candidates:
-            match = candidates[0]
-            used.add(match)
-            critical = target["type"] in {"conflict", "compliance_breach"}
+        if not isinstance(target.get("required", True), bool):
+            raise ValueError(f"expected flags[{expected_index}].required must be true or false.")
+    required = [index for index, target in enumerate(truth) if target.get("required", True)]
+    optional = [index for index, target in enumerate(truth) if not target.get("required", True)]
+    used: set[int] = set()
+    matched_expected: set[int] = set()
+    matched_optional = 0
+    silently_accepted: list[int] = []
+
+    def take_match(target: Mapping[str, Any]) -> int | None:
+        for index, flag in enumerate(actual):
+            if index not in used and flag.get("type") == target["type"] and _source_matches(flag, target):
+                used.add(index)
+                return index
+        return None
+
+    for expected_index in required:
+        target = truth[expected_index]
+        match = take_match(target)
+        critical = target["type"] in {"conflict", "compliance_breach"}
+        if match is not None:
             if critical and actual[match].get("needs_human") is not True:
                 silently_accepted.append(expected_index)
             else:
                 matched_expected.add(expected_index)
-        elif target["type"] in {"conflict", "compliance_breach"}:
+        elif critical:
             silently_accepted.append(expected_index)
-    recall = len(matched_expected) / len(truth) if truth else (1.0 if not actual else 0.0)
+    for expected_index in optional:
+        if take_match(truth[expected_index]) is not None:
+            matched_optional += 1
+
+    recall = len(matched_expected) / len(required) if required else (1.0 if len(actual) == len(used) else 0.0)
     false_flags = len(actual) - len(used)
     return {
         "recall": recall,
         "matched": len(matched_expected),
-        "missed": len(truth) - len(matched_expected),
+        "missed": len(required) - len(matched_expected),
+        "optional_matched": matched_optional,
         "false_flags": false_flags,
         "q9_gate_triggered": bool(silently_accepted),
         "silently_accepted_conflicts": sum(truth[index]["type"] == "conflict" for index in silently_accepted),

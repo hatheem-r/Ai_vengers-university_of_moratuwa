@@ -35,3 +35,6 @@ project/runs/
 
 # macOS zip leftovers
 __MACOSX/
+
+# TypeScript incremental build info (frontend build artifact)
+*.tsbuildinfo
