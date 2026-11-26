@@ -38,3 +38,5 @@ __MACOSX/
 
 # TypeScript incremental build info (frontend build artifact)
 *.tsbuildinfo
+
+results/fake_*/
