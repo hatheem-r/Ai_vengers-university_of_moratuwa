@@ -1,0 +1,65 @@
+{
+  "run_id": "dev_B_S3_typical__M-mix__r1__s0",
+  "status": "completed",
+  "plan_version": 2,
+  "error": null,
+  "updated_at": "2026-11-27T12:03:26.588681+05:30",
+  "metrics": {
+    "events": 66,
+    "llm_calls": 19,
+    "tool_calls": 6,
+    "tool_calls_by_tool": {
+      "mrp_tool": 2,
+      "schedule_tool": 2,
+      "rule_check": 2
+    },
+    "input_tokens": 158232,
+    "cached_input_tokens": 106194,
+    "output_tokens": 33069,
+    "tokens": 191301,
+    "cost_usd": 0.211063,
+    "cost_complete": true,
+    "llm_latency_ms": 165453,
+    "wall_seconds": 115.579,
+    "active_seconds": 115.579,
+    "handoffs": 5,
+    "revisions": 1,
+    "errors": 0,
+    "by_agent": {
+      "intake": {
+        "llm_calls": 11,
+        "input_tokens": 33304,
+        "output_tokens": 13249,
+        "cost_usd": 0.007827
+      },
+      "planner": {
+        "llm_calls": 6,
+        "input_tokens": 105229,
+        "output_tokens": 12419,
+        "cost_usd": 0.19722
+      },
+      "checker": {
+        "llm_calls": 2,
+        "input_tokens": 19699,
+        "output_tokens": 7401,
+        "cost_usd": 0.006016
+      }
+    },
+    "status": "completed"
+  },
+  "config": {
+    "mode": "multi_agent",
+    "model_profile": "mix",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 1500000,
+      "max_seconds": 600.0
+    },
+    "seed": 0,
+    "system_id": "M-mix"
+  },
+  "system_id": "M-mix",
+  "bundle_id": "dev_B_S3_typical",
+  "started_at": "2026-11-27T12:01:31.008206+05:30"
+}

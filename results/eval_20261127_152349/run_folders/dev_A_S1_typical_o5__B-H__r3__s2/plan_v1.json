@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_A_S1_typical_o5",
+  "system_id": "B-H",
+  "created_at": "2026-11-27T15:36:31.124958+05:30",
+  "planning_start": "2026-11-30",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "TEE-CRW-BLK",
+      "qty": 1680.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-4172",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 168,
+          "M": 504,
+          "L": 504,
+          "XL": 336,
+          "XXL": 168
+        }
+      },
+      "bom_version": "v2",
+      "priority": 1,
+      "due_date": "2026-12-05",
+      "planned_start": "2026-11-30T12:59:00+05:30",
+      "planned_finish": "2026-12-04T11:17:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-11-30T12:59:00+05:30",
+          "end": "2026-12-01T10:40:00+05:30",
+          "qty": 1680.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-01T11:42:00+05:30",
+          "end": "2026-12-03T13:11:00+05:30",
+          "qty": 1680.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-03T13:11:00+05:30",
+          "end": "2026-12-04T11:17:00+05:30",
+          "qty": 1680.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-002",
+      "item_code": "TEE-CRW-BLK",
+      "qty": 1440.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-3636",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 144,
+          "M": 432,
+          "L": 432,
+          "XL": 288,
+          "XXL": 144
+        }
+      },
+      "bom_version": "v2",
+      "priority": 2,
+      "due_date": "2026-12-07",
+      "planned_start": "2026-11-30T08:00:00+05:30",
+      "planned_finish": "2026-12-03T10:30:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-11-30T08:00:00+05:30",
+          "end": "2026-11-30T12:59:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-11-30T12:59:00+05:30",
+          "end": "2026-12-02T13:12:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-02T13:12:00+05:30",
+          "end": "2026-12-03T10:30:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-003",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 2160.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-4983",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 216,
+          "M": 648,
+          "L": 648,
+          "XL": 432,
+          "XXL": 216
+        }
+      },
+      "bom_version": "v1",
+      "priority": 3,
+      "due_date": "2026-12-08",
+      "planned_start": "2026-11-30T08:00:00+05:30",
+      "planned_finish": "2026-12-07T13:34:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-02",
+          "start": "2026-11-30T08:00:00+05:30",
+          "end": "2026-12-01T11:15:00+05:30",
+          "qty": 2160.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-3",
+          "start": "2026-12-01T11:15:00+05:30",
+          "end": "2026-12-05T14:40:00+05:30",
+          "qty": 2160.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-05T14:40:00+05:30",
+          "end": "2026-12-07T13:34:00+05:30",
+          "qty": 2160.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-004",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 2880.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-3512",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 288,
+          "M": 864,
+          "L": 864,
+          "XL": 576,
+          "XXL": 288
+        }
+      },
+      "bom_version": "v1",
+      "priority": 4,
+      "due_date": "2026-12-12",
+      "planned_start": "2026-12-01T11:15:00+05:30",
+      "planned_finish": "2026-12-10T09:40:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-02",
+          "start": "2026-12-01T11:15:00+05:30",
+          "end": "2026-12-03T10:00:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-03T13:11:00+05:30",
+          "end": "2026-12-09T08:38:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-09T08:38:00+05:30",
+          "end": "2026-12-10T09:40:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-005",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 2520.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-5000",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 252,
+          "M": 756,
+          "L": 756,
+          "XL": 504,
+          "XXL": 252
+        }
+      },
+      "bom_version": "v1",
+      "priority": 5,
+      "due_date": "2026-12-12",
+      "planned_start": "2026-12-01T10:40:00+05:30",
+      "planned_finish": "2026-12-08T14:35:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-01T10:40:00+05:30",
+          "end": "2026-12-02T12:04:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-12-02T13:12:00+05:30",
+          "end": "2026-12-07T14:37:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-07T14:37:00+05:30",
+          "end": "2026-12-08T14:35:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "CTN-5PLY",
+      "uom": "pcs",
+      "required_qty": 244.0,
+      "on_hand_qty": 432.0,
+      "reserved_qty": 32.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "ELS-30MM",
+      "uom": "m",
+      "required_qty": 5840.1,
+      "on_hand_qty": 10562.94,
+      "reserved_qty": 654.49,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "FAB-SJ-BLK",
+      "uom": "kg",
+      "required_qty": 595.3,
+      "on_hand_qty": 959.15,
+      "reserved_qty": 44.51,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "FAB-SPX-BLK",
+      "uom": "kg",
+      "required_qty": 1746.36,
+      "on_hand_qty": 2571.18,
+      "reserved_qty": 202.91,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "LBL-CARE",
+      "uom": "pcs",
+      "required_qty": 10787.0,
+      "on_hand_qty": 24784.0,
+      "reserved_qty": 2137.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "LBL-MAIN",
+      "uom": "pcs",
+      "required_qty": 10787.0,
+      "on_hand_qty": 16960.0,
+      "reserved_qty": 1010.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "PLY-BAG",
+      "uom": "pcs",
+      "required_qty": 10787.0,
+      "on_hand_qty": 21497.0,
+      "reserved_qty": 584.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "RIB-1X1-BLK",
+      "uom": "kg",
+      "required_qty": 39.69,
+      "on_hand_qty": 83.01,
+      "reserved_qty": 4.37,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "TAG-HNG",
+      "uom": "pcs",
+      "required_qty": 10787.0,
+      "on_hand_qty": 24104.0,
+      "reserved_qty": 1067.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "THR-PL-40",
+      "uom": "cone",
+      "required_qty": 264.0,
+      "on_hand_qty": 559.0,
+      "reserved_qty": 52.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [],
+  "assumptions": [
+    "Planning start 2026-11-30: the latest report is the hourly production report of 28/11/2026. 29/11 is a Sunday, so the first working day is Monday 30/11. The stock report has no as-of date.",
+    "Style codes SC-LEG-308 and SC-TEE-114 (printed across two lines on the POs) map to the tech-pack sheets LEG-LDS-BLK (BoM v1) and TEE-CRW-BLK (BoM v2). The routing and bulletin use the same styles.",
+    "The hourly report shows TEE-CRW-GRY for Kestrel order WH/MO/00880 on SC-TEE-114. It is a different order and was loaded only as WIP.",
+    "Calendar: Mon-Sat working, Sundays off, holidays 2026-12-23 (Poya) and 2026-12-25 (Christmas). Sewing units are operators per line at the capacity-plan efficiencies.",
+    "WIP loaded from the 28/11/2026 hourly report balances to sew: LINE-1 1230 pcs at SAM 9.2, LINE-2 210 pcs at SAM 18.5, LINE-3 250 pcs at SAM 11.4.",
+    "Stock: lots summed per item; no quality hold or expired lots found for the BoM items. The LBL-MAIN 'keep aside' remark (shade variation) was not treated as a hold; stock far exceeds need. Thread THR-26540 matches supplier invoice INV-26-6238 (559 cones). The invoice quotes P00346, which is not in the bundle, so it is not flagged.",
+    "Open PO P00546 (TAG-HNG 4000 pcs, expected 2026-11-30) is not needed for current demand and is kept in the MRP netting.",
+    "Schedule run 1: all work orders finish before their due dates with no overtime. Legging sewing for WO-004 and WO-005 is on the alternate lines LINE-1 and LINE-2 (capacity-plan alternates) to avoid overloading LINE-3."
+  ],
+  "rationale": "Five work orders (two tee orders, three legging orders) were built from the five customer POs using the tech-pack BoMs and the Odoo routing. MRP shows no shortage against current stock, so no supplier PO has to be raised. Schedule run 1 finishes every work order before its ex-factory date (latest finish 2026-12-10 for WO-004 against 2026-12-12), using LINE-1 and LINE-2 as alternates for legging sewing, with no overtime. Existing WIP on the lines is kept in the schedule.",
+  "checker": null
+}

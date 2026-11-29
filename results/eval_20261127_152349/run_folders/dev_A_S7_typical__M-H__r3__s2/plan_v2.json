@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_A_S7_typical",
+  "system_id": "M-H",
+  "created_at": "2026-11-27T16:09:25.501380+05:30",
+  "planning_start": "2026-11-30",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SC-POLO-261",
+      "qty": 2640.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-5209",
+      "variant": {
+        "colour": "Navy",
+        "size": null,
+        "sizes": {
+          "S": 264,
+          "M": 792,
+          "L": 792,
+          "XL": 528,
+          "XXL": 264
+        }
+      },
+      "bom_version": "v3",
+      "priority": 1,
+      "due_date": "2026-12-10",
+      "planned_start": "2026-11-30T08:00:00+05:30",
+      "planned_finish": "2026-12-09T13:38:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-11-30T08:00:00+05:30",
+          "end": "2026-12-01T12:39:00+05:30",
+          "qty": 2640.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-12-01T12:39:00+05:30",
+          "end": "2026-12-08T08:55:00+05:30",
+          "qty": 2640.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-08T08:55:00+05:30",
+          "end": "2026-12-09T13:38:00+05:30",
+          "qty": 2640.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-002",
+      "item_code": "SC-POLO-261",
+      "qty": 2520.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/6401",
+      "variant": {
+        "colour": "Navy",
+        "size": null,
+        "sizes": {
+          "S": 252,
+          "M": 756,
+          "L": 756,
+          "XL": 504,
+          "XXL": 252
+        }
+      },
+      "bom_version": "v3",
+      "priority": 2,
+      "due_date": "2026-12-17",
+      "planned_start": "2026-11-30T08:00:00+05:30",
+      "planned_finish": "2026-12-16T08:53:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-02",
+          "start": "2026-11-30T08:00:00+05:30",
+          "end": "2026-12-02T08:45:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-12-08T08:55:00+05:30",
+          "end": "2026-12-14T12:43:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-14T12:43:00+05:30",
+          "end": "2026-12-16T08:53:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-003",
+      "item_code": "SC-POLO-261",
+      "qty": 3600.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/3810",
+      "variant": {
+        "colour": "Navy",
+        "size": null,
+        "sizes": {
+          "S": 360,
+          "M": 1080,
+          "L": 1080,
+          "XL": 720,
+          "XXL": 360
+        }
+      },
+      "bom_version": "v3",
+      "priority": 3,
+      "due_date": "2026-12-19",
+      "planned_start": "2026-12-01T12:39:00+05:30",
+      "planned_finish": "2026-12-18T13:17:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-01T12:39:00+05:30",
+          "end": "2026-12-03T13:32:00+05:30",
+          "qty": 3600.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-08T11:15:00+05:30",
+          "end": "2026-12-16T12:07:00+05:30",
+          "qty": 3600.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-16T12:07:00+05:30",
+          "end": "2026-12-18T13:17:00+05:30",
+          "qty": 3600.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "BTN-4H-15L",
+      "uom": "pcs",
+      "required_qty": 27069.0,
+      "on_hand_qty": 56927.0,
+      "reserved_qty": 3875.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    },
+    {
+      "item_code": "CTN-5PLY",
+      "uom": "pcs",
+      "required_qty": 366.0,
+      "on_hand_qty": 597.0,
+      "reserved_qty": 29.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    },
+    {
+      "item_code": "FAB-PIQ-NVY",
+      "uom": "kg",
+      "required_qty": 2345.49,
+      "on_hand_qty": 4357.53,
+      "reserved_qty": 261.37,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    },
+    {
+      "item_code": "LBL-CARE",
+      "uom": "pcs",
+      "required_qty": 8848.0,
+      "on_hand_qty": 18594.0,
+      "reserved_qty": 1280.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    },
+    {
+      "item_code": "LBL-MAIN",
+      "uom": "pcs",
+      "required_qty": 8848.0,
+      "on_hand_qty": 20223.0,
+      "reserved_qty": 1581.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    },
+    {
+      "item_code": "PLY-BAG",
+      "uom": "pcs",
+      "required_qty": 8848.0,
+      "on_hand_qty": 20044.0,
+      "reserved_qty": 1477.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    },
+    {
+      "item_code": "RIB-COL-NVY",
+      "uom": "pcs",
+      "required_qty": 8936.0,
+      "on_hand_qty": 15050.0,
+      "reserved_qty": 1600.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    },
+    {
+      "item_code": "TAG-HNG",
+      "uom": "pcs",
+      "required_qty": 8848.0,
+      "on_hand_qty": 15338.0,
+      "reserved_qty": 1484.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    },
+    {
+      "item_code": "THR-PL-40",
+      "uom": "cone",
+      "required_qty": 276.0,
+      "on_hand_qty": 597.0,
+      "reserved_qty": 27.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "Approve up to 120 min/day (2 h) overtime on LINE-2 (WO-001 and WO-002 sewing) and on LINE-1 (WO-003 sewing, and the WIP order WH/MO/00820 that must clear LINE-1 first) from 30 Nov to about 16 Dec; the run finishes WIP WH/MO/00820 on LINE-1 at about 8 Dec 11:15 only with this overtime, which lets WO-003 start on LINE-1 at 8 Dec 11:15 without double-booking.",
+      "sources": [
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "max_ot_hours_day / max_ot_hours_week / max_total_hours_week",
+          "value": "2.0 / 12.0 / 60.0",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "ot_voluntary",
+          "value": "true",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "ot_max_min_per_day (LINE-1, LINE-2)",
+          "value": "120",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "hourly_production_report_2026-11-28.xlsx",
+          "field": "open_orders balance_to_sew (WH/MO/00820)",
+          "value": "7700",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "Confirm the alternate work centres in the plan: WO-002 cutting runs on CUT-02 instead of CUT-01, and WO-003 sewing runs on LINE-1 instead of the routed LINE-2; the alternate mapping was read in reverse from the capacity plan and needs confirmation.",
+      "sources": [
+        {
+          "document": "routing_odoo_operations.xlsx",
+          "field": "work_centre (SC-POLO-261 Sewing)",
+          "value": "LINE-2 Sewing line 2",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "alternates (CUT-01, LINE-1, LINE-2)",
+          "value": "CUT-02 / LINE-1 / LINE-3",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start is Mon 30 Nov 2026: the latest report is the production report dated 28 Nov 2026; the stock report has no as-of date.",
+    "Buyer style SC-POLO-26 (Navy men's polo) on the three customer POs is mapped to factory item SC-POLO-261, the only Navy polo in the BoM, routing and production report; the POs print no item code. The PO quantities total 8,760 pcs (2,640 + 2,520 + 3,600), which matches the work orders, so the earlier qty_mismatch check came from the unmapped item code, not from the quantities.",
+    "Calendar: Mon-Sat working, Sundays off, Poya 23 Dec 2026 and Christmas 25 Dec 2026 as holidays; 08:00 shift start, 480 regular min/day.",
+    "Schedule run 3 applies overtime (120 min/day maximum on LINE-1 and LINE-2) and no Sunday work, so the 12 h/week OT cap and 60 h/week total hold. The WIP on LINE-1 (WH/MO/00820, 7,700 pcs at SAM 9.2) is counted at the run's overtime rate: it ends about 8 Dec 11:15, when WO-003 sewing starts. Without overtime it would run to about 10 Dec, and WO-003 would be about 3 days late (run 1).",
+    "The BoM (v3) quantities are applied to all sizes S to XXL, as the tech pack shows no per-size consumption.",
+    "Routing used as given (cutting 0.9 min, sewing 18.5 min, packing 2.5 min); the operation bulletin SMVs sum to 18.5 min, which agrees with the sewing standard.",
+    "Material check (mrp run 2): no shortages. Usable stock covers the full requirement for all nine components; open PO P00485 (2,700 pcs RIB-COL-NVY, arriving 30 Nov) is not needed and is not used in the plan.",
+    "WIP loads: WH/MO/00639 (LINE-2, 580 pcs at SAM 18.5), WH/MO/00820 (LINE-1, 7,700 pcs at SAM 9.2) and WH/MO/00308 (LINE-3, 5,310 pcs at SAM 11.4) are loaded ahead of the new jobs using remaining qty and SAM. The 12-1* hour in the production report is treated as a break.",
+    "Maintenance: the BH-201 breakdown on LINE-2 on 16 Nov 2026 is closed and before the planning start, so no downtime windows are applied and no work centre is marked DOWN.",
+    "Ex-factory dates are used as the due dates; the POs state no confirmed delivery dates. Planned finishes are 9 Dec (WO-001, due 10 Dec), 16 Dec (WO-002, due 17 Dec) and 18 Dec (WO-003, due 19 Dec), so no order is late.",
+    "Thread THR-PL-40 is the item behind supplier invoice INV-26-7926 (lot THR-26880, 597 cones, matches stock). The invoice quotes PO P00376, which is not in the bundle; this is a past receipt and is not flagged.",
+    "Policy ot_premium_pct is recorded as 125 (overtime paid at not less than 125% of the normal rate); this is a cost matter and is not used in the schedule.",
+    "Stock lot RIB-26091 appears under two rib items and lot FAB-26680 has no location; neither affects the BoM components used here."
+  ],
+  "rationale": "Run 3 keeps the sequence of run 2 (WO-001 first, then WO-002, then WO-003, all due dates met) and it does not double-book LINE-1: the WIP order WH/MO/00820 is loaded first, and it ends at about 8 Dec 11:15 only because the run applies the 2 h/day overtime to it, so WO-003 sewing starts at that point. Without overtime, WO-003 would finish about 3 days late, so the overtime is the trade-off that buys on-time delivery within the policy limits (2 h/day, 12 h/week OT, 60 h total, no Sunday work). Because the plan stays within those limits, clause 7 is not triggered and no General Manager or buyer compliance escalation is required; the overtime and the alternate work centres (CUT-02 for WO-002 cutting, LINE-1 for WO-003 sewing) need planner approval and operator agreement, since overtime is voluntary. Material is fully covered by usable stock, so no purchase order is raised and the open PO P00485 is left for later use.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 1,
+    "issues": [
+      "[rule_check:qty_mismatch] SC-POLO-261: work orders plan 8760 but the customer POs order 0",
+      "Minor note for the human: the rule_check qty_mismatch (medium) comes from the unmapped buyer style on the POs. The plan's assumptions explain it, and the PO quantities (2,640 + 2,520 + 3,600 = 8,760) match the work orders.",
+      "Minor note for the human: F2 (alternate work centres) is a needs_approval item resting on an ambiguous reverse reading of the capacity plan. It is acceptable as written, but the planner should confirm the mapping before release."
+    ],
+    "open_issues": []
+  }
+}

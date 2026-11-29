@@ -1,0 +1,3 @@
+bundle_id,checker_verdict,cost_usd,dataset,error_code,latency_s,llm_calls,mess_level,n_orders,passed,pqs,pqs_with_q1,repeat,run_id,scenario,success,system_id,tokens,false_flags,q1,q2,q3,q3_recall,q4,q5,q6,q7
+dev_C_S5_messy,pass,0.394685,development,,87.001,20,messy,2,True,100.0,94.72428086923753,1,dev_C_S5_messy__M-S__r1__s0,S5,True,M-S,154920,0,0.6658711217183771,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+dev_C_S5_messy,pass,0.266102,development,,145.51,21,messy,2,True,96.0,89.89665726459822,1,dev_C_S5_messy__M-mix__r1__s0,S5,True,M-mix,219027,2,0.6134549600912201,1.0,1.0,1.0,1.0,1.0,1.0,1.0

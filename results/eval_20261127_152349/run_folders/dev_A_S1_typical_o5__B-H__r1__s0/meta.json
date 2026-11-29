@@ -1,0 +1,54 @@
+{
+  "run_id": "dev_A_S1_typical_o5__B-H__r1__s0",
+  "status": "completed",
+  "plan_version": 1,
+  "error": null,
+  "updated_at": "2026-11-27T15:33:58.902049+05:30",
+  "metrics": {
+    "events": 31,
+    "llm_calls": 6,
+    "tool_calls": 18,
+    "tool_calls_by_tool": {
+      "read_document": 15,
+      "mrp_tool": 1,
+      "schedule_tool": 1,
+      "rule_check": 1
+    },
+    "input_tokens": 220250,
+    "cached_input_tokens": 169299,
+    "output_tokens": 23839,
+    "tokens": 244089,
+    "cost_usd": 0.019981,
+    "cost_complete": true,
+    "llm_latency_ms": 84957,
+    "wall_seconds": 85.171,
+    "active_seconds": 85.171,
+    "handoffs": 1,
+    "revisions": 0,
+    "errors": 0,
+    "by_agent": {
+      "agent": {
+        "llm_calls": 6,
+        "input_tokens": 220250,
+        "output_tokens": 23839,
+        "cost_usd": 0.019981
+      }
+    },
+    "status": "completed"
+  },
+  "config": {
+    "mode": "baseline",
+    "model_profile": "haiku",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 600000,
+      "max_seconds": 600.0
+    },
+    "seed": 0,
+    "system_id": "B-H"
+  },
+  "system_id": "B-H",
+  "bundle_id": "dev_A_S1_typical_o5",
+  "started_at": "2026-11-27T15:32:33.729769+05:30"
+}

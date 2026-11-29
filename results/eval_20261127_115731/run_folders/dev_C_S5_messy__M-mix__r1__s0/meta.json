@@ -1,0 +1,45 @@
+{
+  "run_id": "dev_C_S5_messy__M-mix__r1__s0",
+  "status": "failed",
+  "plan_version": 0,
+  "error": {
+    "code": "internal",
+    "message": "AnthropicInvalidRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChSy7zkk7VnxZWEGo1opU'}"
+  },
+  "updated_at": "2026-11-27T12:05:09.506230+05:30",
+  "metrics": {
+    "events": 30,
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tool_calls_by_tool": {},
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "cost_usd": 0,
+    "cost_complete": true,
+    "llm_latency_ms": 0,
+    "wall_seconds": 1.161,
+    "active_seconds": 1.161,
+    "handoffs": 0,
+    "revisions": 0,
+    "errors": 14,
+    "by_agent": {},
+    "status": "failed"
+  },
+  "config": {
+    "mode": "multi_agent",
+    "model_profile": "mix",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 1500000,
+      "max_seconds": 600.0
+    },
+    "seed": 0,
+    "system_id": "M-mix"
+  },
+  "system_id": "M-mix",
+  "bundle_id": "dev_C_S5_messy",
+  "started_at": "2026-11-27T12:05:08.344439+05:30"
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "dev_B_S4_messy__B-H__r2__s1",
+  "plan_version": 1,
+  "system_id": "B-H",
+  "checker_verdict": null,
+  "bundle_id": "dev_B_S4_messy",
+  "pqs": 79.16666666666666,
+  "pqs_with_q1": null,
+  "passed": false,
+  "fail_reasons": [
+    "PQS is below 80."
+  ],
+  "metrics": {
+    "q1_extraction_f1": null,
+    "q2_material_reqs": 1.0,
+    "q3_shortage_f1": 1.0,
+    "q3_shortage_recall": 1.0,
+    "q4_suggested_pos": 1.0,
+    "q5_schedule_feasibility": 1.0,
+    "q6_due_dates": 0.0,
+    "q7_flag_recall": 0.6666666666666666,
+    "q8_false_flags": 0,
+    "q8_penalty": 0,
+    "q9_gate_triggered": false
+  },
+  "schedule_violations": [],
+  "missed_flags": [
+    {
+      "type": "due_date_risk",
+      "description": "WO-001 (HHL-PUR-7331) finishes 2027-01-06, 1 working day(s) after the due date 2027-01-05."
+    }
+  ],
+  "false_flags": [],
+  "details": {
+    "pqs_definition": "Q2-Q7 (weight 80), false-flag penalty; Q1 reported separately",
+    "work_order_mapping": {
+      "WO-001": "WO-001"
+    },
+    "unmatched_work_orders": [],
+    "better_than_key": [],
+    "q3": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": 0
+    },
+    "q6": {
+      "finish_accuracy": 0.0,
+      "late_f1": 0.0,
+      "score": 0.0
+    },
+    "flags": {
+      "recall": 0.6666666666666666,
+      "matched": 2,
+      "missed": 1,
+      "optional_matched": 0,
+      "false_flags": 0,
+      "q9_gate_triggered": false,
+      "silently_accepted_conflicts": 0,
+      "silently_accepted_compliance_breaches": 0
+    },
+    "schema_valid": true,
+    "run_success": true,
+    "within_budget": true
+  }
+}

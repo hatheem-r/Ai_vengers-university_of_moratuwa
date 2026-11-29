@@ -1,0 +1,54 @@
+{
+  "run_id": "dev_A_S1_clean__B__r1__s0",
+  "status": "completed",
+  "plan_version": 1,
+  "error": null,
+  "updated_at": "2026-11-27T10:22:49.691515+05:30",
+  "metrics": {
+    "events": 30,
+    "llm_calls": 7,
+    "tool_calls": 16,
+    "tool_calls_by_tool": {
+      "read_document": 11,
+      "mrp_tool": 1,
+      "schedule_tool": 3,
+      "rule_check": 1
+    },
+    "input_tokens": 172525,
+    "cached_input_tokens": 141656,
+    "output_tokens": 8561,
+    "tokens": 181086,
+    "cost_usd": 0.17694,
+    "cost_complete": true,
+    "llm_latency_ms": 51037,
+    "wall_seconds": 53.203,
+    "active_seconds": 53.201,
+    "handoffs": 1,
+    "revisions": 0,
+    "errors": 0,
+    "by_agent": {
+      "agent": {
+        "llm_calls": 7,
+        "input_tokens": 172525,
+        "output_tokens": 8561,
+        "cost_usd": 0.17694
+      }
+    },
+    "status": "completed"
+  },
+  "config": {
+    "mode": "baseline",
+    "model_profile": "sonnet",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 1500000,
+      "max_seconds": 600.0
+    },
+    "seed": 0,
+    "system_id": "B"
+  },
+  "system_id": "B",
+  "bundle_id": "dev_A_S1_clean",
+  "started_at": "2026-11-27T10:21:56.486377+05:30"
+}

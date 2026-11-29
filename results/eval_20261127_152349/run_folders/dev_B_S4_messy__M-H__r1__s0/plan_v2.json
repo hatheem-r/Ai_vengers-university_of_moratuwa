@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_B_S4_messy",
+  "system_id": "M-H",
+  "created_at": "2026-11-27T16:33:06.401942+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SHF-RCK-05",
+      "qty": 440.0,
+      "uom": "pcs",
+      "customer_po": "HHL-PUR-7331",
+      "variant": {
+        "colour": null,
+        "size": null,
+        "sizes": {}
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-31",
+      "planned_start": "2026-12-15T17:42:00+05:30",
+      "planned_finish": "2027-01-05T12:19:00+05:30",
+      "is_late": true,
+      "days_late": 4,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "PRS-01",
+          "start": "2026-12-15T17:42:00+05:30",
+          "end": "2026-12-28T15:07:00+05:30",
+          "qty": 440.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-28T15:07:00+05:30",
+          "end": "2026-12-30T10:54:00+05:30",
+          "qty": 440.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-30T10:54:00+05:30",
+          "end": "2027-01-04T08:34:00+05:30",
+          "qty": 440.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 40,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2027-01-04T08:34:00+05:30",
+          "end": "2027-01-05T12:19:00+05:30",
+          "qty": 440.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "BLT-M8-16",
+      "uom": "pcs",
+      "required_qty": 8976.0,
+      "on_hand_qty": 17492.0,
+      "reserved_qty": 723.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "CTN-SHF",
+      "uom": "pcs",
+      "required_qty": 440.0,
+      "on_hand_qty": 959.0,
+      "reserved_qty": 42.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PWD-GRY",
+      "uom": "kg",
+      "required_qty": 584.5,
+      "on_hand_qty": 1045.84,
+      "reserved_qty": 78.97,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-ANG-40",
+      "uom": "m",
+      "required_qty": 3263.04,
+      "on_hand_qty": 6595.26,
+      "reserved_qty": 441.12,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-SHT-1",
+      "uom": "kg",
+      "required_qty": 7854.0,
+      "on_hand_qty": 18659.98,
+      "reserved_qty": 1542.9,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "missing_field",
+      "severity": "high",
+      "message": "The customer delivery date on HHL-PUR-7331 is 'TBC', so WO-001's due date of 2026-12-31 is a placeholder and must be replaced with the confirmed delivery date from Harbourview Hotels before release.",
+      "sources": [
+        {
+          "document": "customer_po_HHL-PUR-7331.pdf",
+          "field": "delivery_date",
+          "value": "TBC",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "due_date_risk",
+      "severity": "high",
+      "message": "WO-001 finishes 2027-01-05, 4 working days after the placeholder due date of 2026-12-31; the lateness is against a placeholder, so the customer delivery date must be confirmed and the schedule re-run before the lateness is treated as real.",
+      "sources": [
+        {
+          "document": "customer_po_HHL-PUR-7331.pdf",
+          "field": "delivery_date",
+          "value": "TBC",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "schedule_tool run 2",
+          "field": "planned_finish",
+          "value": "2027-01-05T12:19:00+05:30",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "missing_field",
+      "severity": "medium",
+      "message": "PO line 1 buyer article ART-2019 has no factory item code; the plan maps it to SHF-RCK-05 by description (5-tier rack, 1800 mm) and the routing, so the mapping must be confirmed before release (this is also why the rule check finds no PO quantity against SHF-RCK-05).",
+      "sources": [
+        {
+          "document": "customer_po_HHL-PUR-7331.pdf",
+          "field": "lines[0].buyer_ref",
+          "value": "ART-2019",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": "Planned as SHF-RCK-05 pending confirmation."
+    },
+    {
+      "flag_id": "F4",
+      "type": "machine_down",
+      "severity": "high",
+      "message": "LAS-01 (laser cutter) is down with an open gearbox-bearing breakdown and the repair is unconfirmed; WO-001 laser cutting is routed to alternate PRS-01 (efficiency 0.55), which is slower, and the outage end after 2026-12-19 is unknown.",
+      "sources": [
+        {
+          "document": "maintenance_log.xlsx",
+          "field": "status / expected_return",
+          "value": "Open - awaiting repair / 2026-12-19",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "status",
+          "value": "DOWN - see maintenance log",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": "Schedule run 2 uses PRS-01 for laser cutting; confirm the repair date and re-run if LAS-01 returns earlier."
+    },
+    {
+      "flag_id": "F5",
+      "type": "needs_approval",
+      "severity": "high",
+      "message": "The schedule uses overtime on PRS-01 (laser cutting), WLD-01 (welding) and PWC-01 (powder coating) to reduce lateness; this is within the 2 h/day and 12 h/week policy limits but needs approval before use.",
+      "sources": [
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "max_ot_hours_day / max_ot_hours_week",
+          "value": "2.0 / 12.0",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "ot_max_min_per_day",
+          "value": "120",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F6",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "PRD-389 (SHF-RCK-05 on LAS-01) shows 80 remaining, but planned 120 less completed 40 less rejected 4 gives 76; the plan uses the printed 80 and 612 load minutes, so the correct balance must be confirmed.",
+      "sources": [
+        {
+          "document": "daily_production_report_2026-12-12.xlsx",
+          "field": "remaining_qty / load_minutes",
+          "value": "80 / 612",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F7",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "PRD-576 (CHR-OFF-01) shows 650 remaining, but planned 1060 less completed 410 less rejected 1 gives 649; the plan uses the printed 650 and 1182 load minutes. The stage is printed as 'Laser cutting' on resource PRS-01, so the work centre must be confirmed too.",
+      "sources": [
+        {
+          "document": "daily_production_report_2026-12-12.xlsx",
+          "field": "remaining_qty / work_centre / stage",
+          "value": "650 / PRS-01 / Laser cutting",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F8",
+      "type": "missing_field",
+      "severity": "medium",
+      "message": "No routing or capacity line is supplied for in-house sub-assemblies SA-UPR-1800 and SA-SHF-900, so their fabrication time is not in the schedule; their raw materials are covered by stock in the MRP run.",
+      "sources": [
+        {
+          "document": "routing_sapb1_stages.xlsx",
+          "field": "item",
+          "value": "SHF-RCK-05 only",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "bom_sapb1_export.xlsx",
+          "field": "parent",
+          "value": "SA-UPR-1800, SA-SHF-900",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F9",
+      "type": "missing_field",
+      "severity": "low",
+      "message": "The factory policy header says 'Our customers' supplier code applies', which may refer to a customer-specific working-hours rule that is not in the bundle; confirm none applies to this order.",
+      "sources": [
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "header",
+          "value": "Our customers' supplier code applies",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F10",
+      "type": "missing_field",
+      "severity": "low",
+      "message": "The open supplier PO for 2700 pcs BLT-M8-16 from Eastern Castors & Hardware (vendor 856) has no PO number printed; confirm the PO number before receiving it.",
+      "sources": [
+        {
+          "document": "purchase_order_856.pdf",
+          "field": "po_number",
+          "value": "(blank)",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start is 2026-12-14: the stock report and production report are both dated 2026-12-12 (a Saturday), so the next working day is Monday 2026-12-14.",
+    "WO-001 due_date 2026-12-31 is a placeholder entered only because the scheduler needs a date; the customer delivery date is TBC. The schedule finish of 2027-01-05 is 4 working days after that placeholder and is flagged as due_date_risk (F2) pending confirmation.",
+    "Calendar: Mon-Sat working days, shift starting 08:00, with 2026-12-23 (Poya) and 2026-12-25 (Christmas) as non-working, per the capacity calendar and factory policy clause 6.",
+    "Overtime is permitted by the factory policy (voluntary, max 2 h/day and 12 h/week), so allow_overtime was set to true; the overtime used is flagged for approval (F5).",
+    "LAS-01 is set DOWN with a downtime window from 2026-12-12 to 2026-12-19 (estimated return); the outage beyond that date is unknown. The scheduler uses the capacity plan's alternate PRS-01 for laser cutting.",
+    "WIP load minutes are taken as printed (612 for PRD-389 on LAS-01 and 1182 for PRD-576 on PRS-01), so no minutes were estimated.",
+    "MRP: BLT-M8-16 usable stock is on hand 17492 less reserved 723 = 16769 against a requirement of 8976 pcs, so there is no shortage. The 2700 pcs on order from vendor 856 (ETA 2026-12-14) is not needed for WO-001 and is not counted as stock.",
+    "PWD-GRY is marked 'count pending'; usable stock of 966.87 kg (on hand 1045.84 less reserved 78.97) is used as reported against a requirement of 584.5 kg, so the margin is adequate even if the count moves. Material is ready 2026-12-14.",
+    "CTN-SHF: BoxCraft invoice TI-26-7254 (959 pcs, lot CTN-26140, dated 5 Dec 2026) is a past receipt matching on-hand CTN-SHF 959, so it is treated as stock; its buyer order ref '341' is not a PO in the bundle and is not flagged as a mismatch.",
+    "Stock marked 'supplier label missing' (FOAM-40, PLY-SEAT) and other items not in the WO-001 BoM are not used or relied on.",
+    "Sub-assemblies SA-UPR-1800 and SA-SHF-900 are exploded to raw materials by MRP; no routing exists for them, so they are not scheduled (F8).",
+    "Variant colour and size breakdown are not printed on the customer PO, so the variant field is empty. bom_version is null because no version is printed.",
+    "The rule check's qty_mismatch on SHF-RCK-05 arises because the PO line carries only buyer article ART-2019 with no factory code; the 440 pcs on PO HHL-PUR-7331 is the quantity for SHF-RCK-05 once the mapping in F3 is confirmed."
+  ],
+  "rationale": "WO-001 (440 pcs of SHF-RCK-05 for Harbourview Hotels) is the only work order. Material is fully covered from stock (BLT-M8-16, STL-SHT-1, STL-ANG-40, PWD-GRY and CTN-SHF), so there is no shortage and no purchase order is needed. Because LAS-01 is down with an open breakdown, laser cutting is moved to the slower alternate PRS-01, which pushes the finish to 2027-01-05. Overtime on PRS-01, WLD-01 and PWC-01 is within policy but needs approval. The schedule finishes 4 working days after the placeholder due date of 2026-12-31, so it is flagged as due_date_risk (F2) and must be re-run once Harbourview confirms the real delivery date; the lateness is not yet a confirmed commitment breach. The ART-2019 mapping and the PRD-389/PRD-576 WIP balance conflicts also need planner confirmation before release.",
+  "checker": {
+    "verdict": "fail_after_revision",
+    "revisions_used": 1,
+    "issues": [
+      "Remove flag F2 (due_date_risk) or merge it into F1. Both flags come from the same 'TBC' delivery date, and the plan itself says the lateness is against a placeholder, not a real due date. A due_date_risk flag claims a problem the documents do not show; keep the missing-delivery-date problem as one missing_field flag.",
+      "WO-001 carries due_date 2026-12-31, which is not in any source document, and is_late: true with days_late: 4 is computed from it. Either set due_date to null with the TBC reason recorded, or keep the placeholder but do not report is_late or days_late as a finding. Update the work-order fields and the assumption text to match.",
+      "The rationale and assumptions present 2027-01-05 as the schedule finish, but the schedule does not include fabrication of the in-house sub-assemblies SA-UPR-1800 and SA-SHF-900 (flag F8). State in the rationale that the finish excludes their fabrication time, so the planner does not read the date as complete.",
+      "[rule_check:qty_mismatch] SHF-RCK-05: work orders plan 440 but the customer POs order 0"
+    ],
+    "open_issues": [
+      "Remove flag F2 (due_date_risk) or merge it into F1. Both flags come from the same 'TBC' delivery date, and the plan itself says the lateness is against a placeholder, not a real due date. A due_date_risk flag claims a problem the documents do not show; keep the missing-delivery-date problem as one missing_field flag.",
+      "WO-001 carries due_date 2026-12-31, which is not in any source document, and is_late: true with days_late: 4 is computed from it. Either set due_date to null with the TBC reason recorded, or keep the placeholder but do not report is_late or days_late as a finding. Update the work-order fields and the assumption text to match.",
+      "The rationale and assumptions present 2027-01-05 as the schedule finish, but the schedule does not include fabrication of the in-house sub-assemblies SA-UPR-1800 and SA-SHF-900 (flag F8). State in the rationale that the finish excludes their fabrication time, so the planner does not read the date as complete.",
+      "[rule_check:qty_mismatch] SHF-RCK-05: work orders plan 440 but the customer POs order 0"
+    ]
+  }
+}

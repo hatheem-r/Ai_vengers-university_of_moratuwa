@@ -1,0 +1,10 @@
+bundle_id,checker_verdict,cost_usd,dataset,error_code,latency_s,llm_calls,mess_level,n_orders,passed,pqs,pqs_with_q1,repeat,run_id,scenario,success,system_id,tokens,false_flags,q1,q2,q3,q3_recall,q4,q5,q6,q7
+dev_A_S1_clean,,0.137741,development,,35.368,5,clean,1,True,100.0,,1,dev_A_S1_clean__B__r1__s0,S1,True,B,125034,0,,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+dev_A_S1_clean,pass,0.308062,development,,50.063,15,clean,1,True,100.0,96.45081727352536,1,dev_A_S1_clean__M-S__r1__s0,S1,True,M-S,107093,0,0.7752184273232725,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+dev_A_S1_clean,pass,0.106977,development,,63.323,15,clean,1,True,100.0,95.38388700386648,1,dev_A_S1_clean__M-mix__r1__s0,S1,True,M-mix,120690,0,0.7076461769115443,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+dev_B_S3_typical,,0.100187,development,,35.186,4,typical,1,True,100.0,,1,dev_B_S3_typical__B__r1__s0,S3,True,B,96931,0,,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+dev_B_S3_typical,pass,0.231714,development,,55.166,14,typical,1,True,100.0,97.31938542007192,1,dev_B_S3_typical__M-S__r1__s0,S3,True,M-S,102992,0,0.8302277432712215,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+dev_B_S3_typical,pass,0.211063,development,,115.579,19,typical,1,True,94.0,90.76405225215458,1,dev_B_S3_typical__M-mix__r1__s0,S3,True,M-mix,191301,3,0.7950566426364571,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+dev_C_S5_messy,,0.139885,development,,59.565,5,messy,2,True,98.0,,1,dev_C_S5_messy__B__r1__s0,S5,True,B,138836,1,,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+dev_C_S5_messy,,0.148301,development,internal,42.173,14,messy,2,False,0.0,,1,dev_C_S5_messy__M-S__r1__s0,S5,False,M-S,54780,,,,,,,,,
+dev_C_S5_messy,,0,development,internal,1.161,0,messy,2,False,0.0,,1,dev_C_S5_messy__M-mix__r1__s0,S5,False,M-mix,0,,,,,,,,,

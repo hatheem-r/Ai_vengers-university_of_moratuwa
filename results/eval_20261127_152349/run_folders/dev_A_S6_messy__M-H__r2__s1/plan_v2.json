@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_A_S6_messy",
+  "system_id": "M-H",
+  "created_at": "2026-11-27T15:55:26.449107+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SC-TEE-114",
+      "qty": 2520.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-2455",
+      "variant": {
+        "colour": "Black (sizes provisional: PO split pro-rated to 2520 pcs, pending buyer confirmation)",
+        "size": null,
+        "sizes": {
+          "S": 252,
+          "M": 756,
+          "L": 756,
+          "XL": 504,
+          "XXL": 252
+        }
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-26",
+      "planned_start": "2026-12-14T08:00:00+05:30",
+      "planned_finish": "2026-12-19T10:32:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-14T08:00:00+05:30",
+          "end": "2026-12-15T08:10:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-15T08:10:00+05:30",
+          "end": "2026-12-18T09:38:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-18T09:38:00+05:30",
+          "end": "2026-12-19T10:32:00+05:30",
+          "qty": 2520.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "1x1 rib fabric, Black",
+      "uom": "kg",
+      "required_qty": 32.06,
+      "on_hand_qty": 62.3,
+      "reserved_qty": 4.2,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Export carton 5-ply 60x40x30",
+      "uom": "pcs",
+      "required_qty": 71.0,
+      "on_hand_qty": 121.0,
+      "reserved_qty": 8.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Hang tag with barcode",
+      "uom": "pcs",
+      "required_qty": 2546.0,
+      "on_hand_qty": 6601.0,
+      "reserved_qty": 468.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Polybag 30x40 cm, printed warning",
+      "uom": "pcs",
+      "required_qty": 2546.0,
+      "on_hand_qty": 4479.0,
+      "reserved_qty": 181.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed care label",
+      "uom": "pcs",
+      "required_qty": 2546.0,
+      "on_hand_qty": 4765.0,
+      "reserved_qty": 491.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Sewing thread poly 40/2, 5000 m cone",
+      "uom": "cone",
+      "required_qty": 53.0,
+      "on_hand_qty": 126.0,
+      "reserved_qty": 8.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Single jersey 180 gsm, Black",
+      "uom": "kg",
+      "required_qty": 480.82,
+      "on_hand_qty": 1163.03,
+      "reserved_qty": 36.61,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Woven main label",
+      "uom": "pcs",
+      "required_qty": 2546.0,
+      "on_hand_qty": 5875.0,
+      "reserved_qty": 440.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "conflict",
+      "severity": "high",
+      "message": "Customer PO NWO-PO-2455 orders 2880 pcs (line amount 9,792 USD) but sales order confirmation S14682 shows 2520 pcs (8,568 USD); the plan uses 2520 from the later document, so the buyer must confirm the quantity and re-cut the size split before production.",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-2455.pdf",
+          "field": "lines[0].qty",
+          "value": "2880",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "sales_order_confirmation_NWO-PO-2455.pdf",
+          "field": "qty",
+          "value": "2520",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "missing_field",
+      "severity": "medium",
+      "message": "The style code on customer PO NWO-PO-2455 is cut off ('SC-TEE-1…'), so the PO line could not be linked to the item master; the plan uses SC-TEE-114 (BoM and routing style) while the sales order prints TEE-CRW-BLK, so the item mapping must be confirmed.",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-2455.pdf",
+          "field": "description",
+          "value": "SC-TEE-1… (truncated)",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "sales_order_confirmation_NWO-PO-2455.pdf",
+          "field": "item_code",
+          "value": "TEE-CRW-BLK",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "bom_techpack.xlsx",
+          "field": "products",
+          "value": "SC-TEE-114",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "On the 12 Dec production report, the LINE-1 open-order balance for WH/MO/00392 (530 pcs, sewn 330) does not agree with the report's daily total of 821 pcs; the plan loads the printed balances as sewing WIP, so the LINE-1 floor WIP must be verified before release.",
+      "sources": [
+        {
+          "document": "hourly_production_report_2026-12-12.xlsx",
+          "field": "open_orders[0].sewn",
+          "value": "330",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "hourly_production_report_2026-12-12.xlsx",
+          "field": "lines[0].total",
+          "value": "821",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start 2026-12-14: the latest report date is the production report of 2026-12-12 (Saturday); the stock report has no as-of date, so it is assumed to be a current snapshot and should be confirmed.",
+    "Working calendar Mon-Sat with holidays 2026-12-23 (Poya) and 2026-12-25 (Christmas) from the capacity plan calendar; Sundays are rest days. The 2027-01-01 marking is outside the horizon and was not used.",
+    "Quantity 2520 pcs is taken from sales order confirmation S14682 (later than the PO); the variant sizes are the PO split pro-rated by 0.875 to 2520 and are provisional until the buyer confirms the split.",
+    "rule_check qty_mismatch (SC-TEE-114: work orders plan 2520, customer POs order 0) arises because the PO style code is unreadable, so the rule could not link the PO line to the item. The 2880 vs 2520 difference is covered by flag F1.",
+    "Item codes: stock, BoM and tool inputs use the BoM component names as printed because the stock report and tech pack carry no master-data codes. The export carton is the name 'Export carton 5-ply 60x40x30', the same as the supplier PO line CTN-5PLY.",
+    "Stock is summed over lots: single jersey Black 1163.03 kg (reserved 36.61); rib Black 62.30 kg (reserved 4.2). Count-pending items (PLY-26390, LBL-26220), the 'partly wet' woven main label LBL-26770 and the BTN-26870 remark are kept as usable; the cover is several times the need, so no shortage results.",
+    "Open PO P00607 (25 cartons, ETA 2026-12-14) is included as open supply but is not needed to cover WO-001.",
+    "Supplier invoice SI/26/3990 (126 cones THR-26560, received 04/12/2026) is for stock already on hand and quotes P00368, which is not in the bundle; it is not treated as open supply.",
+    "Routing used as printed: Cutting on CUT-01 (0.6 min/pc, 45 min setup), Sewing on LINE-1 (9.2 min/pc, 90 min setup), Finishing and packing on PACK-01 (1.8 min/pc, 30 min setup).",
+    "CK-01 breakdown on CUT-01 is Closed and ended 2026-11-30, before the planning start, so CUT-01 is Running with no downtime window.",
+    "WIP loaded from the production report open-order balances: LINE-1 530 pcs (SAM 9.2), LINE-2 230 pcs (SAM 18.5), LINE-3 300 pcs (SAM 11.4); no remaining-minutes column was printed, so remaining_qty was given.",
+    "Overtime was allowed in the tool, but the schedule finishes 2026-12-19, a week before the 2026-12-26 due date, so no overtime is used and no approval is needed under the policy."
+  ],
+  "rationale": "WO-001 is the only work order; it is planned at 2520 pcs from the later sales order confirmation, since the PO's 2880 pcs conflicts with it. The variant sizes are the PO split pro-rated to 2520 and labelled provisional, so the size breakdown no longer contradicts the quantity. MRP shows no shortages: stock covers the BoM with wastage, and the open carton PO is not needed. The schedule (run 2) finishes cutting, sewing and packing on 2026-12-19, ahead of the 2026-12-26 ex-factory date, with no overtime and no late work orders, after loading the WIP on LINE-1, LINE-2 and LINE-3. The qty_mismatch rule result arises because the unreadable PO style code prevented linking the PO line; the 2880 vs 2520 difference is handled by flag F1, and the buyer must confirm quantity and item code (F1, F2) before cutting starts. The LINE-1 WIP balance conflict (F3) is flagged for verification, since it changes the sewing start.",
+  "checker": {
+    "verdict": "fail_after_revision",
+    "revisions_used": 1,
+    "issues": [
+      "WO-001 variant sizes (S 252, M 756, L 756, XL 504, XXL 252) are not in any source document. They are a pro-rated split the planner computed. Either use the sizes printed on customer PO NWO-PO-2455 (288/864/864/576/288, total 2880) or leave the size breakdown unset and marked pending the buyer's split. Do not present computed sizes as the variant.",
+      "Reconsider the WO-001 quantity against the flag. The customer PO orders 2880 pcs and the sales order confirmation shows 2520. Either plan to the PO quantity or state clearly that 2520 is a provisional planning figure pending buyer confirmation, and keep F1 consistent with that choice.",
+      "The rationale says the schedule is 'run 2', but the plan does not identify a schedule_run. Add the schedule_run identifier of the schedule_tool run the text describes, so the work-order times can be traced to it.",
+      "The LINE-1 WIP taken from WH/MO/00392 is for style SC-TEE-114 in colour Grey (TEE-CRW-GRY, buyer Northwind), but WO-001 is Black. The plan loads this 530-pc balance as sewing WIP without saying which order it belongs to. Either exclude it from WO-001's sewing start or state explicitly that it is grey stock on a different order, and update the rationale and F3 to match.",
+      "[rule_check:qty_mismatch] SC-TEE-114: work orders plan 2520 but the customer POs order 0"
+    ],
+    "open_issues": [
+      "WO-001 variant sizes (S 252, M 756, L 756, XL 504, XXL 252) are not in any source document. They are a pro-rated split the planner computed. Either use the sizes printed on customer PO NWO-PO-2455 (288/864/864/576/288, total 2880) or leave the size breakdown unset and marked pending the buyer's split. Do not present computed sizes as the variant.",
+      "Reconsider the WO-001 quantity against the flag. The customer PO orders 2880 pcs and the sales order confirmation shows 2520. Either plan to the PO quantity or state clearly that 2520 is a provisional planning figure pending buyer confirmation, and keep F1 consistent with that choice.",
+      "The rationale says the schedule is 'run 2', but the plan does not identify a schedule_run. Add the schedule_run identifier of the schedule_tool run the text describes, so the work-order times can be traced to it.",
+      "The LINE-1 WIP taken from WH/MO/00392 is for style SC-TEE-114 in colour Grey (TEE-CRW-GRY, buyer Northwind), but WO-001 is Black. The plan loads this 530-pc balance as sewing WIP without saying which order it belongs to. Either exclude it from WO-001's sewing start or state explicitly that it is grey stock on a different order, and update the rationale and F3 to match.",
+      "[rule_check:qty_mismatch] SC-TEE-114: work orders plan 2520 but the customer POs order 0"
+    ]
+  }
+}

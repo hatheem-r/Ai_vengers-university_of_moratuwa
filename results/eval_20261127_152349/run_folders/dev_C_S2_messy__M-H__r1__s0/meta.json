@@ -1,0 +1,61 @@
+{
+  "run_id": "dev_C_S2_messy__M-H__r1__s0",
+  "status": "failed",
+  "plan_version": 0,
+  "error": {
+    "code": "infrastructure",
+    "message": "AnthropicConnectionError: Connection error."
+  },
+  "updated_at": "2026-11-27T18:04:01.806087+05:30",
+  "metrics": {
+    "events": 52,
+    "llm_calls": 15,
+    "tool_calls": 4,
+    "tool_calls_by_tool": {
+      "mrp_tool": 1,
+      "schedule_tool": 3
+    },
+    "input_tokens": 93068,
+    "cached_input_tokens": 64027,
+    "output_tokens": 24170,
+    "tokens": 117238,
+    "cost_usd": 0.016354,
+    "cost_complete": true,
+    "llm_latency_ms": 108020,
+    "wall_seconds": 4268.312,
+    "active_seconds": 4268.312,
+    "handoffs": 1,
+    "revisions": 0,
+    "errors": 5,
+    "by_agent": {
+      "intake": {
+        "llm_calls": 12,
+        "input_tokens": 36558,
+        "output_tokens": 14110,
+        "cost_usd": 0.008939
+      },
+      "planner": {
+        "llm_calls": 3,
+        "input_tokens": 56510,
+        "output_tokens": 10060,
+        "cost_usd": 0.007415
+      }
+    },
+    "status": "failed"
+  },
+  "config": {
+    "mode": "multi_agent",
+    "model_profile": "haiku",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 600000,
+      "max_seconds": 600.0
+    },
+    "seed": 0,
+    "system_id": "M-H"
+  },
+  "system_id": "M-H",
+  "bundle_id": "dev_C_S2_messy",
+  "started_at": "2026-11-27T16:52:53.493359+05:30"
+}

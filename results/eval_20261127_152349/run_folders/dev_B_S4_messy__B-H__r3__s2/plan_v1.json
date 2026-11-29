@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_B_S4_messy",
+  "system_id": "B-H",
+  "created_at": "2026-11-27T16:30:46.849592+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SHF-RCK-05",
+      "qty": 440.0,
+      "uom": "pcs",
+      "customer_po": "HHL-PUR-7331",
+      "variant": {
+        "colour": null,
+        "size": null,
+        "sizes": null
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2027-01-08",
+      "planned_start": "2026-12-15T17:42:00+05:30",
+      "planned_finish": "2027-01-07T08:19:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "PRS-01",
+          "start": "2026-12-15T17:42:00+05:30",
+          "end": "2026-12-28T15:07:00+05:30",
+          "qty": 440.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-28T15:07:00+05:30",
+          "end": "2026-12-30T14:54:00+05:30",
+          "qty": 440.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-30T14:54:00+05:30",
+          "end": "2027-01-05T12:34:00+05:30",
+          "qty": 440.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 40,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2027-01-05T12:34:00+05:30",
+          "end": "2027-01-07T08:19:00+05:30",
+          "qty": 440.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "BLT-M8-16",
+      "uom": "pcs",
+      "required_qty": 8976.0,
+      "on_hand_qty": 17492.0,
+      "reserved_qty": 723.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "CTN-SHF",
+      "uom": "pcs",
+      "required_qty": 440.0,
+      "on_hand_qty": 959.0,
+      "reserved_qty": 42.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PWD-GRY",
+      "uom": "kg",
+      "required_qty": 584.5,
+      "on_hand_qty": 1045.84,
+      "reserved_qty": 78.97,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-ANG-40",
+      "uom": "m",
+      "required_qty": 3263.04,
+      "on_hand_qty": 6595.26,
+      "reserved_qty": 441.12,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-SHT-1",
+      "uom": "kg",
+      "required_qty": 7854.0,
+      "on_hand_qty": 18659.98,
+      "reserved_qty": 1542.9,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "machine_down",
+      "severity": "high",
+      "message": "LAS-01 fibre laser is down (open breakdown, gearbox bearing, expected return 19/12/2026); WO-001 laser cutting is moved to the alternate PRS-01 at 55% efficiency, which needs overtime.",
+      "sources": [
+        {
+          "document": "maintenance_log.xlsx",
+          "field": "Status",
+          "value": "Open - awaiting repair",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "Status",
+          "value": "DOWN - see maintenance log",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": false,
+      "resolution": "Scheduled laser cutting on PRS-01 (alternate for LAS-01) from 15 Dec; WO-001 finishes 7 Jan 2027 in run 1."
+    },
+    {
+      "flag_id": "F2",
+      "type": "missing_field",
+      "severity": "high",
+      "message": "Customer PO HHL-PUR-7331 has delivery date TBC, so the due date for WO-001 is unknown; a provisional due date of 2027-01-08 was used for scheduling and must be confirmed with the buyer.",
+      "sources": [
+        {
+          "document": "customer_po_HHL-PUR-7331.pdf",
+          "field": "delivery_date",
+          "value": "TBC",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "The plan needs 2 h/day overtime on PRS-01 (Mon-Sat, about 12 h/week) for laser cutting; it is within the HR-07 limits but needs approval before work starts.",
+      "sources": [
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "max_ot_hours_day",
+          "value": 2,
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "OT allowed (h/day)",
+          "value": 2,
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Item ART-2019 on the customer PO is not in master data; mapped to SHF-RCK-05 by identical description ('Rack shelving unit, 5 tier, 1800 mm').",
+    "Planning start 14 Dec 2026: the latest reports are dated 12 Dec 2026 and 13 Dec is a Sunday.",
+    "Holidays 23 Dec (Poya) and 25 Dec (Christmas) are non-working.",
+    "Stock: on hand less reserved used as usable; PWD-GRY count is pending per the inventory report, so the powder figure is unconfirmed.",
+    "PO-856 (2,700 BLT-M8-16, ETA 14 Dec) is not needed for WO-001 because on-hand usable stock covers the bolts; it is kept as extra stock.",
+    "Invoice TI-26-7254 (959 cartons, lot CTN-26140) matches the CTN-SHF on-hand stock; it quotes order 341, not in the bundle, and is not flagged.",
+    "WIP: PRD-389 (SHF-RCK-05 laser, 612 min) on LAS-01 and PRD-576 (1182 min) on PRS-01 are loaded as printed remaining minutes.",
+    "Routing per SAP B1 stages; BoM wastage taken from the Scrap % column."
+  ],
+  "rationale": "Only one work order (440 racks from PO HHL-PUR-7331). All materials are covered from usable stock, so there is no shortage and no PO is needed. LAS-01 is down until 19 Dec, so laser cutting runs on the PRS-01 alternate with 2 h/day overtime, which stays within HR-07 but needs approval. The schedule finishes 7 Jan 2027 (run 1). Without overtime (run 2) the job finishes 9 Jan, so overtime is the only way to meet the provisional due date. The PO due date is TBC, so the due date must be confirmed before release.",
+  "checker": null
+}

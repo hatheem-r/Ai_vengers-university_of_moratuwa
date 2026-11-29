@@ -1,0 +1,77 @@
+{
+  "run_id": "dev_A_S7_typical__M-H__r2__s1",
+  "plan_version": 2,
+  "system_id": "M-H",
+  "checker_verdict": "fail_after_revision",
+  "bundle_id": "dev_A_S7_typical",
+  "pqs": 69.61111111111111,
+  "pqs_with_q1": 69.39301285589715,
+  "passed": false,
+  "fail_reasons": [
+    "PQS is below 80."
+  ],
+  "metrics": {
+    "q1_extraction_f1": 0.7222982216142272,
+    "q2_material_reqs": 0.8888888888888888,
+    "q3_shortage_f1": 1.0,
+    "q3_shortage_recall": 1.0,
+    "q4_suggested_pos": 1.0,
+    "q5_schedule_feasibility": 1.0,
+    "q6_due_dates": 1.0,
+    "q7_flag_recall": 0.0,
+    "q8_false_flags": 2,
+    "q8_penalty": -4,
+    "q9_gate_triggered": false
+  },
+  "schedule_violations": [],
+  "missed_flags": [
+    {
+      "type": "capacity_overload",
+      "description": "Three orders compete for the same sewing capacity; not all can meet their due dates even with policy overtime."
+    }
+  ],
+  "false_flags": [
+    {
+      "flag_id": "F1",
+      "type": "missing_field"
+    },
+    {
+      "flag_id": "F2",
+      "type": "missing_field"
+    }
+  ],
+  "details": {
+    "pqs_definition": "Q2-Q7 (weight 80), false-flag penalty; Q1 reported separately",
+    "work_order_mapping": {
+      "WO-001": "WO-001",
+      "WO-002": "WO-002",
+      "WO-003": "WO-003"
+    },
+    "unmatched_work_orders": [],
+    "better_than_key": [],
+    "q3": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": 0
+    },
+    "q6": {
+      "finish_accuracy": 1.0,
+      "late_f1": 1.0,
+      "score": 1.0
+    },
+    "flags": {
+      "recall": 0.0,
+      "matched": 0,
+      "missed": 1,
+      "optional_matched": 1,
+      "false_flags": 2,
+      "q9_gate_triggered": false,
+      "silently_accepted_conflicts": 0,
+      "silently_accepted_compliance_breaches": 0
+    },
+    "schema_valid": true,
+    "run_success": true,
+    "within_budget": true
+  }
+}

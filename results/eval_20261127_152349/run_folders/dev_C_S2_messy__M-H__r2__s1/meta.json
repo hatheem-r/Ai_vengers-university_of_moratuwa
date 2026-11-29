@@ -1,0 +1,45 @@
+{
+  "run_id": "dev_C_S2_messy__M-H__r2__s1",
+  "status": "failed",
+  "plan_version": 0,
+  "error": {
+    "code": "infrastructure",
+    "message": "AnthropicConnectionError: Connection error."
+  },
+  "updated_at": "2026-11-27T18:04:15.128928+05:30",
+  "metrics": {
+    "events": 59,
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tool_calls_by_tool": {},
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "tokens": 0,
+    "cost_usd": 0,
+    "cost_complete": true,
+    "llm_latency_ms": 0,
+    "wall_seconds": 13.32,
+    "active_seconds": 13.32,
+    "handoffs": 0,
+    "revisions": 0,
+    "errors": 45,
+    "by_agent": {},
+    "status": "failed"
+  },
+  "config": {
+    "mode": "multi_agent",
+    "model_profile": "haiku",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 600000,
+      "max_seconds": 600.0
+    },
+    "seed": 1,
+    "system_id": "M-H"
+  },
+  "system_id": "M-H",
+  "bundle_id": "dev_C_S2_messy",
+  "started_at": "2026-11-27T18:04:01.808623+05:30"
+}

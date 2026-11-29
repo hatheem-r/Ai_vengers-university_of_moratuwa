@@ -1,0 +1,52 @@
+{
+  "run_id": "dev_C_S5_messy__M-S__r1__s0",
+  "status": "failed",
+  "plan_version": 0,
+  "error": {
+    "code": "internal",
+    "message": "AnthropicInvalidRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChSy6qoD8xwa2Z18mwQbc'}"
+  },
+  "updated_at": "2026-11-27T12:05:08.342714+05:30",
+  "metrics": {
+    "events": 48,
+    "llm_calls": 14,
+    "tool_calls": 0,
+    "tool_calls_by_tool": {},
+    "input_tokens": 42799,
+    "cached_input_tokens": 32698,
+    "output_tokens": 11981,
+    "tokens": 54780,
+    "cost_usd": 0.148301,
+    "cost_complete": true,
+    "llm_latency_ms": 253719,
+    "wall_seconds": 42.173,
+    "active_seconds": 42.173,
+    "handoffs": 1,
+    "revisions": 0,
+    "errors": 2,
+    "by_agent": {
+      "intake": {
+        "llm_calls": 14,
+        "input_tokens": 42799,
+        "output_tokens": 11981,
+        "cost_usd": 0.148301
+      }
+    },
+    "status": "failed"
+  },
+  "config": {
+    "mode": "multi_agent",
+    "model_profile": "sonnet",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 1500000,
+      "max_seconds": 600.0
+    },
+    "seed": 0,
+    "system_id": "M-S"
+  },
+  "system_id": "M-S",
+  "bundle_id": "dev_C_S5_messy",
+  "started_at": "2026-11-27T12:04:26.168623+05:30"
+}

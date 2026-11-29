@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_A_S1_clean",
+  "system_id": "M-S",
+  "created_at": "2026-11-27T10:25:47.546746+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 2760.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-2408",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 276,
+          "M": 828,
+          "L": 828,
+          "XL": 552,
+          "XXL": 276
+        }
+      },
+      "bom_version": "v1",
+      "priority": 1,
+      "due_date": "2026-12-17",
+      "planned_start": "2026-12-07T13:47:00+05:30",
+      "planned_finish": "2026-12-21T09:13:00+05:30",
+      "is_late": true,
+      "days_late": 3,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-07T13:47:00+05:30",
+          "end": "2026-12-08T16:00:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-3",
+          "start": "2026-12-12T11:42:00+05:30",
+          "end": "2026-12-19T08:32:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-19T08:32:00+05:30",
+          "end": "2026-12-21T09:13:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "CTN-5PLY",
+      "uom": "pcs",
+      "required_qty": 58.0,
+      "on_hand_qty": 90.0,
+      "reserved_qty": 9.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "ELS-30MM",
+      "uom": "m",
+      "required_qty": 2132.1,
+      "on_hand_qty": 4586.79,
+      "reserved_qty": 386.49,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "FAB-SPX-BLK",
+      "uom": "kg",
+      "required_qty": 637.56,
+      "on_hand_qty": 1315.76,
+      "reserved_qty": 85.46,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "LBL-CARE",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5580.0,
+      "reserved_qty": 459.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "LBL-MAIN",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5125.0,
+      "reserved_qty": 203.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PLY-BAG",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 4153.0,
+      "reserved_qty": 168.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "TAG-HNG",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5602.0,
+      "reserved_qty": 430.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "THR-PL-40",
+      "uom": "cone",
+      "required_qty": 73.0,
+      "on_hand_qty": 128.0,
+      "reserved_qty": 5.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "due_date_risk",
+      "severity": "high",
+      "message": "Without overtime WO-001 (sewing on LINE-3) finishes on 2026-12-21 09:13, 3 working days after the 2026-12-17 ex-factory date. With overtime it finishes on 2026-12-17 at 15:13, so slack is under 2 hours. If the date slips, the PO requires the buyer to be told in writing immediately.",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-2408.pdf",
+          "field": "delivery_date",
+          "value": "2026-12-17",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "routing_odoo_operations.xlsx",
+          "field": "Sewing work_centre / std_min_per_unit",
+          "value": "LINE-3 / 11.4 min per unit",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "hourly_production_report_2026-12-05.xlsx",
+          "field": "open_orders",
+          "value": "Existing WIP on LINE-1, LINE-2 and LINE-3",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "needs_approval",
+      "severity": "high",
+      "message": "Meeting 2026-12-17 needs overtime of up to 120 min/day on LINE-3 (sewing, 2026-12-11 to 2026-12-16) and on PACK-01 (2026-12-16 to 2026-12-17). The scheduler marks both as needing approval. This stays within HR-07 (2 h/day; at most 12 h/week, since the overtime days fall in the weeks of 12-07 and 12-14 and the later week has at most 5 such days; voluntary; paid at least 125%). The planner should confirm volunteers and approve, or move the due date with the buyer.",
+      "sources": [
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "ot_max_min_per_day",
+          "value": "120 for LINE-3 and PACK-01",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "max_ot_hours_day / max_ot_hours_week / ot_voluntary",
+          "value": "2 / 12 / true",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "missing_field",
+      "severity": "medium",
+      "message": "The customer PO has no factory item code, and the buyer style SC-LEG-308 is printed split across lines. I mapped it to LEG-LDS-BLK through the BoM, routing and production report. Please confirm the style and the mapping.",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-2408.pdf",
+          "field": "item_code / buyer_ref",
+          "value": "null / SC-LEG-308",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "bom_techpack.xlsx",
+          "field": "products",
+          "value": "LEG-LDS-BLK (tech pack style SC-LEG-308)",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F4",
+      "type": "missing_field",
+      "severity": "medium",
+      "message": "The production report prints no WIP load minutes. I estimated them as balance-to-sew x SAM: LINE-1 10,488, LINE-2 3,515 and LINE-3 2,622 min. The schedule, and so whether the due date is met, depends on these figures, so IE or production should supply the real load.",
+      "sources": [
+        {
+          "document": "hourly_production_report_2026-12-05.xlsx",
+          "field": "open_orders.balance_to_sew / sam",
+          "value": "1140 x 9.2, 190 x 18.5, 230 x 11.4",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F5",
+      "type": "missing_field",
+      "severity": "low",
+      "message": "The stock report has no as-of date, so I assumed it is current as of the 2026-12-05 production report.",
+      "sources": [
+        {
+          "document": "stock_on_hand_odoo.xlsx",
+          "field": "as_of",
+          "value": "null",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F6",
+      "type": "invoice_po_mismatch",
+      "severity": "low",
+      "message": "Invoice INV/26/3931 (5,125 woven main labels, lot LBL-26050) refers to purchaser order P00314. No supplier PO with that number is on file, and the invoice has no item code. Please match it to a PO and confirm the item is LBL-MAIN.",
+      "sources": [
+        {
+          "document": "supplier_invoice_INV-26-3931.pdf",
+          "field": "purchaser order reference / item_code",
+          "value": "P00314 / empty",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "stock_on_hand_odoo.xlsx",
+          "field": "LBL-MAIN lot LBL-26050 on_hand",
+          "value": "5125",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start is Monday 2026-12-07. The latest report is the 2026-12-05 production report (a Saturday), and Sunday 2026-12-06 is a rest day. Holidays are 2026-12-23 and 2026-12-25, and Sundays are non-working.",
+    "The PO style SC-LEG-308 maps to master item LEG-LDS-BLK (BoM v1, black). The size breakdown S 276, M 828, L 828, XL 552 and XXL 276 sums to 2,760.",
+    "The final schedule (latest schedule_tool output) is: cutting on CUT-01 from 2026-12-07 08:00 to 12-08 10:13; sewing on LINE-3 from 12-11 11:42 to 12-16 16:32 with overtime; finishing and packing on PACK-01 from 12-16 16:32 to 12-17 15:13 with overtime. WO-001 is not late (days_late 0). The WIP on LINE-1, LINE-2 and LINE-3 is loaded (estimated minutes, see F4). The no-overtime run finishes on 2026-12-21 at 09:13, which is 3 working days late.",
+    "No materials are short. MRP found enough usable stock for fabric, elastic, thread, labels, hang tags, poly bags and cartons, and material_ready is 2026-12-07. CTN-5PLY needs 58 against 81 usable. Supplier PO P00805 (25 cartons, printed 12/08, read as 8 Dec 2026) is not needed. The 25 pcs and the date format should still be confirmed.",
+    "Solid-size packing at 48 pcs per carton gives about 60 cartons (partial cartons per size) against 58 in the BoM. Usable stock of 81 still covers it.",
+    "Maintenance log: BH-201 on LINE-2 is Closed, so no work centre is marked DOWN and no downtime windows are entered.",
+    "The capacity plan 'units' are used as given. Whether they mean operators or tables should be checked.",
+    "The existing LINE-3 order WH/MO/00707 (SC-LEG-308, 400 pcs, buyer Bluefjord Retail AB) is treated as separate WIP, not as part of NWO-PO-2408.",
+    "The hang tag placement in the BoM looks like a copy-paste and has no effect on planning."
+  ],
+  "rationale": "The MRP run shows no shortages and materials are ready on 2026-12-07, so the schedule is driven by capacity. Sewing stays on LINE-3 per the routing, with all three lines' WIP loaded; I did not move it to LINE-1, which is busy with the tee order. Without overtime the order finishes on 2026-12-21, 3 working days late. Using up to 2 h/day of overtime on LINE-3 and PACK-01 brings the finish to 2026-12-17 at 15:13, within the HR-07 limits of 2 h/day and 12 h/week. Overtime is voluntary and needs planner approval, so this is flagged. The WIP minutes are estimates and the margin is under 2 hours, so the planner should confirm the real load and be ready to warn the buyer in writing.",
+  "checker": {
+    "verdict": "fail_after_revision",
+    "revisions_used": 1,
+    "issues": [
+      "The work order contradicts the plan's rationale, assumptions and flags. WO-001 is the no-overtime schedule: is_late true, days_late 3, planned_finish 2026-12-21T09:13, and uses_overtime false on every operation. The rationale, F2 and the assumptions say the plan relies on overtime on LINE-3 and PACK-01 to finish on 2026-12-17 at 15:13 with days_late 0. Make WO-001 match the schedule actually proposed. For the overtime version, use the overtime-based operation times (cutting end 12-08 about 10:13, sewing 12-11 11:42 to 12-16 16:32, packing 12-16 16:32 to 12-17 15:13), set uses_overtime true on the sewing and packing operations, and set is_late false and days_late 0. If you keep the no-overtime schedule as the base plan, change the rationale, assumptions and F2 to say so, and keep a due_date_risk flag showing the 3-day lateness.",
+      "The operation times in WO-001 do not match the 'final schedule' in the assumptions. Cutting ends 12-08 16:00 versus 10:13, and sewing starts 12-12 versus 12-11. Align the work order with one schedule, and make the assumptions describe that same schedule."
+    ],
+    "open_issues": [
+      "The work order contradicts the plan's rationale, assumptions and flags. WO-001 is the no-overtime schedule: is_late true, days_late 3, planned_finish 2026-12-21T09:13, and uses_overtime false on every operation. The rationale, F2 and the assumptions say the plan relies on overtime on LINE-3 and PACK-01 to finish on 2026-12-17 at 15:13 with days_late 0. Make WO-001 match the schedule actually proposed. For the overtime version, use the overtime-based operation times (cutting end 12-08 about 10:13, sewing 12-11 11:42 to 12-16 16:32, packing 12-16 16:32 to 12-17 15:13), set uses_overtime true on the sewing and packing operations, and set is_late false and days_late 0. If you keep the no-overtime schedule as the base plan, change the rationale, assumptions and F2 to say so, and keep a due_date_risk flag showing the 3-day lateness.",
+      "The operation times in WO-001 do not match the 'final schedule' in the assumptions. Cutting ends 12-08 16:00 versus 10:13, and sewing starts 12-12 versus 12-11. Align the work order with one schedule, and make the assumptions describe that same schedule."
+    ]
+  }
+}

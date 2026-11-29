@@ -1,0 +1,54 @@
+{
+  "run_id": "dev_C_S5_messy__B__r1__s0",
+  "status": "completed",
+  "plan_version": 1,
+  "error": null,
+  "updated_at": "2026-11-27T10:28:37.116600+05:30",
+  "metrics": {
+    "events": 30,
+    "llm_calls": 6,
+    "tool_calls": 17,
+    "tool_calls_by_tool": {
+      "read_document": 13,
+      "mrp_tool": 1,
+      "schedule_tool": 1,
+      "rule_check": 2
+    },
+    "input_tokens": 152654,
+    "cached_input_tokens": 134424,
+    "output_tokens": 9063,
+    "tokens": 161717,
+    "cost_usd": 0.14964,
+    "cost_complete": true,
+    "llm_latency_ms": 55888,
+    "wall_seconds": 55.997,
+    "active_seconds": 55.997,
+    "handoffs": 1,
+    "revisions": 0,
+    "errors": 0,
+    "by_agent": {
+      "agent": {
+        "llm_calls": 6,
+        "input_tokens": 152654,
+        "output_tokens": 9063,
+        "cost_usd": 0.14964
+      }
+    },
+    "status": "completed"
+  },
+  "config": {
+    "mode": "baseline",
+    "model_profile": "sonnet",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 1500000,
+      "max_seconds": 600.0
+    },
+    "seed": 0,
+    "system_id": "B"
+  },
+  "system_id": "B",
+  "bundle_id": "dev_C_S5_messy",
+  "started_at": "2026-11-27T10:27:41.117907+05:30"
+}
