@@ -117,10 +117,10 @@ export function TracePage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Link to={`/run/${effectiveRunId}/review`}>
+          <Link to={`/plans/${effectiveRunId}`}>
             <Button variant="outline" size="md">
               <ClipboardCheck className="h-3.5 w-3.5" strokeWidth={1.5} />
-              Plan Review
+              Open Plan
             </Button>
           </Link>
           <Button variant="primary" size="md" onClick={handleDownload}>

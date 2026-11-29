@@ -51,6 +51,9 @@ def _metric_means(rows: Sequence[Mapping[str, Any]]) -> dict[str, float]:
 
 
 def _summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    metrics = _metric_means(rows)
+    if "false_flags" in metrics:  # API.md 4.9 names the per-run mean false_flags_mean
+        metrics["false_flags_mean"] = metrics.pop("false_flags")
     pqs = _numbers(rows, "pqs")
     latency = _numbers(rows, "latency_s")
     tokens = _numbers(rows, "tokens")
@@ -65,7 +68,7 @@ def _summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "latency_max_s": max(latency) if latency else None,
         "tokens_mean": mean(tokens) if tokens else None,
         "cost_mean_usd": mean(cost) if cost else None,
-        "metrics": _metric_means(rows),
+        "metrics": metrics,
         "failed_runs": sum(not row["success"] for row in rows),
     }
 
@@ -77,6 +80,7 @@ def _grouped(rows: Sequence[Mapping[str, Any]], field: str) -> list[dict[str, An
     result = []
     for (system_id, value), group in sorted(groups.items()):
         entry = {"system_id": system_id, field: value, **_summary(group)}
+        entry["q1"] = entry["metrics"].get("q1")  # API.md 4.9 by_mess_level shows Q1 per level
         result.append(entry)
     return result
 
@@ -217,7 +221,9 @@ def generate_report(
     systems = [dict(item) for item in system_metadata]
     if {item.get("system_id") for item in systems} != {item["system_id"] for item in overall}:
         raise ValueError("system_metadata must describe every and only reported system_id.")
-    comparison = paired_comparison(rows)
+    present = {str(row["system_id"]) for row in rows}
+    pairs = [(a, b) for a, b in (("M-S", "B"), ("M-mix", "B"), ("M-S", "M-mix"), ("M-H", "B-H")) if a in present and b in present]
+    comparisons = [paired_comparison(rows, a, b) for a, b in pairs]
     compact_runs = [
         {
             key: row.get(key)
@@ -235,7 +241,7 @@ def generate_report(
         "overall": overall,
         "by_scenario": _grouped(rows, "scenario"),
         "by_mess_level": _grouped(rows, "mess_level"),
-        "paired": [{**{key: value for key, value in comparison.items() if key != "wilcoxon"}, "wilcoxon_p": comparison["wilcoxon"]["p_value"], "wilcoxon_status": comparison["wilcoxon"]["status"]}],
+        "paired": [{**{key: value for key, value in comparison.items() if key != "wilcoxon"}, "wilcoxon_p": comparison["wilcoxon"]["p_value"], "wilcoxon_status": comparison["wilcoxon"]["status"]} for comparison in comparisons],
         "scalability": _scalability_section(scalability),
         "human": _human_section(human),
         "runs": compact_runs,

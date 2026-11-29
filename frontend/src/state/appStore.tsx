@@ -1,73 +1,58 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 interface AppStoreValue {
+  /** The run the user last opened. Used by the Details section as its default run. */
   activeRunId: string;
   setActiveRunId: (id: string) => void;
   theme: "light" | "dark";
   toggleTheme: () => void;
-  sidebarCollapsed: boolean;
-  setSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  commandOpen: boolean;
-  setCommandOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const AppStoreContext = createContext<AppStoreValue | null>(null);
 
 const DEFAULT_SEEDED_RUN_ID = "run_20261124_093000_mmix";
 
+function readStorage(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // storage can be unavailable (private mode); the app works without it
+  }
+}
+
 export function AppStoreProvider({ children }: { children: React.ReactNode }) {
-  const [activeRunId, setActiveRunIdState] = useState<string>(() => {
-    return localStorage.getItem("wop_active_run_id") || DEFAULT_SEEDED_RUN_ID;
-  });
+  const [activeRunId, setActiveRunIdState] = useState<string>(
+    () => readStorage("wop_active_run_id") || DEFAULT_SEEDED_RUN_ID
+  );
 
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    const saved = localStorage.getItem("wop_theme");
-    return saved === "dark" ? "dark" : "light";
-  });
-
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
-  const [commandOpen, setCommandOpen] = useState<boolean>(false);
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    readStorage("wop_theme") === "dark" ? "dark" : "light"
+  );
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    localStorage.setItem("wop_theme", theme);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    writeStorage("wop_theme", theme);
   }, [theme]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setCommandOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  const setActiveRunId = (id: string) => {
-    setActiveRunIdState(id);
-    localStorage.setItem("wop_active_run_id", id);
-  };
-
-  const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
 
   const value = useMemo(
     () => ({
       activeRunId,
-      setActiveRunId,
+      setActiveRunId: (id: string) => {
+        setActiveRunIdState(id);
+        writeStorage("wop_active_run_id", id);
+      },
       theme,
-      toggleTheme,
-      sidebarCollapsed,
-      setSidebarCollapsed,
-      commandOpen,
-      setCommandOpen,
+      toggleTheme: () => setTheme((prev) => (prev === "light" ? "dark" : "light")),
     }),
-    [activeRunId, theme, sidebarCollapsed, commandOpen]
+    [activeRunId, theme]
   );
 
   return <AppStoreContext.Provider value={value}>{children}</AppStoreContext.Provider>;

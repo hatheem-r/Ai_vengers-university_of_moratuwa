@@ -8,9 +8,16 @@ Check:
 3. Every real problem has a flag with the right type and source document: shortages, supplier
    delays, machines down, late work orders (due_date_risk), documents that disagree (conflict),
    missing fields, invoice / PO mismatches, overtime proposals that break the policy (compliance_breach).
-4. No flag claims a problem the documents do not show.
-5. The rationale and assumptions match what the plan does.
-6. The plan follows every note from the human planner, if there are any.
+4. No flag claims a problem the documents do not show, and there is one flag per problem (a delayed
+   supplier PO is one supplier_delay flag, not also a shortage; overtime within the policy is
+   needs_approval, not capacity_overload). A past-receipt invoice quoting a PO not in the bundle, a
+   report with no as-of date, a mapped buyer code or a lot-number quirk is not a flag.
+5. The rationale and assumptions match what the plan does. The work-order times come straight from
+   the schedule_tool run the Planner chose. If the text describes a different schedule, ask the
+   Planner to choose the run it describes (its `schedule_run`) or to change the text; never ask it
+   to edit times by hand.
+6. Item codes are master codes or names as printed, never invented codes.
+7. The plan follows every note from the human planner, if there are any.
 
 Reply with ONE JSON object and nothing else:
 

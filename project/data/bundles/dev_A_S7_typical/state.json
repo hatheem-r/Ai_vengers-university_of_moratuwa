@@ -1,0 +1,420 @@
+{
+  "bundle_id": "dev_A_S7_typical",
+  "profile": "A",
+  "profile_name": "Apparel export (cut-make-trim)",
+  "scenario": "S7",
+  "scenario_name": "Capacity overload",
+  "mess": "typical",
+  "seed": 104,
+  "planning_start": "2026-11-30",
+  "orders": [
+    {
+      "po_no": "KSW/26/6401",
+      "customer_id": "CUS-03",
+      "po_date": "2026-11-26",
+      "rush": false,
+      "lines": [
+        {
+          "line_no": 1,
+          "item_code": "POLO-PIQ-NVY",
+          "qty": 2520,
+          "uom": "pcs",
+          "due_date": "2026-12-17",
+          "unit_price": 6.85,
+          "colour": "Navy",
+          "sizes": {
+            "S": 252,
+            "M": 756,
+            "L": 756,
+            "XL": 504,
+            "XXL": 252
+          },
+          "style": "SC-POLO-261"
+        }
+      ]
+    },
+    {
+      "po_no": "NWO-PO-5209",
+      "customer_id": "CUS-01",
+      "po_date": "2026-11-21",
+      "rush": false,
+      "lines": [
+        {
+          "line_no": 1,
+          "item_code": "POLO-PIQ-NVY",
+          "qty": 2640,
+          "uom": "pcs",
+          "due_date": "2026-12-10",
+          "unit_price": 6.85,
+          "colour": "Navy",
+          "sizes": {
+            "S": 264,
+            "M": 792,
+            "L": 792,
+            "XL": 528,
+            "XXL": 264
+          },
+          "style": "SC-POLO-261"
+        }
+      ]
+    },
+    {
+      "po_no": "KSW/26/3810",
+      "customer_id": "CUS-03",
+      "po_date": "2026-11-22",
+      "rush": false,
+      "lines": [
+        {
+          "line_no": 1,
+          "item_code": "POLO-PIQ-NVY",
+          "qty": 3600,
+          "uom": "pcs",
+          "due_date": "2026-12-19",
+          "unit_price": 6.85,
+          "colour": "Navy",
+          "sizes": {
+            "S": 360,
+            "M": 1080,
+            "L": 1080,
+            "XL": 720,
+            "XXL": 360
+          },
+          "style": "SC-POLO-261"
+        }
+      ]
+    }
+  ],
+  "stock": {
+    "FAB-PIQ-NVY": {
+      "lots": [
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26680",
+          "qty": 2614.52,
+          "status": "OK",
+          "received": "2026-11-12"
+        },
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26331",
+          "qty": 1743.01,
+          "status": "OK",
+          "received": "2026-11-16"
+        }
+      ],
+      "reserved": 261.37
+    },
+    "FAB-PIQ-WHT": {
+      "lots": [
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26040",
+          "qty": 228.23,
+          "status": "OK",
+          "received": "2026-11-20"
+        },
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26201",
+          "qty": 152.15,
+          "status": "OK",
+          "received": "2026-11-11"
+        }
+      ],
+      "reserved": 0.0
+    },
+    "FAB-SJ-BLK": {
+      "lots": [
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26090",
+          "qty": 255.39,
+          "status": "OK",
+          "received": "2026-11-05"
+        },
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26791",
+          "qty": 170.26,
+          "status": "OK",
+          "received": "2026-10-24"
+        }
+      ],
+      "reserved": 0.0
+    },
+    "FAB-SJ-GRY": {
+      "lots": [
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26120",
+          "qty": 153.11,
+          "status": "OK",
+          "received": "2026-11-25"
+        },
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26921",
+          "qty": 102.07,
+          "status": "OK",
+          "received": "2026-10-29"
+        }
+      ],
+      "reserved": 0.0
+    },
+    "FAB-SPX-BLK": {
+      "lots": [
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26160",
+          "qty": 263.36,
+          "status": "OK",
+          "received": "2026-11-13"
+        },
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "FAB-26191",
+          "qty": 175.57,
+          "status": "OK",
+          "received": "2026-11-16"
+        }
+      ],
+      "reserved": 0.0
+    },
+    "RIB-COL-NVY": {
+      "lots": [
+        {
+          "location": "WH/Stock/Trims Store",
+          "lot": "RIB-26680",
+          "qty": 15050.0,
+          "status": "OK",
+          "received": "2026-11-03"
+        }
+      ],
+      "reserved": 1600.0
+    },
+    "RIB-COL-WHT": {
+      "lots": [
+        {
+          "location": "WH/Stock/Trims Store",
+          "lot": "RIB-26200",
+          "qty": 295.0,
+          "status": "OK",
+          "received": "2026-11-14"
+        }
+      ],
+      "reserved": 0.0
+    },
+    "RIB-1X1-BLK": {
+      "lots": [
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "RIB-26070",
+          "qty": 56.96,
+          "status": "OK",
+          "received": "2026-11-18"
+        },
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "RIB-26091",
+          "qty": 37.97,
+          "status": "OK",
+          "received": "2026-11-27"
+        }
+      ],
+      "reserved": 0.0
+    },
+    "RIB-1X1-GRY": {
+      "lots": [
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "RIB-26310",
+          "qty": 24.5,
+          "status": "OK",
+          "received": "2026-11-20"
+        },
+        {
+          "location": "WH/Stock/Fabric Store",
+          "lot": "RIB-26091",
+          "qty": 16.33,
+          "status": "OK",
+          "received": "2026-10-28"
+        }
+      ],
+      "reserved": 0.0
+    },
+    "BTN-4H-15L": {
+      "lots": [
+        {
+          "location": "WH/Stock/Trims Store",
+          "lot": "BTN-26800",
+          "qty": 56927.0,
+          "status": "OK",
+          "received": "2026-10-23"
+        }
+      ],
+      "reserved": 3875.0
+    },
+    "ELS-30MM": {
+      "lots": [
+        {
+          "location": "WH/Stock/Trims Store",
+          "lot": "ELS-26920",
+          "qty": 811.98,
+          "status": "OK",
+          "received": "2026-10-31"
+        }
+      ],
+      "reserved": 0.0
+    },
+    "THR-PL-40": {
+      "lots": [
+        {
+          "location": "WH/Stock/Trims Store",
+          "lot": "THR-26880",
+          "qty": 597.0,
+          "status": "OK",
+          "received": "2026-11-26"
+        }
+      ],
+      "reserved": 27.0
+    },
+    "LBL-MAIN": {
+      "lots": [
+        {
+          "location": "WH/Stock/Trims Store",
+          "lot": "LBL-26620",
+          "qty": 20223.0,
+          "status": "OK",
+          "received": "2026-10-25"
+        }
+      ],
+      "reserved": 1581.0
+    },
+    "LBL-CARE": {
+      "lots": [
+        {
+          "location": "WH/Stock/Trims Store",
+          "lot": "LBL-26020",
+          "qty": 18594.0,
+          "status": "OK",
+          "received": "2026-10-21"
+        }
+      ],
+      "reserved": 1280.0
+    },
+    "TAG-HNG": {
+      "lots": [
+        {
+          "location": "WH/Stock/Trims Store",
+          "lot": "TAG-26020",
+          "qty": 15338.0,
+          "status": "OK",
+          "received": "2026-11-15"
+        }
+      ],
+      "reserved": 1484.0
+    },
+    "PLY-BAG": {
+      "lots": [
+        {
+          "location": "WH/Stock/Packing Store",
+          "lot": "PLY-26150",
+          "qty": 20044.0,
+          "status": "OK",
+          "received": "2026-11-22"
+        }
+      ],
+      "reserved": 1477.0
+    },
+    "CTN-5PLY": {
+      "lots": [
+        {
+          "location": "WH/Stock/Packing Store",
+          "lot": "CTN-26110",
+          "qty": 597.0,
+          "status": "OK",
+          "received": "2026-11-08"
+        }
+      ],
+      "reserved": 29.0
+    }
+  },
+  "open_pos": [
+    {
+      "po_no": "P00485",
+      "supplier_id": "SUP-02",
+      "order_date": "2026-11-21",
+      "eta": "2026-11-30",
+      "eta_printed": "2026-11-30",
+      "lines": [
+        {
+          "item": "RIB-COL-NVY",
+          "qty": 2700.0,
+          "price": 62.0
+        }
+      ]
+    }
+  ],
+  "downtime": [],
+  "maintenance_noise": [
+    {
+      "wc": "LINE-2",
+      "machine": "BH-201 Buttonhole machine (only buttonhole machine on line 2)",
+      "start": "2026-11-16",
+      "end": null,
+      "hours": 2.2,
+      "reason": "Electrical fault",
+      "status": "Closed",
+      "remarks": "Contactor replaced, tested OK"
+    }
+  ],
+  "wip": [
+    {
+      "wo": "WH/MO/00639",
+      "item": "POLO-PIQ-WHT",
+      "wc": "LINE-2",
+      "remaining_qty": 580,
+      "minutes": 715.3,
+      "done_qty": 550,
+      "customer": "CUS-01"
+    },
+    {
+      "wo": "WH/MO/00820",
+      "item": "TEE-CRW-BLK",
+      "wc": "LINE-1",
+      "remaining_qty": 7700,
+      "minutes": 4394.5,
+      "done_qty": 7210,
+      "customer": "CUS-01"
+    },
+    {
+      "wo": "WH/MO/00308",
+      "item": "LEG-LDS-BLK",
+      "wc": "LINE-3",
+      "remaining_qty": 5310,
+      "minutes": 5002.8,
+      "done_qty": 2040,
+      "customer": "CUS-02"
+    }
+  ],
+  "conflicts": [],
+  "events": [],
+  "policy": {
+    "regular_hours_week": 48,
+    "max_total_hours_week": 60,
+    "max_ot_hours_day": 2,
+    "max_ot_hours_week": 12,
+    "days_off_per_7": 1,
+    "ot_voluntary": true,
+    "ot_premium_pct": 125
+  },
+  "ot_proposal": null,
+  "defects": [
+    "blank_noncritical",
+    "dmy_dates"
+  ],
+  "layouts": {
+    "customer_po": 2,
+    "supplier_invoice": 2
+  }
+}

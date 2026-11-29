@@ -131,8 +131,12 @@ def free_stock(state, code):
     return ok - s.get("reserved", 0)
 
 
-def allocate(state, master, wos, need_by):
-    """Returns per-WO ready dates, material requirement rows, shortages, suggested POs."""
+def allocate(state, master, wos, need_by, lead_times_known=True):
+    """Returns per-WO ready dates, material requirement rows, shortages, suggested POs.
+
+    lead_times_known=False computes the ready dates a planner can see in the documents:
+    supplier lead times are master data that no bundle document shows, so a shortage only a
+    new PO can cover does not move the ready date, and a delayed open PO counts at its new date."""
     start = date.fromisoformat(state["planning_start"])
     stock = {}
     pos_q = {}
@@ -186,7 +190,12 @@ def allocate(state, master, wos, need_by):
         nb = min(x["need_by"] for x in rows)
         cause = "supplier_delay" if any(x["cause"] == "supplier_delay" for x in rows) else "insufficient_stock"
         for x in rows:
-            alt_ready = new_ready if x["po_ready"] is None else min(new_ready, x["po_ready"])
+            if lead_times_known:
+                alt_ready = new_ready if x["po_ready"] is None else min(new_ready, x["po_ready"])
+            elif x["po_ready"] is not None:
+                alt_ready = x["po_ready"]
+            else:
+                continue
             ready[x["wo"]] = max(ready[x["wo"]], alt_ready)
         shortages.append({"item_code": code, "uom": it["uom"], "shortfall_qty": qty_round(total, it["uom"]),
                           "need_by": nb.isoformat(), "affected_work_orders": sorted({x["wo"] for x in rows}),
@@ -214,6 +223,16 @@ def allocate(state, master, wos, need_by):
                     "net_shortage_qty": qty_round(sh, it["uom"]) if sh > 1e-9 else 0,
                     "for_work_orders": sorted(set(v["wos"]))})
     return ready, mat, shortages, sugg
+
+
+def document_ready_dates(state, master):
+    """Per-WO material-ready dates from what the documents show (no hidden lead times).
+    The scorer checks plans against these; solve() keeps using the master lead times."""
+    wos = work_orders_from(state)
+    nominal = schedule(state, master, wos, {w["wo_id"]: date.fromisoformat(state["planning_start"]) for w in wos}, set())
+    need_by = {w["wo_id"]: w["start_date"] for w in nominal}
+    ready = allocate(state, master, wos, need_by, lead_times_known=False)[0]
+    return {k: v.isoformat() for k, v in ready.items()}
 
 
 def solve(state, master, force_ot=False):

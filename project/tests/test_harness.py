@@ -248,6 +248,26 @@ def test_runner_maps_harness_errors_to_error_codes():
     assert runner._error_code(KeyError("bug")) == "internal"
 
 
+def test_api_outages_are_infrastructure_not_the_systems_fault():
+    class AnthropicInvalidRequestError(Exception):  # what langchain_anthropic raised on 27 Nov
+        status_code = 400
+    credit = AnthropicInvalidRequestError("Error code: 400 - {'type': 'error', 'error': {'type': "
+                                          "'invalid_request_error', 'message': 'Your credit balance is too low "
+                                          "to access the Anthropic API.'}}")
+    assert runner._error_code(credit) == "infrastructure"
+
+    class RateLimitError(Exception):
+        status_code = 429
+    assert runner._error_code(RateLimitError("slow down")) == "infrastructure"
+    wrapped = HarnessError("planner call failed")
+    wrapped.__cause__ = RateLimitError("x")
+    assert runner._error_code(wrapped) == "infrastructure"
+
+    class BadRequestError(Exception):  # a real request error stays the system's own
+        status_code = 400
+    assert runner._error_code(BadRequestError("messages: roles must alternate")) == "internal"
+
+
 def test_contexts_are_per_run_and_resume_keeps_counters():
     events: list[TraceEvent] = []
     cfg = RunConfig(mode="baseline")

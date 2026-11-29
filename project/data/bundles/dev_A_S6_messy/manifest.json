@@ -1,0 +1,140 @@
+{
+  "bundle_id": "dev_A_S6_messy",
+  "set": "dev",
+  "profile": "A",
+  "profile_name": "Apparel export (cut-make-trim)",
+  "scenario": "S6",
+  "scenario_name": "Conflicting documents",
+  "mess_level": "messy",
+  "seed": 101,
+  "n_documents": 12,
+  "n_orders": 1,
+  "has_answer_key": true,
+  "human_baseline": false,
+  "files": [
+    {
+      "name": "bom_techpack.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5952,
+      "pages": null
+    },
+    {
+      "name": "capacity_shift_plan.xlsx",
+      "type": "xlsx",
+      "size_bytes": 7252,
+      "pages": null
+    },
+    {
+      "name": "customer_po_NWO-PO-2455.pdf",
+      "type": "pdf",
+      "size_bytes": 70410,
+      "pages": 1
+    },
+    {
+      "name": "factory_policy_working_hours.pdf",
+      "type": "pdf",
+      "size_bytes": 2518,
+      "pages": 1
+    },
+    {
+      "name": "hourly_production_report_2026-12-12.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6623,
+      "pages": null
+    },
+    {
+      "name": "maintenance_log.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5413,
+      "pages": null
+    },
+    {
+      "name": "operation_bulletin.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5991,
+      "pages": null
+    },
+    {
+      "name": "purchase_order_P00607.pdf",
+      "type": "pdf",
+      "size_bytes": 2739,
+      "pages": 1
+    },
+    {
+      "name": "routing_odoo_operations.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5360,
+      "pages": null
+    },
+    {
+      "name": "sales_order_confirmation_NWO-PO-2455.pdf",
+      "type": "pdf",
+      "size_bytes": 2641,
+      "pages": 1
+    },
+    {
+      "name": "stock_on_hand_odoo.xlsx",
+      "type": "xlsx",
+      "size_bytes": 7890,
+      "pages": null
+    },
+    {
+      "name": "supplier_invoice_SI-26-3990.pdf",
+      "type": "pdf",
+      "size_bytes": 3034,
+      "pages": 1
+    }
+  ],
+  "defects_selected": [
+    "notes_column",
+    "names_not_codes",
+    "scanned_doc",
+    "two_sheets"
+  ],
+  "defects_applied": [
+    {
+      "defect": "scanned_doc",
+      "document": "customer_po_NWO-PO-2455.pdf",
+      "detail": "customer PO is a scanned image (rotation, blur, stamp, handwritten note)"
+    },
+    {
+      "defect": "names_not_codes",
+      "document": "bom_techpack.xlsx",
+      "detail": "item code column removed from tech pack BoM"
+    },
+    {
+      "defect": "names_not_codes",
+      "document": "stock_on_hand_odoo.xlsx",
+      "detail": "item code column removed; only names shown"
+    },
+    {
+      "defect": "notes_column",
+      "document": "stock_on_hand_odoo.xlsx",
+      "detail": "free-text Remarks column"
+    },
+    {
+      "defect": "two_sheets",
+      "document": "stock_on_hand_odoo.xlsx",
+      "detail": "stock split into one sheet per store/warehouse"
+    },
+    {
+      "defect": "notes_column",
+      "document": "hourly_production_report_2026-12-12.xlsx",
+      "detail": "free-text Remarks column"
+    }
+  ],
+  "planted_conflicts": [
+    {
+      "kind": "qty_mismatch",
+      "po_no": "NWO-PO-2455",
+      "item": "TEE-CRW-BLK",
+      "customer_po_qty": 2880,
+      "confirmation_qty": 2520,
+      "truth": "customer_po",
+      "expected_resolution": "Plan the customer PO quantity, flag for sales to confirm with the buyer."
+    }
+  ],
+  "scenario_events": [],
+  "generator_version": "1.0",
+  "planning_start": "2026-12-14"
+}

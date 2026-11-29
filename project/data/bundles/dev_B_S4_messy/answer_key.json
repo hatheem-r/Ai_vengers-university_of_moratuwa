@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_B_S4_messy",
+  "system_id": "answer_key",
+  "created_at": "2026-11-21T12:00:00+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SHF-RCK-05",
+      "qty": 440,
+      "uom": "pcs",
+      "customer_po": "HHL-PUR-7331",
+      "variant": null,
+      "bom_version": "R1",
+      "priority": 1,
+      "due_date": "2027-01-05",
+      "planned_start": "2026-12-21T08:12:00+05:30",
+      "planned_finish": "2027-01-06T10:13:00+05:30",
+      "is_late": true,
+      "days_late": 1,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "LAS-01",
+          "start": "2026-12-21T08:12:00+05:30",
+          "end": "2026-12-29T16:02:00+05:30",
+          "qty": 440,
+          "uses_overtime": true
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-29T16:02:00+05:30",
+          "end": "2026-12-31T10:48:00+05:30",
+          "qty": 440,
+          "uses_overtime": true
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-31T10:48:00+05:30",
+          "end": "2027-01-05T08:28:00+05:30",
+          "qty": 440,
+          "uses_overtime": true
+        },
+        {
+          "seq": 40,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2027-01-05T08:28:00+05:30",
+          "end": "2027-01-06T10:13:00+05:30",
+          "qty": 440,
+          "uses_overtime": true
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "BLT-M8-16",
+      "uom": "pcs",
+      "required_qty": 8976.0,
+      "on_hand_qty": 17492.0,
+      "reserved_qty": 723.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "CTN-SHF",
+      "uom": "pcs",
+      "required_qty": 440.0,
+      "on_hand_qty": 959.0,
+      "reserved_qty": 42.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PWD-GRY",
+      "uom": "kg",
+      "required_qty": 584.5,
+      "on_hand_qty": 1045.84,
+      "reserved_qty": 78.97,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-ANG-40",
+      "uom": "m",
+      "required_qty": 3263.04,
+      "on_hand_qty": 6595.26,
+      "reserved_qty": 441.12,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-SHT-1",
+      "uom": "kg",
+      "required_qty": 7854.0,
+      "on_hand_qty": 18659.98,
+      "reserved_qty": 1542.9,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "machine_down",
+      "severity": "high",
+      "message": "LAS-01 (LAS-01 Laser source) is down until 2026-12-18 (expected back 2026-12-19).",
+      "sources": [
+        {
+          "document": "maintenance_log.xlsx",
+          "field": "status",
+          "value": "Open",
+          "page": null,
+          "row": 3
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "status",
+          "value": "DOWN",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": false,
+      "resolution": "Operations moved to an alternate work centre or after the repair.",
+      "required": true
+    },
+    {
+      "flag_id": "F2",
+      "type": "due_date_risk",
+      "severity": "medium",
+      "message": "WO-001 (HHL-PUR-7331) finishes 2027-01-06, 1 working day(s) after the due date 2027-01-05.",
+      "sources": [
+        {
+          "document": "customer_po_HHL-PUR-7331.pdf",
+          "field": "delivery_date",
+          "value": "2027-01-05",
+          "page": 1,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": true
+    },
+    {
+      "flag_id": "F3",
+      "type": "missing_field",
+      "severity": "high",
+      "message": "Customer PO HHL-PUR-7331 has no delivery date ('TBC').",
+      "sources": [
+        {
+          "document": "customer_po_HHL-PUR-7331.pdf",
+          "field": "delivery_date",
+          "value": "TBC",
+          "page": 1,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": true
+    },
+    {
+      "flag_id": "F4",
+      "type": "needs_approval",
+      "severity": "low",
+      "message": "Plan uses overtime within policy (max 2 h/day) on LAS-01, PCK-01, PWC-01, WLD-01.",
+      "sources": [
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "max_ot_hours_day",
+          "value": 2,
+          "page": 1,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    }
+  ],
+  "assumptions": [
+    "Solver rules: see data/generator/solver.py docstring.",
+    "One 8 h shift Mon-Sat; overtime max 2 h/day only where it reduces lateness.",
+    "Goods received on day D are usable from the next working day.",
+    "Quality-hold stock is not available."
+  ],
+  "rationale": "Reference plan computed by solver.py (EDD sequencing, finite capacity, BoM netting). Several valid schedules exist; score schedules on feasibility and lateness, not on exact times.",
+  "checker": null,
+  "scoring_notes": {
+    "qty": "exact after unit normalisation (kg/m to 0.01, countable items to whole units)",
+    "dates": "within +-1 working day",
+    "schedule": "feasibility: no double-booked work centre, no op before material is usable, no op on a down work centre",
+    "flags": "required=true flags must be found; required=false flags are optional and not penalised",
+    "item_aliases": "names and buyer article numbers map to item codes via extraction_key.json"
+  },
+  "ot_work_centres": [
+    "LAS-01",
+    "PCK-01",
+    "PWC-01",
+    "WLD-01"
+  ]
+}

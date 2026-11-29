@@ -5,7 +5,7 @@ extraction belong to a future adapter once the shared schemas are final.
 Q9 must give zero credit to each affected flag before Q7 recall is computed.
 """
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from math import fsum, isfinite
 from numbers import Integral, Real
 
@@ -41,30 +41,42 @@ def _nonnegative_count(name: str, value: object) -> int:
     return int(value)
 
 
-def calculate_pqs(metrics: Mapping[str, float], false_flags: int = 0) -> float:
-    """Return clamp(100 * weighted_sum / 95 - min(2 * false_flags, 10)).
+def calculate_pqs(metrics: Mapping[str, float], false_flags: int = 0, *,
+                  exclude: Iterable[str] = ()) -> float:
+    """Return clamp(100 * weighted_sum / total_weight - min(2 * false_flags, 10)).
 
     All seven Q1-Q7 keys in API.md section 4.10 are required, with finite
     numeric values in [0, 1]. Other entries, such as shortage recall, are
     ignored. Q7 must already include Q9's zero credit for affected flags.
     ``false_flags`` is the authoritative Q8 count supplied by the caller.
 
+    ``exclude`` drops metrics from both the sum and the total weight. The benchmark
+    uses ``exclude=("q1_extraction_f1",)`` for the score every system is compared on,
+    because the single-agent baseline produces no separate extraction (total weight 80).
+
     This pure function neither modifies inputs nor rounds the result.
     Invalid or missing scoring inputs raise ValueError.
     """
     if not isinstance(metrics, Mapping):
         raise ValueError("metrics must be a mapping containing all Q1-Q7 scores.")
-    missing = [name for name, _ in _METRIC_WEIGHTS if name not in metrics]
+    excluded = set(exclude)
+    unknown = excluded - {name for name, _ in _METRIC_WEIGHTS}
+    if unknown:
+        raise ValueError(f"Unknown metrics to exclude: {', '.join(sorted(unknown))}")
+    weights = [(name, weight) for name, weight in _METRIC_WEIGHTS if name not in excluded]
+    if not weights:
+        raise ValueError("At least one metric must remain after exclude.")
+    missing = [name for name, _ in weights if name not in metrics]
     if missing:
         raise ValueError(f"Missing required metrics: {', '.join(missing)}")
 
     false_flags = _nonnegative_count("false_flags", false_flags)
     weighted_sum = fsum(
         _bounded_number(name, metrics[name], 1) * weight
-        for name, weight in _METRIC_WEIGHTS
+        for name, weight in weights
     )
     penalty = min(2 * false_flags, 10)
-    pqs = 100.0 * weighted_sum / _TOTAL_WEIGHT - penalty
+    pqs = 100.0 * weighted_sum / sum(weight for _, weight in weights) - penalty
     return max(0.0, min(100.0, pqs))
 
 
@@ -117,3 +129,12 @@ def determine_pass(
     )
     reasons = [reason for satisfied, reason in checks if not satisfied]
     return not reasons, reasons
+
+
+def score_run(plan, bundle_dir, **kwargs):
+    """API.md 4.10: score one plan against ``bundle_dir``'s answer key.
+
+    Implemented in ``evaluation.plan_scoring`` (imported here lazily, because the metric
+    module imports this one). See that module for the scoring choices."""
+    from evaluation.plan_scoring import score_run as _score_run
+    return _score_run(plan, bundle_dir, **kwargs)

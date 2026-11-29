@@ -2,18 +2,26 @@
 
 Resolution order for each tool:
   1. an override from `set_tool(name, fn)` (tests);
-  2. Shazan's implementation, if `project/tools/<module>.py` defines `<function>`
+  2. the real implementation, if `project/tools/<module>.py` defines `<function>`
      (skipped when the env var WOP_STUB_TOOLS=1);
   3. the stub in multi_agent/stub_tools.py.
 
+Falling back to a stub is never silent:
+- WOP_STUB_TOOLS=1 (stubs on purpose) is logged once at INFO;
+- a real tool that fails to load is logged once at WARNING with the import error;
+- every `tool_call` trace event carries `payload.stub` and `payload.stub_reason`, and its
+  summary ends in "(stub)";
+- the benchmark refuses any run whose trace shows a stub call (evaluation/run_benchmark.py);
+- `real_tool_problems()` lists tools that would fall back, for a pre-flight check.
+
 A tool function takes the input model and returns the output model (a dict that
-validates into it is accepted too). Every call is traced as a `tool_call` event whose
-payload says whether a stub ran.
+validates into it is accepted too).
 """
 from __future__ import annotations
 
 import importlib
 import json
+import logging
 import os
 import time
 from dataclasses import dataclass
@@ -60,6 +68,9 @@ SPECS: dict[str, ToolSpec] = {
 }
 
 _OVERRIDES: dict[str, Callable[[Any], Any]] = {}
+_LOGGED: set[tuple[str, str]] = set()   # (tool, reason) already logged, so each is logged once
+
+log = logging.getLogger("wop.tools")
 
 
 def set_tool(name: str, fn: Optional[Callable[[Any], Any]]) -> None:
@@ -74,18 +85,51 @@ def set_tool(name: str, fn: Optional[Callable[[Any], Any]]) -> None:
 
 def resolve(name: str) -> tuple[Callable[[Any], Any], bool]:
     """(implementation, is_stub)."""
+    fn, reason = _resolve(name)
+    return fn, reason is not None
+
+
+def _resolve(name: str) -> tuple[Callable[[Any], Any], Optional[str]]:
+    """(implementation, stub_reason); stub_reason is None when the real tool (or an override) runs."""
     spec = SPECS[name]
     if name in _OVERRIDES:
-        return _OVERRIDES[name], False
-    if os.environ.get("WOP_STUB_TOOLS", "0") != "1":
-        module, func = spec.real
-        try:
-            fn = getattr(importlib.import_module(module), func, None)
-        except ImportError:
-            fn = None
+        return _OVERRIDES[name], None
+    if os.environ.get("WOP_STUB_TOOLS", "0") == "1":
+        reason = "WOP_STUB_TOOLS=1"
+        _log_once(name, reason, logging.INFO,
+                  "%s: using the stub because WOP_STUB_TOOLS=1 (development only)", name)
+        return spec.stub, reason
+    module, func = spec.real
+    try:
+        fn = getattr(importlib.import_module(module), func, None)
+    except ImportError as exc:
+        reason = f"could not import {module}: {type(exc).__name__}: {exc}"
+    else:
         if callable(fn):
-            return fn, False
-    return spec.stub, True
+            return fn, None
+        reason = f"{module} has no function {func}"
+    _log_once(name, reason, logging.WARNING,
+              "%s: real tool not available (%s); FALLING BACK TO THE STUB. Results from this run "
+              "are not valid for the benchmark. Fix the import, or set WOP_STUB_TOOLS=1 to use "
+              "stubs on purpose.", name, reason)
+    return spec.stub, reason
+
+
+def _log_once(name: str, reason: str, level: int, msg: str, *args: Any) -> None:
+    if (name, reason) not in _LOGGED:
+        _LOGGED.add((name, reason))
+        log.log(level, msg, *args)
+
+
+def real_tool_problems() -> dict[str, str]:
+    """{tool: why it would run as a stub} for every tool that would not run for real.
+    Empty means all real tools load. Use it as a pre-flight check before a benchmark."""
+    problems = {}
+    for name in SPECS:
+        _, reason = _resolve(name)
+        if reason is not None:
+            problems[name] = reason
+    return problems
 
 
 def run_tool(ctx: RunContext, agent: AgentName, name: str, args: Any) -> BaseModel:
@@ -94,7 +138,8 @@ def run_tool(ctx: RunContext, agent: AgentName, name: str, args: Any) -> BaseMod
     Raises pydantic.ValidationError on bad args (the Planner gets the error back)."""
     spec = SPECS[name]
     inp = args if isinstance(args, spec.input_model) else spec.input_model.model_validate(args)
-    fn, is_stub = resolve(name)
+    fn, stub_reason = _resolve(name)
+    is_stub = stub_reason is not None
     t0 = time.monotonic()
     out = fn(inp)
     latency_ms = int((time.monotonic() - t0) * 1000)
@@ -102,7 +147,7 @@ def run_tool(ctx: RunContext, agent: AgentName, name: str, args: Any) -> BaseMod
     ctx.record_tool()
     ctx.emit("tool_call", agent=agent, tool=name, latency_ms=latency_ms, cost_usd=0,
              summary=f"{name}{' (stub)' if is_stub else ''}: {summarise(name, out)}",
-             payload={"stub": is_stub, "summary": summarise(name, out)})
+             payload={"stub": is_stub, "stub_reason": stub_reason, "summary": summarise(name, out)})
     return out
 
 

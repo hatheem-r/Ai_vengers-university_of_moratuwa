@@ -1,0 +1,126 @@
+{
+  "bundle_id": "dev_B_S8_messy",
+  "set": "dev",
+  "profile": "B",
+  "profile_name": "Light assembly (steel furniture)",
+  "scenario": "S8",
+  "scenario_name": "Combined shock (shortage + breakdown)",
+  "mess_level": "messy",
+  "seed": 103,
+  "n_documents": 11,
+  "n_orders": 2,
+  "has_answer_key": true,
+  "human_baseline": false,
+  "files": [
+    {
+      "name": "bom_sapb1_export.xlsx",
+      "type": "xlsx",
+      "size_bytes": 7078,
+      "pages": null
+    },
+    {
+      "name": "capacity_shift_plan.xlsx",
+      "type": "xlsx",
+      "size_bytes": 7586,
+      "pages": null
+    },
+    {
+      "name": "customer_po_AOI-PO-2026-2756.pdf",
+      "type": "pdf",
+      "size_bytes": 2909,
+      "pages": 1
+    },
+    {
+      "name": "customer_po_MWS9575.pdf",
+      "type": "pdf",
+      "size_bytes": 2929,
+      "pages": 1
+    },
+    {
+      "name": "daily_production_report_2026-12-12.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5211,
+      "pages": null
+    },
+    {
+      "name": "factory_policy_working_hours.pdf",
+      "type": "pdf",
+      "size_bytes": 2497,
+      "pages": 1
+    },
+    {
+      "name": "inventory_status_report.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6217,
+      "pages": null
+    },
+    {
+      "name": "maintenance_log.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5559,
+      "pages": null
+    },
+    {
+      "name": "purchase_order_748.pdf",
+      "type": "pdf",
+      "size_bytes": 2752,
+      "pages": 1
+    },
+    {
+      "name": "routing_sapb1_stages.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5612,
+      "pages": null
+    },
+    {
+      "name": "supplier_invoice_TI-26-7719.pdf",
+      "type": "pdf",
+      "size_bytes": 3080,
+      "pages": 1
+    }
+  ],
+  "defects_selected": [
+    "blank_noncritical",
+    "mixed_currency",
+    "dmy_dates",
+    "missing_critical"
+  ],
+  "defects_applied": [
+    {
+      "defect": "dmy_dates",
+      "document": "capacity_shift_plan.xlsx + customer POs",
+      "detail": "dates written as DD/MM/YYYY text"
+    },
+    {
+      "defect": "missing_critical",
+      "document": "customer_po_MWS9575.pdf",
+      "detail": "delivery / ex-factory date shown as 'TBC'"
+    },
+    {
+      "defect": "blank_noncritical",
+      "document": "inventory_status_report.xlsx",
+      "detail": {
+        "row": 2,
+        "column": "Warehouse"
+      }
+    },
+    {
+      "defect": "mixed_currency",
+      "document": "supplier_invoice_TI-26-7719.pdf",
+      "detail": "invoice priced in USD while the rest of the bundle is in LKR"
+    }
+  ],
+  "planted_conflicts": [],
+  "scenario_events": [
+    {
+      "type": "shortage",
+      "item": "CST-50"
+    },
+    {
+      "type": "breakdown",
+      "wc": "LAS-01"
+    }
+  ],
+  "generator_version": "1.0",
+  "planning_start": "2026-12-14"
+}

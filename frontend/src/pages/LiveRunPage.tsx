@@ -15,7 +15,7 @@ import {
   UserCheck,
   Wrench,
 } from "lucide-react";
-import { useRunStatus, useRunTrace } from "@/api/hooks";
+import { useRunScore, useRunStatus, useRunTrace } from "@/api/hooks";
 import type { RunStep, StepStatusCode } from "@/api/types";
 import { useAppStore } from "@/state/appStore";
 import { cn, formatDuration, formatTokens, formatUsd } from "@/lib/utils";
@@ -60,6 +60,11 @@ export function LiveRunPage() {
   const run = statusQuery.data;
   const isLive = !run || run.status === "queued" || run.status === "running";
   const traceQuery = useRunTrace(effectiveRunId, isLive);
+  const scoreQuery = useRunScore(
+    effectiveRunId,
+    Boolean(run) && (run!.status === "awaiting_approval" || run!.status === "completed")
+  );
+  const score = scoreQuery.data;
 
   if (statusQuery.error) {
     return (
@@ -70,7 +75,7 @@ export function LiveRunPage() {
           onRetry={() => statusQuery.refetch()}
         />
         <Button variant="outline" onClick={() => navigate("/")}>
-          Back to Start
+          Back to New plan
         </Button>
       </div>
     );
@@ -99,7 +104,7 @@ export function LiveRunPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
         <div>
           <div className="flex items-center gap-2 text-[11px] font-mono text-muted">
-            <span>Step 02 · Live Orchestration Pipeline</span>
+            <span>Details · Run metrics</span>
             <span>·</span>
             <span>{run.run_id}</span>
           </div>
@@ -128,11 +133,16 @@ export function LiveRunPage() {
                 Plan v{run.plan_version}
               </Badge>
             )}
+            {score && (
+              <Badge tone={score.passed ? "nominal" : "critical"} mono>
+                PQS {score.pqs.toFixed(1)}/100 · {score.passed ? "PASS" : "FAIL"}
+              </Badge>
+            )}
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <Link to={`/run/${run.run_id}/trace`}>
+          <Link to={`/details/run/${run.run_id}/trace`}>
             <Button variant="outline" size="md">
               <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} />
               Inspect Trace
@@ -142,9 +152,9 @@ export function LiveRunPage() {
             <Button
               variant={run.status === "awaiting_approval" ? "nominal" : "primary"}
               size="md"
-              onClick={() => navigate(`/run/${run.run_id}/review`)}
+              onClick={() => navigate(`/plans/${run.run_id}`)}
             >
-              Review & Approve Plan
+              Open Plan
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
             </Button>
           )}
@@ -353,11 +363,11 @@ export function LiveRunPage() {
                   <Button
                     variant="nominal"
                     size="sm"
-                    onClick={() => navigate(`/run/${run.run_id}/review`)}
+                    onClick={() => navigate(`/plans/${run.run_id}`)}
                     className="w-full font-semibold"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    Review & Approve Plan →
+                    Open Plan →
                   </Button>
                 )}
               </div>
@@ -380,7 +390,7 @@ export function LiveRunPage() {
             )}
           </div>
           <Link
-            to={`/run/${run.run_id}/trace`}
+            to={`/details/run/${run.run_id}/trace`}
             className="text-xs font-medium text-status-focus hover:underline"
           >
             Full Trace Timeline →

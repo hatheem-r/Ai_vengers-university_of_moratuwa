@@ -13,14 +13,19 @@ Industrial SCADA/MES-inspired React + Vite + TypeScript control interface for **
 
 ## Routes
 
+The main flow is two screens: upload documents, then review and approve the plan. Everything technical
+lives under **Details** in the header, so a planner never has to see it.
+
 | Route | View | Purpose |
 |---|---|---|
-| `/` | **Start** | Pick scenario bundle (Apparel / Light Assembly / Food Packing) or drag-and-drop documents; choose `M-mix`, `M-S`, or `B` |
-| `/run/:runId` | **Live Run** | Horizontal LangGraph pipeline stepper (parallel Intake chips, `mrp_tool`/`schedule_tool`, Checker 1x loop, `interrupt()`) + live telemetry |
-| `/run/:runId/review` | **Plan Review** | Machine Gantt chart, Work Orders with source citations, Materials & Suggested POs, Risk Register, Export (JSON/Excel CSV/PDF), Approve/Reject |
-| `/run/:runId/trace` | **Trace** | Filterable JSONL hand-off timeline, slide-over JSON payload inspector drawer, and one-click `.jsonl` download |
-| `/compare` | **Compare** | Side-by-side diff of Multi-Agent vs. Single-Agent Baseline on the same bundle (PQS, flags, violations, latency, tokens, cost) |
-| `/evaluation` | **Evaluation** | Executive benchmark dashboard (`summary.json`): leaderboard, S1–S9 scenarios, mess degradation, 1/3/5-order scalability, and human baseline |
+| `/` | **New plan** | Drag-and-drop factory documents (or pick a sample set), then *Generate work order plan*. Planner system (`M-mix` default, `M-S`, `B`) sits under *Advanced*. Recent plans listed below. |
+| `/plans/:runId` | **Plan** | Simple progress while the planner runs, then the plan: summary, why this plan, Work orders, Machine schedule (Gantt), Materials & suggested POs, Issues with source citations, export (Excel/PDF/JSON), and Approve / Request changes. |
+| `/details/run/:runId` | Details · **Run metrics** | Agent pipeline stepper, elapsed time, tokens, cost, LLM/tool calls, score (PQS) and live execution feed |
+| `/details/run/:runId/trace` | Details · **Trace & logs** | Filterable JSONL hand-off timeline, JSON payload inspector, `.jsonl` download |
+| `/details/compare` | Details · **Compare systems** | Multi-agent vs. single-agent baseline on the same bundle |
+| `/details/evaluation` | Details · **Evaluation** | Benchmark dashboard (`summary.json`) |
+
+Old links (`/run/:id`, `/run/:id/review`, `/run/:id/trace`, `/compare`, `/evaluation`) redirect to the new routes.
 
 ## Quick Start
 
@@ -30,4 +35,4 @@ npm run dev       # http://localhost:5173 (connects to http://localhost:8000/api
 npm run build     # Type-checks with tsc -b and produces production bundle in dist/
 ```
 
-Set `VITE_API_BASE_URL` if running the FastAPI backend on a non-default host/port. Press **`Ctrl/Cmd + K`** anywhere to open the Quick Jump Command Palette.
+Set `VITE_API_BASE_URL` if running the FastAPI backend on a non-default host/port.

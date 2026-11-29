@@ -23,6 +23,12 @@ TEST = [
     ("C", "S1", "messy"), ("C", "S3", "typical"), ("C", "S5", "typical"), ("C", "S6", "clean"), ("C", "S8", "messy"),
 ]
 DEV = [("A", "S1", "clean", 7), ("B", "S3", "typical", 11), ("C", "S5", "messy", 13)]
+# Harder dev bundles (added 27 Nov) for tuning the multi-agent system: the scenarios the first
+# three dev bundles do not cover (conflicts, compliance, overload, breakdowns, rush), more mess
+# and more orders. New seeds, so no test bundle is reproduced. (profile, scenario, mess, seed, orders)
+DEV_HARD = [("A", "S6", "messy", 101, None), ("C", "S9", "typical", 102, None), ("B", "S8", "messy", 103, None),
+            ("A", "S7", "typical", 104, None), ("B", "S4", "messy", 105, None), ("C", "S2", "messy", 106, None),
+            ("A", "S1", "typical", 107, 5)]
 SCALE = [("A", "S1", "typical", 21, n) for n in (1, 3, 5)]
 HUMAN = ["A_S3_typical", "A_S8_messy", "A_S9_typical", "B_S5_clean", "C_S1_messy", "C_S6_clean"]
 
@@ -33,6 +39,9 @@ def catalogue():
         out.append({"bundle_id": f"{p}_{s}_{m}", "set": "test", "profile": p, "scenario": s, "mess": m, "seed": 1000 + i, "orders": None})
     for p, s, m, seed in DEV:
         out.append({"bundle_id": f"dev_{p}_{s}_{m}", "set": "dev", "profile": p, "scenario": s, "mess": m, "seed": seed, "orders": None})
+    for p, s, m, seed, n in DEV_HARD:
+        out.append({"bundle_id": f"dev_{p}_{s}_{m}" + (f"_o{n}" if n else ""), "set": "dev", "profile": p, "scenario": s,
+                    "mess": m, "seed": seed, "orders": n})
     for p, s, m, seed, n in SCALE:
         out.append({"bundle_id": f"scale_{p}_{s}_{m}_o{n}", "set": "scale", "profile": p, "scenario": s, "mess": m, "seed": seed, "orders": n})
     return out

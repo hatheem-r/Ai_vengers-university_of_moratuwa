@@ -229,7 +229,10 @@ def intake_document(task: dict) -> dict:
     ctx.emit("agent_end", agent="intake", item=path.name, model=spec.model_id,
              summary=f"{path.name}: {doc.doc_type}, {len(doc.lines)} line(s)"
                      + (f", {len(doc.issues)} issue(s)" if doc.issues else ""),
-             payload={"doc_type": doc.doc_type, "issues": doc.issues})
+             # the full extraction is kept in the trace (spilled to payloads/ when large), so a
+             # run can be scored on Q1 afterwards: evaluation.plan_scoring.extractions_from_run
+             payload={"doc_type": doc.doc_type, "issues": doc.issues,
+                      "extraction": doc.model_dump(mode="json", exclude_none=True)})
     return {"extractions": [doc.model_dump(mode="json", exclude_none=True)]}
 
 

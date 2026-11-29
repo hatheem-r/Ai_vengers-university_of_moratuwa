@@ -422,3 +422,63 @@ def test_graph_end_to_end_with_real_tools(bundle, monkeypatch):
         assert r.status == "completed"
     finally:
         fakes.uninstall()
+
+
+# --- stub fallback is never silent ---------------------------------------------------------------
+
+def test_stub_fallback_is_logged_traced_and_reported(monkeypatch, caplog):
+    """A real tool that fails to import falls back to the stub, but loudly."""
+    from multi_agent import tools as registry
+    from multi_agent.context import RunContext  # noqa: F401  (import check)
+
+    monkeypatch.delenv("WOP_STUB_TOOLS", raising=False)
+    monkeypatch.setattr(registry, "_LOGGED", set())
+    spec = registry.SPECS["mrp_tool"]
+    monkeypatch.setitem(registry.SPECS, "mrp_tool",
+                        registry.ToolSpec(spec.name, spec.description, spec.input_model, spec.output_model,
+                                          ("tools.does_not_exist", "mrp_tool"), spec.stub))
+    with caplog.at_level("WARNING", logger="wop.tools"):
+        fn, reason = registry._resolve("mrp_tool")
+        registry._resolve("mrp_tool")                      # second time: not logged again
+    assert fn is spec.stub and "could not import tools.does_not_exist" in reason
+    assert registry.resolve("mrp_tool")[1] is True
+    assert caplog.text.count("FALLING BACK TO THE STUB") == 1
+    assert registry.real_tool_problems() == {"mrp_tool": reason}
+
+
+def test_stubs_on_purpose_are_reported_with_their_reason(monkeypatch):
+    from multi_agent import tools as registry
+
+    monkeypatch.setenv("WOP_STUB_TOOLS", "1")
+    assert set(registry.real_tool_problems()) == {"mrp_tool", "schedule_tool", "rule_check"}
+    assert registry._resolve("rule_check")[1] == "WOP_STUB_TOOLS=1"
+    monkeypatch.delenv("WOP_STUB_TOOLS")
+    assert registry.real_tool_problems() == {}
+
+
+# --- WIP given as quantity x standard minutes (reports that print no load minutes) ----------
+
+def test_wip_from_remaining_qty_and_sam_matches_printed_load_minutes():
+    """dev_A's sewing report prints balance-to-sew and SAM but no minutes. The tool converts with
+    the line's units x efficiency, so the schedule equals the one from the key's load_minutes."""
+    state, key, answer, master, plan = load("dev_A_S1_clean")
+    start = date.fromisoformat(state["planning_start"])
+    printed = schedule_input(key, master, plan, start)
+    sam = {"LINE-1": 9.2, "LINE-2": 18.5, "LINE-3": 11.4}  # from the report's SAM column
+    derived = printed.model_copy(update={"wip": [
+        WipLoad(work_centre=w.work_centre, remaining_qty=ln["remaining_qty"], std_min_per_unit=sam[w.work_centre],
+                order=w.order)
+        for w, ln in zip(printed.wip, [ln for d in key["documents"] if d["doc_type"] == "production_wip_report"
+                                       for ln in d["lines"]])]})
+    a, b = schedule_tool(printed), schedule_tool(derived)
+    assert [(o.machine_id, o.start, o.end) for o in a.scheduled[0].operations] == \
+           [(o.machine_id, o.start, o.end) for o in b.scheduled[0].operations]
+    assert b.scheduled[0].operations[1].machine_id == "LINE-1"
+    assert b.scheduled[0].planned_finish.date() == date(2026, 12, 14)
+
+
+def test_wip_load_needs_minutes_or_quantity_and_sam():
+    with pytest.raises(ValueError, match="load_minutes .* or both remaining_qty"):
+        WipLoad(work_centre="LINE-1", remaining_qty=100)
+    assert WipLoad(work_centre="X", remaining_qty=100, std_min_per_unit=6).clock_minutes(10, 0.5) == pytest.approx(120)
+    assert WipLoad(work_centre="X", load_minutes=90, remaining_qty=1, std_min_per_unit=1).clock_minutes(10, 0.5) == 90

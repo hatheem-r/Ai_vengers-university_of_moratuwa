@@ -16,6 +16,11 @@ from math import isclose, isfinite
 from numbers import Real
 from typing import Any
 
+# Quantities within 0.1% count as equal (Q2-Q4). Documents print per-unit BoM quantities
+# rounded to 2 decimals (41.67 per 1,000 for 1/24), so a plan computed from the printed BoM
+# can be one unit off a key computed from exact master data (1,201 vs 1,200 cartons).
+QTY_REL_TOL = 0.001
+
 from evaluation.score import calculate_pqs, determine_pass
 
 
@@ -139,7 +144,7 @@ def material_requirements_accuracy(predicted: object, expected: object, *, unit_
     if not truth:
         return 1.0 if not actual else 0.0
     matches = sum(
-        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=0, abs_tol=1e-9)
+        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=QTY_REL_TOL, abs_tol=1e-9)
         for item, (unit, quantity) in truth.items()
     )
     return matches / len(truth)
@@ -151,7 +156,7 @@ def shortage_scores(predicted: object, expected: object, *, unit_conversions: Ma
     actual = _quantities(predicted, "predicted shortages", "shortfall_qty", conversions)
     truth = _quantities(expected, "expected shortages", "shortfall_qty", conversions)
     matches = sum(
-        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=0, abs_tol=1e-9)
+        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=QTY_REL_TOL, abs_tol=1e-9)
         for item, (unit, quantity) in truth.items()
     )
     scores = _prf(matches, len(actual), len(truth))
@@ -184,7 +189,7 @@ def suggested_po_coverage(predicted_pos: object, expected_shortages: object, *, 
             if (
                 po["item_code"] == shortage["item_code"]
                 and po_unit == shortage_unit
-                and _number("PO qty", po["qty"]) * po_factor + 1e-9 >= needed
+                and _number("PO qty", po["qty"]) * po_factor + 1e-9 >= needed * (1 - QTY_REL_TOL)
                 and _date("PO need_by", po["need_by"]) <= need_by
             ):
                 used.add(po_index)
@@ -198,21 +203,28 @@ def schedule_feasibility_score(violations: object) -> float:
     return max(0.0, 1.0 - 0.25 * len(_records("schedule violations", violations)))
 
 
-def _working_day_distance(left: date, right: date, holidays: set[date]) -> int:
+def _working_day_distance(left: date, right: date, holidays: set[date],
+                          rest_weekdays: frozenset[int] = frozenset({5, 6})) -> int:
     if left == right:
         return 0
     start, end = sorted((left, right))
     distance = sum(
         1
         for offset in range(1, (end - start).days + 1)
-        if (candidate := date.fromordinal(start.toordinal() + offset)).weekday() < 5 and candidate not in holidays
+        if (candidate := date.fromordinal(start.toordinal() + offset)).weekday() not in rest_weekdays
+        and candidate not in holidays
     )
     return distance
 
 
-def due_date_accuracy(predicted: object, expected: object, *, holidays: Sequence[object] = ()) -> dict[str, float]:
-    """Q6: mean of finish-date accuracy (±1 working day) and late-status F1."""
+def due_date_accuracy(predicted: object, expected: object, *, holidays: Sequence[object] = (),
+                      rest_weekdays: Sequence[int] = (5, 6)) -> dict[str, float]:
+    """Q6: mean of finish-date accuracy (±1 working day) and late-status F1.
+
+    ``rest_weekdays`` are the factory's days off (Monday = 0). The default is Saturday and
+    Sunday; the generated factories work Monday to Saturday, so their adapter passes (6,)."""
     holiday_dates = {_date("holiday", value) for value in holidays}
+    rest = frozenset(int(day) for day in rest_weekdays)
     actual_records = _records("predicted work orders", predicted)
     truth_records = _records("expected work orders", expected)
     actual = {record.get("wo_id"): record for record in actual_records}
@@ -227,7 +239,7 @@ def due_date_accuracy(predicted: object, expected: object, *, holidays: Sequence
             predicted_order = actual.get(wo_id)
             if predicted_order is None or "planned_finish" not in predicted_order or "planned_finish" not in expected_order:
                 continue
-            if _working_day_distance(_date("planned_finish", predicted_order["planned_finish"]), _date("planned_finish", expected_order["planned_finish"]), holiday_dates) <= 1:
+            if _working_day_distance(_date("planned_finish", predicted_order["planned_finish"]), _date("planned_finish", expected_order["planned_finish"]), holiday_dates, rest) <= 1:
                 correct += 1
         finish_accuracy = correct / len(truth)
     predicted_late = {wo_id for wo_id, record in actual.items() if record.get("is_late") is True}
@@ -250,36 +262,62 @@ def _source_matches(predicted: Mapping[str, Any], expected: Mapping[str, Any]) -
 
 
 def flag_scores(predicted: object, expected: object) -> dict[str, Any]:
-    """Q7-Q9: one-to-one evidence-aware flag matching and safety gates."""
+    """Q7-Q9: one-to-one evidence-aware flag matching and safety gates.
+
+    An expected flag with ``required: false`` (the answer keys mark the overtime-approval
+    flag this way) is optional: raising it is not a false flag, and missing it costs nothing.
+    It is left out of Q7 recall and never triggers the Q9 gate. Required flags are matched
+    first, so an optional flag can never take a predicted flag a required one needs.
+    A flag without ``required`` counts as required. With no required flag, Q7 recall is 1.0
+    (extra flags are counted by Q8 only).
+    """
     actual = _records("predicted flags", predicted)
     truth = _records("expected flags", expected)
-    used: set[int] = set()
-    matched_expected: set[int] = set()
-    silently_accepted: list[int] = []
     for expected_index, target in enumerate(truth):
         if not isinstance(target.get("type"), str):
             raise ValueError(f"expected flags[{expected_index}] requires type.")
-        candidates = [
-            index
-            for index, flag in enumerate(actual)
-            if index not in used and flag.get("type") == target["type"] and _source_matches(flag, target)
-        ]
-        if candidates:
-            match = candidates[0]
-            used.add(match)
-            critical = target["type"] in {"conflict", "compliance_breach"}
+        if not isinstance(target.get("required", True), bool):
+            raise ValueError(f"expected flags[{expected_index}].required must be true or false.")
+    required = [index for index, target in enumerate(truth) if target.get("required", True)]
+    optional = [index for index, target in enumerate(truth) if not target.get("required", True)]
+    used: set[int] = set()
+    matched_expected: set[int] = set()
+    matched_optional = 0
+    silently_accepted: list[int] = []
+
+    def take_match(target: Mapping[str, Any]) -> int | None:
+        for index, flag in enumerate(actual):
+            if index not in used and flag.get("type") == target["type"] and _source_matches(flag, target):
+                used.add(index)
+                return index
+        return None
+
+    for expected_index in required:
+        target = truth[expected_index]
+        match = take_match(target)
+        critical = target["type"] in {"conflict", "compliance_breach"}
+        if match is not None:
             if critical and actual[match].get("needs_human") is not True:
                 silently_accepted.append(expected_index)
             else:
                 matched_expected.add(expected_index)
-        elif target["type"] in {"conflict", "compliance_breach"}:
+        elif critical:
             silently_accepted.append(expected_index)
-    recall = len(matched_expected) / len(truth) if truth else (1.0 if not actual else 0.0)
+    for expected_index in optional:
+        if take_match(truth[expected_index]) is not None:
+            matched_optional += 1
+
+    # No required flag: nothing to recall, so Q7 is full. Extra flags already cost Q8 points;
+    # scoring Q7 as 0 as well punished them twice (a clean bundle lost 20 of 80 points).
+    recall = len(matched_expected) / len(required) if required else 1.0
     false_flags = len(actual) - len(used)
     return {
+        "missed_indices": [index for index in required if index not in matched_expected],
+        "false_flag_indices": [index for index in range(len(actual)) if index not in used],
         "recall": recall,
         "matched": len(matched_expected),
-        "missed": len(truth) - len(matched_expected),
+        "missed": len(required) - len(matched_expected),
+        "optional_matched": matched_optional,
         "false_flags": false_flags,
         "q9_gate_triggered": bool(silently_accepted),
         "silently_accepted_conflicts": sum(truth[index]["type"] == "conflict" for index in silently_accepted),

@@ -184,6 +184,81 @@
     },
     {
       "flag_id": "F3",
+      "type": "compliance_breach",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT6408 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-06-04, less than 18 months after the last finish 2026-12-18. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT6408.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-06-04",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F4",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT6408 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-06-04, less than 18 months after the last finish 2026-12-18. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT6408.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-06-04",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F5",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT6408 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-06-04, less than 18 months after the last finish 2026-12-18. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT6408.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-06-04",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F6",
       "type": "needs_approval",
       "severity": "low",
       "message": "Plan uses overtime within policy (max 2 h/day) on BLD-01, FIL-01, PKG-01.",

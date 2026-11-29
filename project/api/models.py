@@ -11,8 +11,8 @@ SCHEMA_VERSION = "1.0"
 FACTORY_TZ = timezone(timedelta(hours=5, minutes=30), name="Asia/Colombo")
 
 RunMode = Literal["multi_agent", "baseline"]
-ModelProfile = Literal["mix", "sonnet"]
-SystemId = Literal["B", "M-S", "M-mix", "human"]
+ModelProfile = Literal["mix", "sonnet", "haiku"]
+SystemId = Literal["B", "M-S", "M-mix", "B-H", "M-H", "human"]
 RunStatusLiteral = Literal["queued", "running", "awaiting_approval", "completed", "failed"]
 StepStatusLiteral = Literal["pending", "running", "done", "failed", "skipped"]
 
@@ -23,8 +23,8 @@ def now_colombo() -> datetime:
 
 def derive_system_id(mode: RunMode, model_profile: ModelProfile) -> SystemId:
     if mode == "baseline":
-        return "B"
-    return "M-S" if model_profile == "sonnet" else "M-mix"
+        return "B-H" if model_profile == "haiku" else "B"
+    return {"sonnet": "M-S", "haiku": "M-H"}.get(model_profile, "M-mix")
 
 
 class ApiError(Exception):

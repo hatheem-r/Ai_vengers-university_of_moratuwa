@@ -243,6 +243,102 @@
     },
     {
       "flag_id": "F4",
+      "type": "compliance_breach",
+      "severity": "medium",
+      "message": "Customer PO(s) GPF-PO-8651, GPF-PO-9220 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-04-30, less than 18 months after the last finish 2026-12-19. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_GPF-PO-8651.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "customer_po_GPF-PO-9220.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-04-30",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F5",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "Customer PO(s) GPF-PO-8651, GPF-PO-9220 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-04-30, less than 18 months after the last finish 2026-12-19. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_GPF-PO-8651.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "customer_po_GPF-PO-9220.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-04-30",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F6",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "Customer PO(s) GPF-PO-8651, GPF-PO-9220 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-04-30, less than 18 months after the last finish 2026-12-19. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_GPF-PO-8651.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "customer_po_GPF-PO-9220.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-04-30",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F7",
       "type": "needs_approval",
       "severity": "low",
       "message": "Plan uses overtime within policy (max 2 h/day) on BLD-01, FIL-01, PKG-01.",

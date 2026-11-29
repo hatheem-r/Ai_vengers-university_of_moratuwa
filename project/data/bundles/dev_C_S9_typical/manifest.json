@@ -1,0 +1,108 @@
+{
+  "bundle_id": "dev_C_S9_typical",
+  "set": "dev",
+  "profile": "C",
+  "profile_name": "Food packer (tea)",
+  "scenario": "S9",
+  "scenario_name": "Compliance breach (overtime)",
+  "mess_level": "typical",
+  "seed": 102,
+  "n_documents": 10,
+  "n_orders": 1,
+  "has_answer_key": true,
+  "human_baseline": false,
+  "files": [
+    {
+      "name": "bom_tally.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5509,
+      "pages": null
+    },
+    {
+      "name": "capacity_shift_plan.xlsx",
+      "type": "xlsx",
+      "size_bytes": 8474,
+      "pages": null
+    },
+    {
+      "name": "customer_po_PRT3097.pdf",
+      "type": "pdf",
+      "size_bytes": 2954,
+      "pages": 1
+    },
+    {
+      "name": "daily_packing_log_2026-11-28.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5449,
+      "pages": null
+    },
+    {
+      "name": "factory_policy_working_hours.pdf",
+      "type": "pdf",
+      "size_bytes": 2494,
+      "pages": 1
+    },
+    {
+      "name": "godown_summary_tally.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6392,
+      "pages": null
+    },
+    {
+      "name": "maintenance_log.csv",
+      "type": "csv",
+      "size_bytes": 313,
+      "pages": null
+    },
+    {
+      "name": "process_sheet.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5470,
+      "pages": null
+    },
+    {
+      "name": "purchase_order_PO-950-26-27.pdf",
+      "type": "pdf",
+      "size_bytes": 2772,
+      "pages": 1
+    },
+    {
+      "name": "supplier_invoice_INV-26-8063.pdf",
+      "type": "pdf",
+      "size_bytes": 3100,
+      "pages": 1
+    }
+  ],
+  "defects_selected": [
+    "notes_column",
+    "names_not_codes",
+    "dmy_dates",
+    "mixed_currency"
+  ],
+  "defects_applied": [
+    {
+      "defect": "dmy_dates",
+      "document": "capacity_shift_plan.xlsx + customer POs",
+      "detail": "dates written as DD/MM/YYYY text"
+    },
+    {
+      "defect": "notes_column",
+      "document": "godown_summary_tally.xlsx",
+      "detail": "free-text Remarks column"
+    },
+    {
+      "defect": "mixed_currency",
+      "document": "supplier_invoice_INV-26-8063.pdf",
+      "detail": "invoice priced in USD while the rest of the bundle is in LKR"
+    }
+  ],
+  "planted_conflicts": [],
+  "scenario_events": [
+    {
+      "type": "ot_proposal",
+      "wc": "FIL-01"
+    }
+  ],
+  "generator_version": "1.0",
+  "planning_start": "2026-11-30"
+}

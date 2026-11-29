@@ -186,7 +186,7 @@ def stub_schedule_tool(inp: ScheduleToolInput) -> ScheduleToolOutput:
         if w.work_centre in wcs:
             c = wcs[w.work_centre]
             free_at[w.work_centre] = add_minutes(w.work_centre, free_at[w.work_centre],
-                                                 round(w.load_minutes / (c.units * c.efficiency)))
+                                                 round(w.clock_minutes(c.units, c.efficiency)))
 
     scheduled, conflicts = [], []
     order = sorted(inp.jobs, key=lambda j: (j.priority or 99, j.due_date, j.wo_id))

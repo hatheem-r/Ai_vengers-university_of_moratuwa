@@ -1,8 +1,15 @@
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
 from evaluation.scalability import ScalabilityCase, execute_scalability, scalability_systems
+
+
+def _event(type_, seq, seconds=0.0, **fields):
+    """A trace event as core.tracing.TraceWriter writes it (JSON form)."""
+    ts = datetime(2026, 12, 7, 8, 0, tzinfo=timezone(timedelta(hours=5, minutes=30))) + timedelta(seconds=seconds)
+    return {"run_id": "r", "seq": seq, "ts": ts.isoformat(), "type": type_, **fields}
 
 
 def test_only_1_3_5_orders_are_allowed():
@@ -26,7 +33,12 @@ def test_scale_execution_returns_measured_chart_rows(tmp_path):
         count = int(bundle_dir.name.split("_")[-1])
         return {
             "status": "completed",
-            "trace_events": [{"type": "llm_call", "input_tokens": count * 10, "output_tokens": count, "cost_usd": count * 0.01, "latency_ms": count * 1000}],
+            "trace_events": [
+                _event("run_start", 1),
+                _event("llm_call", 2, count, agent="planner", input_tokens=count * 10, output_tokens=count,
+                       cost_usd=count * 0.01, latency_ms=count * 1000),
+                _event("run_end", 3, count),
+            ],
         }
 
     def evaluator(result, bundle_dir):

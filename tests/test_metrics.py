@@ -116,6 +116,36 @@ def test_silently_accepted_conflict_gets_zero_flag_credit_and_q9_gate():
     assert score["silently_accepted_conflicts"] == 1
 
 
+def test_optional_flag_is_neither_required_nor_a_false_flag():
+    expected = [
+        {"type": "shortage", "required": True, "sources": [{"document": "stock.xlsx"}]},
+        {"type": "needs_approval", "required": False, "sources": [{"document": "policy.pdf"}]},
+    ]
+    shortage = {"type": "shortage", "sources": [{"document": "stock.xlsx"}]}
+    approval = {"type": "needs_approval", "needs_human": True, "sources": [{"document": "policy.pdf"}]}
+
+    skipped = flag_scores([shortage], expected)
+    assert skipped["recall"] == 1 and skipped["missed"] == 0 and skipped["false_flags"] == 0
+
+    raised = flag_scores([shortage, approval], expected)
+    assert raised["recall"] == 1 and raised["false_flags"] == 0 and raised["optional_matched"] == 1
+
+
+def test_required_flags_are_matched_before_optional_ones():
+    expected = [
+        {"type": "needs_approval", "required": False, "sources": [{"document": "policy.pdf"}]},
+        {"type": "needs_approval", "required": True, "sources": [{"document": "policy.pdf"}]},
+    ]
+    score = flag_scores([{"type": "needs_approval", "sources": [{"document": "policy.pdf"}]}], expected)
+    assert score["recall"] == 1 and score["optional_matched"] == 0
+
+
+def test_optional_flags_only_and_none_raised_is_perfect():
+    expected = [{"type": "needs_approval", "required": False, "sources": [{"document": "policy.pdf"}]}]
+    assert flag_scores([], expected)["recall"] == 1
+    assert flag_scores([{"type": "shortage", "sources": [{"document": "x"}]}], expected)["false_flags"] == 1
+
+
 def _perfect_quality_inputs():
     return {
         "predicted_extraction": {"qty": 10},
@@ -167,3 +197,8 @@ def test_silent_compliance_breach_forces_failure():
     assert result["metrics"]["q9_gate_triggered"] is True
     assert result["passed"] is False
     assert "Planted compliance breach was silently accepted." in result["fail_reasons"]
+
+
+def test_no_required_flags_gives_full_recall_and_extra_flags_cost_only_q8():
+    scores = flag_scores([{"type": "shortage", "sources": [{"document": "x"}]}], [])
+    assert scores["recall"] == 1.0 and scores["false_flags"] == 1

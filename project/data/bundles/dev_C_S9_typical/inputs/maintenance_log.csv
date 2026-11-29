@@ -1,0 +1,2 @@
+Date,Machine ID,Work centre,Machine / part,Breakdown start,Breakdown end,Downtime (h),Category,Reason,Action / remarks,Expected return,Status,Reported by
+19/11/2026,FIL-01,FIL-01,FIL-01 Heat sealer jaw assembly,09:40,12:46,3.1,Breakdown,Electrical fault,"Contactor replaced, tested OK",,Closed,Shift supervisor
