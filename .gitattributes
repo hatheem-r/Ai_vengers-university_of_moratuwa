@@ -1,0 +1,11 @@
+# Factory documents must reach the agents byte-for-byte. The generator writes plain-text PDFs,
+# so without this Git on Windows (core.autocrlf=true) turns LF into CRLF on checkout and breaks
+# the PDF byte offsets ("PdfminerException: Unexpected EOF" in live runs).
+*.pdf  binary
+*.xlsx binary
+*.xls  binary
+*.zip  binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.mp4  binary
