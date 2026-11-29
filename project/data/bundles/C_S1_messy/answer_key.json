@@ -102,7 +102,83 @@
   ],
   "shortages": [],
   "suggested_pos": [],
-  "flags": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "compliance_breach",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT6413 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-06-07, less than 18 months after the last finish 2026-12-10. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT6413.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-06-07",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F2",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT6413 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-06-07, less than 18 months after the last finish 2026-12-10. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT6413.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-06-07",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F3",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT6413 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-06-07, less than 18 months after the last finish 2026-12-10. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT6413.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-06-07",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    }
+  ],
   "assumptions": [
     "Solver rules: see data/generator/solver.py docstring.",
     "One 8 h shift Mon-Sat; overtime max 2 h/day only where it reduces lateness.",

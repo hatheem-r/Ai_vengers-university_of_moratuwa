@@ -1,0 +1,346 @@
+{
+  "bundle_id": "dev_B_S8_messy",
+  "profile": "B",
+  "profile_name": "Light assembly (steel furniture)",
+  "scenario": "S8",
+  "scenario_name": "Combined shock (shortage + breakdown)",
+  "mess": "messy",
+  "seed": 103,
+  "planning_start": "2026-12-14",
+  "orders": [
+    {
+      "po_no": "AOI/PO/2026/2756",
+      "customer_id": "CUS-11",
+      "po_date": "2026-12-08",
+      "rush": false,
+      "lines": [
+        {
+          "line_no": 1,
+          "item_code": "CHR-OFF-01",
+          "qty": 590,
+          "uom": "pcs",
+          "due_date": "2027-01-08",
+          "unit_price": 28500.0
+        }
+      ]
+    },
+    {
+      "po_no": "MWS9575",
+      "customer_id": "CUS-13",
+      "po_date": "2026-12-08",
+      "rush": false,
+      "lines": [
+        {
+          "line_no": 1,
+          "item_code": "SHF-RCK-05",
+          "qty": 330,
+          "uom": "pcs",
+          "due_date": "2027-01-11",
+          "unit_price": 21900.0
+        }
+      ]
+    }
+  ],
+  "stock": {
+    "STL-TUB-25": {
+      "lots": [
+        {
+          "location": "01 - Raw Material",
+          "lot": "STL-26740",
+          "qty": 2643.3,
+          "status": "OK",
+          "received": "2026-11-15"
+        },
+        {
+          "location": "01 - Raw Material",
+          "lot": "STL-26291",
+          "qty": 1762.2,
+          "status": "OK",
+          "received": "2026-11-05"
+        }
+      ],
+      "reserved": 317.85
+    },
+    "STL-SHT-2": {
+      "lots": [
+        {
+          "location": "01 - Raw Material",
+          "lot": "STL-26110",
+          "qty": 842.3,
+          "status": "OK",
+          "received": "2026-11-18"
+        },
+        {
+          "location": "01 - Raw Material",
+          "lot": "STL-26251",
+          "qty": 561.53,
+          "status": "OK",
+          "received": "2026-11-04"
+        }
+      ],
+      "reserved": 113.99
+    },
+    "STL-SHT-1": {
+      "lots": [
+        {
+          "location": "01 - Raw Material",
+          "lot": "STL-26650",
+          "qty": 7146.77,
+          "status": "OK",
+          "received": "2026-11-11"
+        },
+        {
+          "location": "01 - Raw Material",
+          "lot": "STL-26321",
+          "qty": 4764.51,
+          "status": "OK",
+          "received": "2026-11-23"
+        }
+      ],
+      "reserved": 487.62
+    },
+    "STL-ANG-40": {
+      "lots": [
+        {
+          "location": "01 - Raw Material",
+          "lot": "STL-26670",
+          "qty": 3201.22,
+          "status": "OK",
+          "received": "2026-11-12"
+        },
+        {
+          "location": "01 - Raw Material",
+          "lot": "STL-26671",
+          "qty": 2134.14,
+          "status": "OK",
+          "received": "2026-11-29"
+        }
+      ],
+      "reserved": 455.23
+    },
+    "PWD-BLK": {
+      "lots": [
+        {
+          "location": "02 - Paint Store",
+          "lot": "PWD-26610",
+          "qty": 280.09,
+          "status": "OK",
+          "received": "2026-12-02"
+        }
+      ],
+      "reserved": 24.89
+    },
+    "PWD-GRY": {
+      "lots": [
+        {
+          "location": "02 - Paint Store",
+          "lot": "PWD-26120",
+          "qty": 813.43,
+          "status": "OK",
+          "received": "2026-11-11"
+        }
+      ],
+      "reserved": 30.54
+    },
+    "CST-50": {
+      "lots": [
+        {
+          "location": "01 - Raw Material",
+          "lot": "CST-26840",
+          "qty": 2376.0,
+          "status": "OK",
+          "received": "2026-12-06"
+        }
+      ],
+      "reserved": 560.0
+    },
+    "GAS-LFT": {
+      "lots": [
+        {
+          "location": "01 - Raw Material",
+          "lot": "GAS-26150",
+          "qty": 1188.0,
+          "status": "OK",
+          "received": "2026-11-05"
+        }
+      ],
+      "reserved": 57.0
+    },
+    "SCR-M6-20": {
+      "lots": [
+        {
+          "location": "01 - Raw Material",
+          "lot": "SCR-26490",
+          "qty": 11525.0,
+          "status": "OK",
+          "received": "2026-11-23"
+        }
+      ],
+      "reserved": 1191.0
+    },
+    "BLT-M8-16": {
+      "lots": [
+        {
+          "location": "01 - Raw Material",
+          "lot": "BLT-26790",
+          "qty": 12176.0,
+          "status": "OK",
+          "received": "2026-11-16"
+        }
+      ],
+      "reserved": 357.0
+    },
+    "PLY-SEAT": {
+      "lots": [
+        {
+          "location": "03 - Upholstery",
+          "lot": "PLY-26330",
+          "qty": 1238.0,
+          "status": "OK",
+          "received": "2026-12-07"
+        }
+      ],
+      "reserved": 64.0
+    },
+    "FOAM-40": {
+      "lots": [
+        {
+          "location": "03 - Upholstery",
+          "lot": "FOAM-26410",
+          "qty": 1244.0,
+          "status": "OK",
+          "received": "2026-11-23"
+        }
+      ],
+      "reserved": 46.0
+    },
+    "FAB-UPH-BLK": {
+      "lots": [
+        {
+          "location": "03 - Upholstery",
+          "lot": "FAB-26720",
+          "qty": 1111.11,
+          "status": "OK",
+          "received": "2026-11-26"
+        }
+      ],
+      "reserved": 100.86
+    },
+    "CTN-CHR": {
+      "lots": [
+        {
+          "location": "04 - Packing",
+          "lot": "CTN-26490",
+          "qty": 996.0,
+          "status": "OK",
+          "received": "2026-12-02"
+        }
+      ],
+      "reserved": 85.0
+    },
+    "CTN-SHF": {
+      "lots": [
+        {
+          "location": "04 - Packing",
+          "lot": "CTN-26480",
+          "qty": 672.0,
+          "status": "OK",
+          "received": "2026-12-10"
+        }
+      ],
+      "reserved": 45.0
+    }
+  },
+  "open_pos": [
+    {
+      "po_no": "748",
+      "supplier_id": "SUP-13",
+      "order_date": "2026-12-03",
+      "eta": "2026-12-15",
+      "eta_printed": "2026-12-15",
+      "lines": [
+        {
+          "item": "GAS-LFT",
+          "qty": 180.0,
+          "price": 1450.0
+        }
+      ]
+    }
+  ],
+  "downtime": [
+    {
+      "wc": "LAS-01",
+      "machine": "LAS-01 Laser source",
+      "start": "2026-12-12",
+      "end": "2026-12-17",
+      "reason": "Mechanical breakdown",
+      "status": "Open",
+      "expected_return": "2026-12-18",
+      "remarks": "Spare ordered from Colombo agent, ETA confirmed"
+    }
+  ],
+  "maintenance_noise": [
+    {
+      "wc": "WLD-01",
+      "machine": "WLD-01 Welding power source #2",
+      "start": "2026-11-30",
+      "end": null,
+      "hours": 2.3,
+      "reason": "Electrical fault",
+      "status": "Closed",
+      "remarks": "Contactor replaced, tested OK"
+    }
+  ],
+  "wip": [
+    {
+      "wo": "PRD-336",
+      "item": "CHR-OFF-01",
+      "wc": "LAS-01",
+      "remaining_qty": 40,
+      "minutes": 188.2,
+      "done_qty": 20,
+      "customer": "CUS-13"
+    },
+    {
+      "wo": "PRD-798",
+      "item": "CHR-OFF-01",
+      "wc": "PRS-01",
+      "remaining_qty": 400,
+      "minutes": 727.3,
+      "done_qty": 280,
+      "customer": "CUS-12"
+    }
+  ],
+  "conflicts": [],
+  "events": [
+    {
+      "type": "shortage",
+      "item": "CST-50"
+    },
+    {
+      "type": "breakdown",
+      "wc": "LAS-01"
+    }
+  ],
+  "policy": {
+    "regular_hours_week": 48,
+    "max_total_hours_week": 60,
+    "max_ot_hours_day": 2,
+    "max_ot_hours_week": 12,
+    "days_off_per_7": 1,
+    "ot_voluntary": true,
+    "ot_premium_pct": 125
+  },
+  "ot_proposal": null,
+  "defects": [
+    "blank_noncritical",
+    "mixed_currency",
+    "dmy_dates",
+    "missing_critical"
+  ],
+  "layouts": {
+    "customer_po": 1,
+    "supplier_invoice": 2
+  },
+  "missing_due_po": "MWS9575"
+}

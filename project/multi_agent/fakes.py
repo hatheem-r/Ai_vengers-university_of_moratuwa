@@ -158,7 +158,9 @@ def build_tool_inputs(docs: list[dict], wos: Optional[list[dict]] = None) -> tup
     downtime = [DowntimeWindow(work_centre=ln["work_centre"], start=ln["start"],
                                end_incl=ln.get("unavailable_until_incl") or ln.get("expected_return") or ln["start"])
                 for d in _of(docs, "maintenance_log") for ln in d["lines"] if ln.get("status") == "Open"]
-    wip = [WipLoad(work_centre=ln["work_centre"], load_minutes=ln["load_minutes"], order=ln.get("order"))
+    wip = [WipLoad(work_centre=ln["work_centre"], load_minutes=ln.get("load_minutes"),
+                   remaining_qty=ln.get("remaining_qty"), std_min_per_unit=ln.get("std_min_per_unit"),
+                   order=ln.get("order"))
            for d in _of(docs, "production_wip_report") for ln in d["lines"]]
     sched = ScheduleToolInput(planning_start=start, jobs=jobs, work_centres=wcs, downtime=downtime, wip=wip)
     return mrp, sched

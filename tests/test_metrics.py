@@ -197,3 +197,8 @@ def test_silent_compliance_breach_forces_failure():
     assert result["metrics"]["q9_gate_triggered"] is True
     assert result["passed"] is False
     assert "Planted compliance breach was silently accepted." in result["fail_reasons"]
+
+
+def test_no_required_flags_gives_full_recall_and_extra_flags_cost_only_q8():
+    scores = flag_scores([{"type": "shortage", "sources": [{"document": "x"}]}], [])
+    assert scores["recall"] == 1.0 and scores["false_flags"] == 1

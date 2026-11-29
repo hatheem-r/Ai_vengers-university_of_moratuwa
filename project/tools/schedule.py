@@ -24,7 +24,9 @@ Model
 - Downtime: each DowntimeWindow blocks its work centre for whole days. A work centre whose
   capacity-plan status starts with "DOWN" and that has no window is down for the whole
   horizon. WIP load runs first on its work centre (from the first free minute; it speeds
-  up if that centre goes on overtime), and new jobs on that centre start after it.
+  up if that centre goes on overtime), and new jobs on that centre start after it. A WIP
+  line's load is its printed load_minutes, or else remaining_qty x std_min_per_unit /
+  (units x efficiency) of its work centre (WipLoad.clock_minutes).
 - Objective (`min_lateness`): working days late (summed over jobs) first, then the number
   of work centres on overtime, then the sum of finish times. `min_makespan` puts the last
   finish time first.
@@ -195,7 +197,8 @@ def _build(inp: ScheduleToolInput) -> _Problem:
 
     # Horizon: enough working days for everything run back to back, plus slack.
     total = sum(max(o.minutes for o in op.options) for j in jobs for op in ops[j.wo_id])
-    total += sum(w.load_minutes for w in inp.wip)
+    total += sum(w.clock_minutes(wcs[w.work_centre].units, wcs[w.work_centre].efficiency) if w.work_centre in wcs
+                 else (w.load_minutes or 0) for w in inp.wip)
     min_cap = min([reg[k] for k in wcs if reg[k] > 0] + [480])
     latest = max([(j.earliest_start or day0) for j in jobs] + [j.due_date for j in jobs] + [day0]
                  + [e for v in down_days.values() for _, e in v])
@@ -222,7 +225,7 @@ def _build(inp: ScheduleToolInput) -> _Problem:
                                                   message=f"WIP {w.order or ''} is on unknown work centre "
                                                           f"{w.work_centre}; ignored"))
             continue
-        p = int(round(w.load_minutes))
+        p = int(round(w.clock_minutes(wcs[w.work_centre].units, wcs[w.work_centre].efficiency)))
         if p > 0:
             k = w.work_centre
             s0, e0 = _place(busy[k], busy_end(busy[k], wip.get(k)), p, reg[k], L)

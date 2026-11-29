@@ -9,7 +9,8 @@ From the repository root:
 
 ```bash
 pip install -r data/requirements.txt          # openpyxl, reportlab, Pillow
-python -m data.generator.generate --all       # 18 test + 3 dev + 3 scale bundles (about 30 s)
+python -m data.generator.generate --all       # 18 test + 10 dev + 3 scale bundles (about 40 s)
+python -m data.generator.generate --only dev_A_S6_messy   # one or more catalogue bundles
 python -m data.generator.validate             # feasibility self-check of every answer key
 ```
 
@@ -69,7 +70,7 @@ data/bundles/<bundle_id>/
 3. Forward finite-capacity scheduling: one 8 h shift, Mon to Sat, Sri Lankan holidays off, existing WIP loaded first, down work centres at zero capacity, alternate work centres used when they finish earlier.
 4. Overtime only when an order is late, and only within policy (2 h/day, 60 h/week).
 
-Several schedules can be valid, so score schedules on feasibility and lateness, not exact times. Each expected flag has `required: true/false`; the overtime-approval flag is optional. `scoring_notes` in each key gives the tolerances.
+Several schedules can be valid, so score schedules on feasibility and lateness, not exact times. Each expected flag has `required: true/false`; the overtime-approval flag is optional, and so are the profile C best-before flags (the customer POs ask for 18 months of best-before at shipment while raw lots in stock expire sooner; no document says whether the packed product's date follows the raw lot, so raising it or not are both fine). `scoring_notes` in each key gives the tolerances.
 
 Due dates are set from a first, undisrupted solve, then the scenario's disruption is applied. That is why late orders appear only where the scenario causes them.
 
@@ -98,6 +99,13 @@ Due dates are set from a first, undisrupted solve, then the scenario's disruptio
 | `dev_A_S1_clean` | dev | Normal order | clean | 11 | 1 | 0 | 0 | - | - | |
 | `dev_B_S3_typical` | dev | Material shortage | typical | 10 | 1 | 1 | 0 | shortage | mixed_currency, unit_variant, blank_noncritical, dmy_dates | |
 | `dev_C_S5_messy` | dev | Supplier delay | messy | 13 | 2 | 1 | 2 | supplier_delay, due_date_risk, due_date_risk | blank_noncritical, mixed_currency, dmy_dates, two_sheets, scanned_doc | |
+| `dev_A_S1_typical_o5` | dev | Normal order | typical | 15 | 5 | 0 | 0 | - | notes_column, blank_noncritical, unit_variant, mixed_currency | |
+| `dev_A_S6_messy` | dev | Conflicting documents | messy | 12 | 1 | 0 | 0 | conflict | notes_column, names_not_codes, scanned_doc, two_sheets | |
+| `dev_A_S7_typical` | dev | Capacity overload | typical | 13 | 3 | 0 | 0 | capacity_overload | blank_noncritical, dmy_dates | |
+| `dev_B_S4_messy` | dev | Machine breakdown | messy | 10 | 1 | 0 | 1 | machine_down, due_date_risk, missing_field | notes_column, title_block, blank_noncritical, missing_critical, column_renamed | |
+| `dev_B_S8_messy` | dev | Combined shock (shortage + breakdown) | messy | 11 | 2 | 1 | 0 | shortage, machine_down, missing_field | blank_noncritical, mixed_currency, dmy_dates, missing_critical | |
+| `dev_C_S2_messy` | dev | Rush order | messy | 11 | 2 | 0 | 0 | - | title_block, notes_column, blank_noncritical, scanned_doc, column_renamed | |
+| `dev_C_S9_typical` | dev | Compliance breach (overtime) | typical | 10 | 1 | 0 | 1 | due_date_risk, compliance_breach | notes_column, names_not_codes, dmy_dates, mixed_currency | |
 | `scale_A_S1_typical_o1` | scale | Normal order | typical | 11 | 1 | 0 | 0 | - | blank_noncritical, unit_variant, names_not_codes | |
 | `scale_A_S1_typical_o3` | scale | Normal order | typical | 13 | 3 | 0 | 0 | - | blank_noncritical, unit_variant, names_not_codes | |
 | `scale_A_S1_typical_o5` | scale | Normal order | typical | 15 | 5 | 0 | 0 | - | blank_noncritical, unit_variant, names_not_codes | |

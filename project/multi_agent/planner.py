@@ -58,22 +58,52 @@ class PlannerDraft(BaseModel):
     flags: list[Flag] = []
     assumptions: list[str] = []
     rationale: str
+    schedule_run: Optional[int] = Field(default=None, ge=1,
+                                        description="The schedule_tool run # the plan uses; None = the latest")
+    mrp_run: Optional[int] = Field(default=None, ge=1, description="The mrp_tool run # the plan uses; None = the latest")
+
+
+def record_tool_output(tool_outputs: dict[str, Any], name: str, output: dict[str, Any]) -> int:
+    """Keep every mrp_tool / schedule_tool output of the run, numbered from 1, so the final
+    answer can name the run it uses (``schedule_run``). ``tool_outputs[name]`` stays the latest
+    run until a plan is assembled, then it is the run the plan used. Returns the run number."""
+    runs = tool_outputs.setdefault(f"{name}_runs", [])
+    runs.append(output)
+    tool_outputs[name] = output
+    return len(runs)
+
+
+def numbered_dump(run: int, output: BaseModel) -> str:
+    """A tool result as the model sees it: the output JSON with its run number first."""
+    return json.dumps({"run": run, **json.loads(dump(output))}, separators=(",", ":"))
+
+
+def _chosen(tool_outputs: dict[str, Any], name: str, run: Optional[int]) -> dict[str, Any]:
+    if name not in tool_outputs:
+        raise PlanAssemblyError(f"call {name} before giving the final plan")
+    if run is None:
+        return tool_outputs[name]
+    runs = tool_outputs.get(f"{name}_runs") or [tool_outputs[name]]
+    if run > len(runs):
+        raise PlanAssemblyError(f"{name} run #{run} does not exist; runs 1 to {len(runs)} were made")
+    return runs[run - 1]
 
 
 def assemble_plan(draft: PlannerDraft, tool_outputs: dict[str, Any], *, bundle_id: str, system_id: str,
                   created_at: Optional[datetime] = None) -> WorkOrderPlan:
-    """Draft + latest mrp_tool and schedule_tool outputs -> validated WorkOrderPlan."""
-    if "mrp_tool" not in tool_outputs:
-        raise PlanAssemblyError("call mrp_tool before giving the final plan")
-    if "schedule_tool" not in tool_outputs:
-        raise PlanAssemblyError("call schedule_tool before giving the final plan")
-    mrp = MrpToolOutput.model_validate(tool_outputs["mrp_tool"])
-    sched = ScheduleToolOutput.model_validate(tool_outputs["schedule_tool"])
+    """Draft + the chosen mrp_tool and schedule_tool runs (``draft.mrp_run`` / ``draft.schedule_run``,
+    else the latest) -> validated WorkOrderPlan. On success ``tool_outputs[name]`` is set to the
+    chosen run, so the Checker and rule_check see the same outputs as the plan."""
+    mrp_out = _chosen(tool_outputs, "mrp_tool", draft.mrp_run)
+    sched_out = _chosen(tool_outputs, "schedule_tool", draft.schedule_run)
+    mrp = MrpToolOutput.model_validate(mrp_out)
+    sched = ScheduleToolOutput.model_validate(sched_out)
     by_wo = {s.wo_id: s for s in sched.scheduled}
     missing = [w.wo_id for w in draft.work_orders if w.wo_id not in by_wo]
     if missing:
+        which = f"schedule_tool run #{draft.schedule_run}" if draft.schedule_run else "the latest schedule_tool output"
         raise PlanAssemblyError(
-            f"work orders {missing} are not in the latest schedule_tool output "
+            f"work orders {missing} are not in {which} "
             f"(scheduled: {sorted(by_wo)}). Call schedule_tool with every work order, using the same wo_id values.")
     work_orders = []
     for w in draft.work_orders:
@@ -81,7 +111,7 @@ def assemble_plan(draft: PlannerDraft, tool_outputs: dict[str, Any], *, bundle_i
         work_orders.append(WorkOrder(**w.model_dump(), planned_start=s.planned_start, planned_finish=s.planned_finish,
                                      is_late=s.is_late, days_late=s.days_late, operations=s.operations))
     try:
-        return WorkOrderPlan(bundle_id=bundle_id, system_id=system_id,  # type: ignore[arg-type]
+        plan = WorkOrderPlan(bundle_id=bundle_id, system_id=system_id,  # type: ignore[arg-type]
                              created_at=created_at or datetime.now(FACTORY_TZ),
                              planning_start=draft.planning_start, work_orders=work_orders,
                              material_requirements=mrp.material_requirements, shortages=mrp.shortages,
@@ -90,6 +120,8 @@ def assemble_plan(draft: PlannerDraft, tool_outputs: dict[str, Any], *, bundle_i
     except ValidationError as exc:
         raise PlanAssemblyError(f"the assembled plan is invalid (check that mrp_tool demands use the "
                                 f"same wo_id values as the work orders): {exc}") from exc
+    tool_outputs["mrp_tool"], tool_outputs["schedule_tool"] = mrp_out, sched_out
+    return plan
 
 
 def _context_message(state: dict) -> str:
@@ -161,5 +193,5 @@ def _run_tool_call(ctx, tc: dict, tool_outputs: dict[str, Any]) -> ToolMessage:
     except Exception as exc:  # noqa: BLE001 - a tool bug goes back to the model, not up the stack
         ctx.emit("error", agent="planner", tool=name, summary=f"{name} failed: {type(exc).__name__}: {exc}")
         return ToolMessage(f"{name} failed: {type(exc).__name__}: {exc}", tool_call_id=tc["id"], status="error")
-    tool_outputs[name] = out.model_dump(mode="json")
-    return ToolMessage(dump(out), tool_call_id=tc["id"])
+    n = record_tool_output(tool_outputs, name, out.model_dump(mode="json"))
+    return ToolMessage(numbered_dump(n, out), tool_call_id=tc["id"])

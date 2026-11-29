@@ -2,6 +2,7 @@
 
     uv run python -m evaluation.benchmark --fake --bundles dev            # free dry run (fake models)
     uv run python -m evaluation.benchmark --bundles dev --systems B,M-S --repeats 1 --yes
+    uv run python -m evaluation.benchmark --bundles dev --systems B-H,M-H --max-spend 1.5 --yes  # Haiku pair
     uv run python -m evaluation.benchmark --bundles test,scale --yes      # the real benchmark
     uv run python -m evaluation.benchmark --eval-id <id> --report-only    # rebuild the report
 
@@ -18,9 +19,14 @@ Bundle sets: ``test`` = the 18 test bundles, ``dev`` = the 3 dev_ bundles, ``sca
 1/3/5-order bundles (reported in the scalability section), or bundle names. ``--human DIR``
 scores the human baseline workbooks in DIR (evaluation/human/human_plan_template.xlsx).
 
+Systems: B, M-S and M-mix (the default set), plus the low-cost pair B-H and M-H, where the
+baseline and every multi-agent step run on Haiku 5.5, so both systems use the same model.
+
 Stopping and running the same command again resumes: completed runs and final failures are
-kept; crashes, stub-tool runs and model/API errors are retried (``--retry-failed`` retries
-every failed run).
+kept; crashes, stub-tool runs, model/API errors and infrastructure failures are retried
+(``--retry-failed`` retries every failed run). Infrastructure failures (no API credit, bad key,
+network) are left out of the report's means, and two in a row stop the command.
+``--max-spend`` stops starting new runs once this results folder has cost that many dollars.
 """
 from __future__ import annotations
 
@@ -37,7 +43,7 @@ from typing import Any
 from evaluation._core import PROJECT_DIR, ensure_project_on_path, schemas
 from evaluation.plan_scoring import score_run, score_run_dir
 from evaluation.report import generate_report
-from evaluation.run_benchmark import SYSTEMS, SystemSpec, execute_benchmark
+from evaluation.run_benchmark import DEFAULT_SYSTEMS, SYSTEMS, SystemSpec, execute_benchmark
 
 REPO_DIR = PROJECT_DIR.parent
 BUNDLES_DIR = PROJECT_DIR / "data" / "bundles"
@@ -90,7 +96,7 @@ def select_bundles(spec: str, root: Path = BUNDLES_DIR) -> list[Path]:
 
 
 def select_systems(spec: str | None, repeats: int | None) -> list[SystemSpec]:
-    systems = list(SYSTEMS)
+    systems = [s for s in SYSTEMS if s.system_id in DEFAULT_SYSTEMS]
     if spec:
         wanted = [s.strip() for s in spec.split(",") if s.strip()]
         unknown = set(wanted) - {s.system_id for s in SYSTEMS}
@@ -175,6 +181,7 @@ def report_row(record: Mapping[str, Any], bundle_dir: Path) -> dict[str, Any]:
         "cost_usd": trace.get("cost_usd"),
         "llm_calls": trace.get("llm_calls"),
         "error_code": (record.get("error") or {}).get("code"),
+        "checker_verdict": score.get("checker_verdict"),
         "metrics": {METRIC_NAMES[k]: v for k, v in (score.get("metrics") or {}).items() if k in METRIC_NAMES},
     }
 
@@ -209,7 +216,8 @@ METRIC_NAMES = {  # plan_scoring names -> the short names in API.md 4.9 and the 
     "q3_shortage_recall": "q3_recall", "q4_suggested_pos": "q4", "q5_schedule_feasibility": "q5",
     "q6_due_dates": "q6", "q7_flag_recall": "q7", "q8_false_flags": "false_flags",
 }
-LABELS = {"B": "Single agent", "M-S": "Multi-agent (all Sonnet)", "M-mix": "Multi-agent (mixed models)"}
+LABELS = {"B": "Single agent", "M-S": "Multi-agent (all Sonnet)", "M-mix": "Multi-agent (mixed models)",
+          "B-H": "Single agent (Haiku)", "M-H": "Multi-agent (all Haiku)"}
 
 
 def system_metadata(system: SystemSpec, *, fake: bool = False) -> dict[str, Any]:
@@ -225,19 +233,26 @@ def system_metadata(system: SystemSpec, *, fake: bool = False) -> dict[str, Any]
 def write_report(eval_id: str, records: Sequence[Mapping[str, Any]], bundle_dirs: Mapping[str, Path], *,
                  systems: Sequence[SystemSpec], config: Mapping[str, Any], fake: bool,
                  human: Sequence[Mapping[str, Any]] = ()) -> Path:
-    rows = [report_row(r, bundle_dirs[r["bundle_id"]]) for r in records]
+    all_rows = [report_row(r, bundle_dirs[r["bundle_id"]]) for r in records]
+    # A run the API never served (no credit, bad key, network) says nothing about the system.
+    rows = [r for r in all_rows if r["error_code"] != "infrastructure"]
+    n_infra = len(all_rows) - len(rows)
     main = [r for r in rows if not r["bundle_id"].startswith("scale_")]
     scale = [r for r in rows if r["bundle_id"].startswith("scale_")]
     metadata = [system_metadata(s, fake=fake) for s in systems]
     reported = {r["system_id"] for r in (main or scale)}
     limitations = list(LIMITATIONS)
+    if n_infra:
+        limitations.append(f"{n_infra} run(s) failed because the API could not be used (credit, key or network) "
+                           "and are left out of the means until they are run again.")
     if fake:
         limitations.insert(0, "MOCK: fake models fed from the extraction key; these numbers test the "
                               "pipeline only and say nothing about the systems.")
-    done = sum(r["success"] for r in rows)
+    done = sum(r["success"] for r in all_rows)
     status = "complete" if all(rec.get("status") == "completed" for rec in records) else "running"
     out = generate_report(eval_id, main or scale, RESULTS_DIR, config={**config, "completed_runs": done,
-                                                                       "planned_runs": len(rows)},
+                                                                       "planned_runs": len(all_rows),
+                                                                       "infrastructure_failures": n_infra},
                           system_metadata=[m for m in metadata if m["system_id"] in reported],
                           scalability=[r for r in scale if r["n_orders"] in (1, 3, 5)],
                           human=human, data_label="mock" if fake else "measured",
@@ -251,7 +266,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run, score and report the benchmark.",
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("--bundles", default="test", help="test, dev, scale and/or bundle names, comma-separated")
-    ap.add_argument("--systems", help="B, M-S and/or M-mix, comma-separated (default: all three)")
+    ap.add_argument("--systems", help="B, M-S, M-mix, B-H and/or M-H, comma-separated (default: B,M-S,M-mix)")
     ap.add_argument("--repeats", type=int, help="override repeats per system (default B 3, M-S 3, M-mix 1)")
     ap.add_argument("--eval-id", help="results folder name (default: eval_<date>_<time>, or fake_...)")
     ap.add_argument("--fake", action="store_true", help="fake models, no API key, dev bundles only")
@@ -259,6 +274,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--retry-failed", action="store_true", help="also retry runs that failed for the agent's own reasons")
     ap.add_argument("--report-only", action="store_true", help="rebuild the report from saved records")
     ap.add_argument("--human", type=Path, help="folder of completed human baseline workbooks to score")
+    ap.add_argument("--max-tokens", type=int, help="per-run token budget for every system (default 1,500,000)")
+    ap.add_argument("--max-spend", type=float, help="stop starting runs once this results folder has cost this many USD")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -287,8 +304,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                   "then add --yes to start.")
             return 1
 
+    budget = schemas.Budget(**({"max_tokens": args.max_tokens} if args.max_tokens else {}))
     config = {"bundles": [b.name for b in bundles], "systems": [s.__dict__ for s in systems],
-              "fake": args.fake, "eval_id": eval_id}
+              "fake": args.fake, "eval_id": eval_id, "budget": budget.model_dump(),
+              "max_spend_usd": args.max_spend}
     if args.report_only:
         records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((out_dir / "runs").glob("*.json"))]
         records = [r for r in records if r["bundle_id"] in bundle_dirs] or records
@@ -298,7 +317,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"{n_runs} runs planned -> {out_dir}")
         records = execute_benchmark(bundles, out_dir, make_runner(out_dir / "run_folders", fake=args.fake),
                                     evaluator=evaluator, systems=systems, dry_run_only=args.fake,
-                                    retry_failed=args.retry_failed)
+                                    retry_failed=args.retry_failed, budget=budget,
+                                    max_spend_usd=args.max_spend)
     if not records:
         raise SystemExit(f"no run records in {out_dir}")
     human = human_rows(args.human) if args.human else []
@@ -313,6 +333,11 @@ def main(argv: Sequence[str] | None = None) -> int:
               f"pass {system['pass_rate']:.0%}  success {system['run_success_rate']:.0%}  "
               f"median {system['latency_median_s'] or 0:.0f} s  "
               f"cost ${cost if cost is not None else 0:.4f}/run")
+    if not args.report_only:
+        from evaluation.run_benchmark import spent_usd
+        print(f"  spent so far in {eval_id}: ${spent_usd(out_dir):.2f}")
+    if len(records) < n_runs and not args.report_only:
+        print(f"  {n_runs - len(records)} run(s) not started (spend limit or API outage); run the same command again to resume.")
     failed = [r for r in records if r.get("status") != "completed"]
     if failed:
         print(f"  {len(failed)} failed run(s); run the same command again to retry crashes and API errors.")

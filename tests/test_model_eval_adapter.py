@@ -37,7 +37,7 @@ def test_cases_come_from_dev_bundles_with_messy_and_scanned_marked():
     scanned = {c.document_id for c in cases if c.scanned}
     assert "dev_C_S5_messy/daily_packing_log_2026-12-05.jpg" in scanned
     assert "dev_C_S5_messy/supplier_invoice_TI-26-2404.pdf" in scanned
-    assert all(c.messy == c.document_id.startswith("dev_C_S5_messy/") for c in cases)
+    assert all(c.messy == c.document_id.split("/")[0].endswith("_messy") for c in cases)
     assert all(set(c.extraction_key) <= {"doc_type", "fields", "lines"} for c in cases)
 
 

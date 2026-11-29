@@ -51,14 +51,22 @@ SYSTEMS = (
     SystemSpec("B", "baseline", "sonnet", 3),
     SystemSpec("M-S", "multi_agent", "sonnet", 3),
     SystemSpec("M-mix", "multi_agent", "mix", 1),
+    # Low-cost pair: the baseline and the multi-agent system on the same model (Haiku 5.5).
+    SystemSpec("B-H", "baseline", "haiku", 3),
+    SystemSpec("M-H", "multi_agent", "haiku", 3),
 )
+DEFAULT_SYSTEMS = ("B", "M-S", "M-mix")
+DEFAULT = tuple(s for s in SYSTEMS if s.system_id in DEFAULT_SYSTEMS)  # what runs when no system is named
 
 
 # Failures that say nothing about the system, so a resumed benchmark runs them again.
-RETRYABLE_ERRORS = frozenset({"benchmark_adapter_error", "stub_tool_used", "model_error"})
+RETRYABLE_ERRORS = frozenset({"benchmark_adapter_error", "stub_tool_used", "model_error", "infrastructure"})
+# After this many infrastructure failures in a row (no credit, bad key, network down) the
+# benchmark stops: every further run would fail the same way and cost a little each time.
+MAX_INFRA_IN_A_ROW = 2
 
 
-def planned_runs(bundle_dirs: Sequence[Path], *, base_seed: int = 0, systems: Sequence[SystemSpec] = SYSTEMS) -> list[dict[str, Any]]:
+def planned_runs(bundle_dirs: Sequence[Path], *, base_seed: int = 0, systems: Sequence[SystemSpec] = DEFAULT) -> list[dict[str, Any]]:
     if not bundle_dirs:
         raise ValueError("At least one bundle is required.")
     if len({path.name for path in bundle_dirs}) != len(bundle_dirs):
@@ -164,20 +172,28 @@ def execute_benchmark(
     evaluator: Callable[[Mapping[str, Any], Path], Mapping[str, Any]] | None = None,
     budget: Budget = Budget(),
     base_seed: int = 0,
-    systems: Sequence[SystemSpec] = SYSTEMS,
+    systems: Sequence[SystemSpec] = DEFAULT,
     dry_run_only: bool = False,
     retry_failed: bool = False,
+    max_spend_usd: float | None = None,
 ) -> list[dict[str, Any]]:
     """Execute or resume benchmark plans and return one current row per run.
 
     On resume, completed runs are kept. A failed run is retried when its error code is in
     ``RETRYABLE_ERRORS`` (a crash of the adapter, a stub tool, an API/model error) and kept
     as a final result otherwise (e.g. schema_invalid, budget_exceeded), because those are the
-    system's own outcomes. ``retry_failed=True`` retries every failed run."""
+    system's own outcomes. ``retry_failed=True`` retries every failed run.
+
+    ``max_spend_usd`` stops starting new runs once the runs recorded in ``output_dir`` (every
+    attempt, including earlier sessions) have cost that much. The benchmark also stops after
+    ``MAX_INFRA_IN_A_ROW`` infrastructure failures in a row. Runs not started are left out of
+    the returned rows; running the same command again resumes them."""
     plans = planned_runs(bundle_dirs, base_seed=base_seed, systems=systems)
     if dry_run_only and any(plan["dataset"] != "development" for plan in plans):
         raise ValueError("dry_run_only accepts only dev_ bundles.")
     rows: list[dict[str, Any]] = []
+    spent = spent_usd(output_dir)
+    infra_in_a_row = 0
     for plan in plans:
         record_path = output_dir / "runs" / f"{plan['run_id']}.json"
         record = _load_record(record_path) or {
@@ -188,6 +204,14 @@ def execute_benchmark(
                 and (record.get("error") or {}).get("code") not in RETRYABLE_ERRORS):
             rows.append(record)
             continue
+        if max_spend_usd is not None and spent >= max_spend_usd:
+            log.warning("spend limit reached ($%.2f of $%.2f); not starting %s or later runs",
+                        spent, max_spend_usd, plan["run_id"])
+            break
+        if infra_in_a_row >= MAX_INFRA_IN_A_ROW:
+            log.warning("%d infrastructure failures in a row (API credit, key or network); stopping "
+                        "before %s. Fix the cause and run the same command again.", infra_in_a_row, plan["run_id"])
+            break
 
         config = {
             "mode": plan["mode"],
@@ -250,8 +274,21 @@ def execute_benchmark(
                 "trace": None,
                 "score": None,
             }
+        spent += float((attempt.get("trace") or {}).get("cost_usd") or 0.0)
+        infra = (attempt.get("error") or {}).get("code") == "infrastructure"
+        infra_in_a_row = infra_in_a_row + 1 if infra else 0
         record["attempts"].append(attempt)
         record.update({"status": attempt["status"], "error": attempt["error"], "trace": attempt["trace"], "score": attempt["score"]})
         _save_record(record_path, record)
         rows.append(record)
     return rows
+
+
+def spent_usd(output_dir: Path) -> float:
+    """What the runs recorded in ``output_dir`` have cost so far, every attempt included."""
+    total = 0.0
+    for path in sorted((Path(output_dir) / "runs").glob("*.json")):
+        record = _load_record(path) or {}
+        for attempt in record.get("attempts") or []:
+            total += float((attempt.get("trace") or {}).get("cost_usd") or 0.0)
+    return total

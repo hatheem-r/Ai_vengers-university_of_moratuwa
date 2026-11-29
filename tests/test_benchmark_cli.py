@@ -51,7 +51,9 @@ def test_real_runs_need_yes(results, monkeypatch, capsys):
 
 def test_bundle_sets():
     assert len(benchmark.select_bundles("test")) == 18
-    assert [b.name for b in benchmark.select_bundles("dev")] == ["dev_A_S1_clean", "dev_B_S3_typical", "dev_C_S5_messy"]
+    assert [b.name for b in benchmark.select_bundles("dev")] == [
+        "dev_A_S1_clean", "dev_A_S1_typical_o5", "dev_A_S6_messy", "dev_A_S7_typical", "dev_B_S3_typical",
+        "dev_B_S4_messy", "dev_B_S8_messy", "dev_C_S2_messy", "dev_C_S5_messy", "dev_C_S9_typical"]
     assert len(benchmark.select_bundles("test,scale")) == 21
 
 
@@ -72,3 +74,78 @@ def test_agent_failures_are_final_but_api_errors_are_retried(tmp_path):
     assert {r["system_id"]: len(r["attempts"]) for r in second} == {"B": 1, "M-S": 2}
     execute_benchmark([bundle], tmp_path / "out", runner, systems=systems, retry_failed=True)
     assert calls["n"] == 5
+
+
+def test_infrastructure_failures_are_retried_and_stop_the_benchmark(tmp_path):
+    bundles = []
+    for name in ("dev_A", "dev_B", "dev_C"):
+        (tmp_path / name).mkdir()
+        bundles.append(tmp_path / name)
+    calls = []
+
+    def no_credit(run_id, bundle_dir, config):
+        calls.append(run_id)
+        return {"status": "failed", "trace_events": [], "error": {"code": "infrastructure", "message": "credit"}}
+
+    systems = [SystemSpec("B-H", "baseline", "haiku", 1), SystemSpec("M-H", "multi_agent", "haiku", 1)]
+    rows = execute_benchmark(bundles, tmp_path / "out", no_credit, systems=systems)
+    assert len(calls) == 2 and len(rows) == 2  # two in a row, then it stops; the rest are not started
+    execute_benchmark(bundles, tmp_path / "out", no_credit, systems=systems)
+    assert calls[2:] == calls[:2]  # a resume retries them
+
+
+def _paid_event(seq, cost):
+    return {"run_id": "r", "seq": seq, "ts": f"2026-12-07T08:00:0{seq}+05:30", "type": "llm_call",
+            "agent": "agent", "input_tokens": 10, "output_tokens": 1, "cost_usd": cost, "latency_ms": 1}
+
+
+def test_spend_limit_stops_new_runs_and_counts_earlier_sessions(tmp_path):
+    bundles = []
+    for name in ("dev_A", "dev_B", "dev_C"):
+        (tmp_path / name).mkdir()
+        bundles.append(tmp_path / name)
+    calls = []
+
+    def paid(run_id, bundle_dir, config):
+        calls.append(run_id)
+        return {"status": "completed", "trace_events": [_paid_event(1, 0.30)], "plan": None, "error": None}
+
+    systems = [SystemSpec("B-H", "baseline", "haiku", 1)]
+    rows = execute_benchmark(bundles, tmp_path / "out", paid, systems=systems, max_spend_usd=0.5)
+    assert len(calls) == 2 and len(rows) == 2  # $0.60 spent after two runs, so the third waits
+    rows = execute_benchmark(bundles, tmp_path / "out", paid, systems=systems, max_spend_usd=0.5)
+    assert len(calls) == 2 and len(rows) == 2  # the earlier $0.60 still counts
+    rows = execute_benchmark(bundles, tmp_path / "out", paid, systems=systems, max_spend_usd=1.0)
+    assert len(calls) == 3 and len(rows) == 3
+
+
+def test_haiku_pair_is_selectable_but_not_default():
+    assert [s.system_id for s in benchmark.select_systems(None, None)] == ["B", "M-S", "M-mix"]
+    assert [(s.system_id, s.model_profile) for s in benchmark.select_systems("B-H,M-H", 3)] == [
+        ("B-H", "haiku"), ("M-H", "haiku")]
+
+
+def test_fake_haiku_pair_runs_and_is_paired(results):
+    code = benchmark.main(["--fake", "--bundles", "dev_A_S1_clean", "--systems", "B-H,M-H",
+                           "--repeats", "1", "--eval-id", "dry_h", "--max-tokens", "600000"])
+    assert code == 0
+    summary = json.loads((results / "dry_h" / "summary.json").read_text())
+    assert {s["system_id"] for s in summary["overall"]} == {"B-H", "M-H"}
+    assert [(p["a"], p["b"]) for p in summary["paired"]] == [("M-H", "B-H")]
+    models = {s["system_id"]: s["models"] for s in summary["systems"]}
+    assert models["B-H"] == {"agent": "fake"}
+
+
+def test_infrastructure_runs_are_left_out_of_the_report(results, tmp_path):
+    bundle_dirs = {"dev_A_S1_clean": benchmark.BUNDLES_DIR / "dev_A_S1_clean"}
+    ok = {"run_id": "a", "bundle_id": "dev_A_S1_clean", "system_id": "B-H", "repeat": 1, "status": "completed",
+          "trace": {"latency_s": 1.0, "tokens": 10, "cost_usd": 0.01, "llm_calls": 1},
+          "score": {"pqs": 90.0, "passed": True, "metrics": {}}}
+    down = {"run_id": "b", "bundle_id": "dev_A_S1_clean", "system_id": "B-H", "repeat": 2, "status": "failed",
+            "error": {"code": "infrastructure", "message": "credit"}, "trace": None, "score": None}
+    systems = benchmark.select_systems("B-H", 2)
+    out = benchmark.write_report("infra", [ok, down], bundle_dirs, systems=systems, config={}, fake=False)
+    summary = json.loads((out / "summary.json").read_text())
+    (b_h,) = summary["overall"]
+    assert b_h["n_runs"] == 1 and b_h["pqs_mean"] == pytest.approx(90.0)
+    assert any("could not be used" in x for x in summary["limitations"])

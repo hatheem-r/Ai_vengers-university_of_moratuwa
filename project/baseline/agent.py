@@ -39,7 +39,7 @@ from core.schemas import (ApprovalDecision, CapacityLine, CustomerPOLine, Downti
 from multi_agent.context import Emit, RunContext, close_ctx, open_ctx
 from multi_agent.intake import document_content, list_documents
 from multi_agent.llm import call_llm, chat_model, parse_json_reply, spec_for
-from multi_agent.planner import PlanAssemblyError, PlannerDraft, assemble_plan
+from multi_agent.planner import PlanAssemblyError, PlannerDraft, assemble_plan, numbered_dump, record_tool_output
 from multi_agent.tools import SPECS, anthropic_tool_defs, dump, run_tool
 
 from .prompt import prompt_version, system_prompt
@@ -197,8 +197,8 @@ def _run_tool_call(ctx: RunContext, session: BaselineSession, tc: dict) -> ToolM
             return ToolMessage(_read_document(ctx, session, args), tool_call_id=call_id)
         if name in ("mrp_tool", "schedule_tool"):
             out = run_tool(ctx, AGENT, name, args)
-            session.tool_outputs[name] = out.model_dump(mode="json")
-            return ToolMessage(dump(out), tool_call_id=call_id)
+            n = record_tool_output(session.tool_outputs, name, out.model_dump(mode="json"))
+            return ToolMessage(numbered_dump(n, out), tool_call_id=call_id)
         if name == "rule_check":
             return ToolMessage(dump(run_tool(ctx, AGENT, "rule_check", _rule_check_input(session, args))),
                                tool_call_id=call_id)

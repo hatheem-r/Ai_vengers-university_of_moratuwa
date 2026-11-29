@@ -167,6 +167,81 @@
       "needs_human": true,
       "resolution": null,
       "required": true
+    },
+    {
+      "flag_id": "F3",
+      "type": "compliance_breach",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT8693 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-05-11, less than 18 months after the last finish 2026-12-28. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT8693.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-05-11",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F4",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT8693 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-05-11, less than 18 months after the last finish 2026-12-28. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT8693.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-05-11",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
+    },
+    {
+      "flag_id": "F5",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "Customer PO(s) PRT8693 need at least 18 months of best-before left at shipment; 11 stock lot(s) expire as early as 2027-05-11, less than 18 months after the last finish 2026-12-28. Confirm how the packed product's best-before date is set.",
+      "sources": [
+        {
+          "document": "customer_po_PRT8693.pdf",
+          "field": "best-before requirement",
+          "value": "18 months at shipment",
+          "page": 1,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "expiry",
+          "value": "2027-05-11",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null,
+      "required": false
     }
   ],
   "assumptions": [

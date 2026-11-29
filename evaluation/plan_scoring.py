@@ -16,25 +16,36 @@ Scoring choices (also in the report's limitations):
   extraction. ``pqs_with_q1`` uses all of Q1-Q7 (weight 95) and exists only when the run
   saved Intake extractions (multi-agent). ``metrics.q1_extraction_f1`` is None otherwise.
 - **Work orders are matched by content**, not by ID: customer PO + item code (+ variant colour,
-  then quantity). A plan that numbers its work orders differently is not penalised. The
-  predicted IDs are renamed to the key's IDs before Q6 and the schedule check.
+  then quantity); a customer PO with a single key work order matches on the PO alone. A plan
+  that numbers its work orders differently is not penalised. The predicted IDs are renamed to
+  the key's IDs before Q6 and the schedule check.
+- **Item codes are read the way the documents print them.** Messy bundles print item names
+  (or buyer codes) but never the factory's master-data code, so a predicted ``item_code`` that
+  is a master code, a master item name or a buyer code / style printed in the bundle is mapped
+  to the master code (case, spaces and punctuation ignored) before Q2-Q4 and matching. An
+  invented code that is none of these still does not match.
 - **Quantities** are compared after the answer key's rounding rule: whole units for
   countable UoMs (pcs, cone, set, box, roll), 0.01 otherwise.
 - **Q5 feasibility** re-checks the plan's operations with ``feasibility.evaluate_schedule``:
   one resource per work centre, down work centres (state.json ``downtime``) and material
-  readiness. Material is ready on the date the reference solver computes for each work order
-  (free stock, then open POs by ETA, with the real delayed ETAs). Shift hours and rest days
-  are not checked, because a plan's operation is one interval that pauses overnight.
+  readiness. Material is ready on the earlier of the key's date (``solver.solve``, which
+  assumes a new PO arriving on the supplier's master-data lead time) and the date the
+  documents allow (free stock, then open POs by ETA with the real delayed ETAs;
+  ``solver.document_ready_dates``). Supplier lead times are master data no document shows,
+  so a plan is not held to a date it cannot know, and the key's own schedule stays
+  feasible (the shortage is still scored by Q3/Q4 and its flag by Q7). Shift hours and rest days are not checked,
+  because a plan's operation is one interval that pauses overnight.
 - **Better than the key is not penalised (Q6).** When the schedule has no hard violation, a
   work order that finishes earlier than the key's and on or before its due date counts as
-  correct, and as not late. The answer key comes from a simple greedy solver, so a good plan
-  can beat it.
+  correct, and as not late, and the key's ``due_date_risk`` flag for that work order is no
+  longer required. The answer key comes from a simple greedy solver, so a good plan can beat it.
 - **Working days** for Q6 are Monday to Saturday minus the generator's public holidays.
 """
 from __future__ import annotations
 
 import json
 import math
+import re
 from collections.abc import Mapping, Sequence
 from datetime import date, datetime, time
 from functools import lru_cache
@@ -79,14 +90,59 @@ def _reference(bundle_dir: str) -> dict[str, Any]:
     extraction_key_path = bundle / "extraction_key.json"
     extraction_key = _read_json(extraction_key_path) if extraction_key_path.is_file() else None
     common, solver, masters = _generator()
-    ready = solver.solve(state, masters[state["profile"]])["ready"]
+    master = masters[state["profile"]]
+    # The earlier of the key's ready date (which assumes a new or expedited PO arriving on the
+    # supplier's master-data lead time) and the date the documents alone allow: a plan is
+    # held only to readiness it could know, and the key's own schedule stays feasible.
+    key_ready = solver.solve(state, master)["ready"]
+    doc_ready = solver.document_ready_dates(state, master)
+    ready = {wo: min(day, doc_ready.get(wo, day)) for wo, day in key_ready.items()}
     return {
         "key": key,
         "state": state,
         "extraction_key": extraction_key,
         "material_ready": ready,  # key WO id -> ISO date
         "holidays": sorted(d.isoformat() for d in common.HOLIDAYS),
+        "item_aliases": _item_aliases(master, extraction_key),
     }
+
+
+def _norm(text: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(text).casefold())
+
+
+def _item_aliases(master: Mapping[str, Any], extraction_key: Mapping[str, Any] | None) -> dict[str, str]:
+    """Normalised code / item name / style / buyer code -> master item code. Ambiguous aliases
+    (one style for two items, say) are dropped, never guessed."""
+    candidates: dict[str, set[str]] = {}
+
+    def add(alias: Any, code: str) -> None:
+        if alias:
+            candidates.setdefault(_norm(alias), set()).add(code)
+
+    for code, item in (master.get("items") or {}).items():
+        add(code, code)
+        add(item.get("name"), code)
+        add(item.get("style"), code)
+    for doc in (extraction_key or {}).get("documents") or []:
+        for line in doc.get("lines") or (doc.get("fields") or {}).get("lines") or []:
+            if isinstance(line, Mapping) and line.get("item_code"):
+                add(line.get("buyer_ref"), line["item_code"])
+    aliases = {alias: next(iter(codes)) for alias, codes in candidates.items() if len(codes) == 1}
+    for code in (master.get("items") or {}):  # a master code always means itself
+        aliases[_norm(code)] = code
+    return aliases
+
+
+def _canonical_items(records: Sequence[Mapping[str, Any]], aliases: Mapping[str, str]) -> list[dict[str, Any]]:
+    out = []
+    for record in records:
+        record = dict(record)
+        code = record.get("item_code")
+        if code is not None:
+            record["item_code"] = aliases.get(_norm(code), code)
+        out.append(record)
+    return out
 
 
 # --- normalisation -------------------------------------------------------------------------
@@ -118,12 +174,16 @@ def _colour(work_order: Mapping[str, Any]) -> Any:
 def match_work_orders(predicted: Sequence[Mapping[str, Any]],
                       expected: Sequence[Mapping[str, Any]]) -> dict[str, str]:
     """Predicted wo_id -> key wo_id, matched on customer PO and item code, then variant
-    colour, then the closest quantity. Each key work order is used at most once."""
+    colour, then the closest quantity; a customer PO with exactly one key work order matches
+    on the PO alone. Each key work order is used at most once."""
     unused = list(expected)
     mapping: dict[str, str] = {}
     for wo in predicted:
         candidates = [k for k in unused
                       if k.get("customer_po") == wo.get("customer_po") and k.get("item_code") == wo.get("item_code")]
+        if not candidates:  # one key work order for this customer PO: the PO alone identifies it
+            same_po = [k for k in expected if k.get("customer_po") == wo.get("customer_po")]
+            candidates = [k for k in same_po if k in unused] if len(same_po) == 1 else []
         if not candidates:
             continue
         same_colour = [k for k in candidates if _colour(k) == _colour(wo)]
@@ -222,6 +282,11 @@ def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mappin
             schema_valid = False
             schema_error = str(exc).splitlines()[0]
 
+    # Item codes as the documents print them -> master codes (see the module docstring).
+    aliases = ref["item_aliases"]
+    for section in ("work_orders", "material_requirements", "shortages", "suggested_pos"):
+        plan_json[section] = _canonical_items(plan_json.get(section) or [], aliases)
+
     # Work orders: rename predicted IDs to the key's, so Q6 and the schedule check line up.
     mapping = match_work_orders(plan_json.get("work_orders") or [], key["work_orders"])
     predicted_wos = []
@@ -258,7 +323,11 @@ def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mappin
     q5 = schedule_feasibility_score(hard_violations)
     q6 = due_date_accuracy(predicted_wos, expected_wos, holidays=ref["holidays"], rest_weekdays=REST_WEEKDAYS)
     predicted_flags = plan_json.get("flags") or []
-    flags = flag_scores(predicted_flags, key["flags"])
+    expected_flags = [dict(flag) for flag in key["flags"]]
+    for flag in expected_flags:  # a plan that beats the key's lateness owes no flag for it
+        if flag.get("type") == "due_date_risk" and set(re.findall(r"\bWO-\d+\b", flag.get("message") or "")) & set(better_than_key):
+            flag["required"] = False
+    flags = flag_scores(predicted_flags, expected_flags)
 
     q1 = None
     if extractions is not None and ref["extraction_key"] is not None:
@@ -299,7 +368,7 @@ def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mappin
         "fail_reasons": fail_reasons,
         "metrics": metrics,
         "schedule_violations": [_describe_violation(v) for v in hard_violations],
-        "missed_flags": [{"type": key["flags"][i]["type"], "description": key["flags"][i].get("message", "")}
+        "missed_flags": [{"type": expected_flags[i]["type"], "description": expected_flags[i].get("message", "")}
                          for i in flags["missed_indices"]],
         "false_flags": [{"flag_id": predicted_flags[i].get("flag_id"), "type": predicted_flags[i].get("type")}
                         for i in flags["false_flag_indices"]],
@@ -346,6 +415,20 @@ def extractions_from_run(run_dir: Path | str) -> list[dict[str, Any]] | None:
     return list(found.values()) or None
 
 
+def checker_verdict_from_run(run_dir: Path | str) -> str | None:
+    """The Checker's last verdict in a run's trace (multi-agent only), e.g. "fail_after_revision"
+    for a plan the benchmark auto-approved although the Checker still had open issues."""
+    run_dir = Path(run_dir)
+    if not (run_dir / "trace.jsonl").is_file():
+        return None
+    verdict = None
+    for event in tracing.read_trace(run_dir):
+        if event.type == "checker_verdict":
+            payload = tracing.load_payload(run_dir, event) or {}
+            verdict = payload.get("verdict", verdict)
+    return verdict
+
+
 def score_run_dir(run_dir: Path | str, bundle_dir: Path | str, *, write: bool = True) -> dict[str, Any]:
     """Score a recorded run folder (runs/<run_id>/) and, by default, write score.json there."""
     run_dir = Path(run_dir)
@@ -359,7 +442,7 @@ def score_run_dir(run_dir: Path | str, bundle_dir: Path | str, *, write: bool = 
                        run_success=status in ("completed", "awaiting_approval"),
                        within_budget=error.get("code") != "budget_exceeded")
     result = {"run_id": meta.get("run_id", run_dir.name), "plan_version": version,
-              "system_id": meta.get("system_id"), **result}
+              "system_id": meta.get("system_id"), "checker_verdict": checker_verdict_from_run(run_dir), **result}
     if write:
         tmp = run_dir / "score.json.tmp"
         tmp.write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")

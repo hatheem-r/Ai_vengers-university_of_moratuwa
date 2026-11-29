@@ -45,9 +45,9 @@ def _ensure_tz(value: datetime) -> datetime:
 LocalDateTime = Annotated[datetime, AfterValidator(_ensure_tz)]
 """A datetime that always has an offset; naive input is taken as factory local time."""
 
-SystemId = Literal["B", "M-S", "M-mix", "human"]
+SystemId = Literal["B", "M-S", "M-mix", "B-H", "M-H", "human"]
 RunMode = Literal["multi_agent", "baseline"]
-ModelProfile = Literal["mix", "sonnet"]
+ModelProfile = Literal["mix", "sonnet", "haiku"]
 AgentName = Literal["intake", "planner", "checker", "agent", "approval"]
 """Step keys from API.md §4.4. `agent` is the single baseline agent."""
 
@@ -60,7 +60,9 @@ FlagType = Literal[
 ShortageCause = Literal["insufficient_stock", "supplier_delay", "quality_reject", "other"]
 CheckerVerdict = Literal["pass", "revise", "fail_after_revision"]
 RunStatus = Literal["queued", "running", "awaiting_approval", "completed", "failed"]
-ErrorCode = Literal["budget_exceeded", "schema_invalid", "tool_error", "model_error", "internal"]
+ErrorCode = Literal["budget_exceeded", "schema_invalid", "tool_error", "model_error", "infrastructure", "internal"]
+"""`infrastructure`: the API could not be used at all (credit, auth, network, rate limit, overload).
+It says nothing about the system, so the benchmark retries it and leaves it out of the means."""
 
 Qty = Annotated[float, Field(ge=0)]
 
@@ -277,7 +279,7 @@ class CustomerPOFields(_Strict):
 
 
 class CustomerPOLine(_Strict):
-    item_code: Optional[str] = Field(description="Master-data code; None if it cannot be mapped")
+    item_code: Optional[str] = Field(default=None, description="Master-data code; None if it cannot be mapped")
     buyer_ref: Optional[str] = Field(default=None, description="Buyer's article number / SKU as printed")
     qty: Qty
     uom: str
@@ -454,7 +456,11 @@ class WipLine(_Strict):
     item: str
     work_centre: str
     remaining_qty: Qty
-    load_minutes: Qty
+    load_minutes: Optional[Qty] = Field(
+        default=None, description="Remaining work-centre time in minutes, only if the report prints it "
+                                  "(e.g. 'Remaining time (min)'); never estimated")
+    std_min_per_unit: Optional[Qty] = Field(
+        default=None, description="Minutes per unit printed on the report (SAM / SMV), if any")
 
 
 class WipReportDocument(_ExtractedBase):
@@ -683,9 +689,31 @@ class DowntimeWindow(_Strict):
 
 
 class WipLoad(_Strict):
+    """Work already on a work centre. Give load_minutes when a report prints the remaining time;
+    otherwise give remaining_qty and std_min_per_unit and the tool converts them with the work
+    centre's units and efficiency (the same rule as for new jobs). Never estimate load_minutes."""
     work_centre: str
-    load_minutes: Qty
+    load_minutes: Optional[Qty] = Field(
+        default=None, description="Remaining work-centre clock minutes, as printed (e.g. 'Remaining time (min)'). "
+                                  "Leave out when the report does not print it")
+    remaining_qty: Optional[Qty] = Field(default=None, description="Units still to make (balance to sew / pending)")
+    std_min_per_unit: Optional[Qty] = Field(
+        default=None, description="Standard minutes per unit (SAM / SMV / routing std_min_per_unit) for this order's item")
     order: Optional[str] = None
+
+    @model_validator(mode="after")
+    def _has_load(self) -> "WipLoad":
+        if self.load_minutes is None and (self.remaining_qty is None or self.std_min_per_unit is None):
+            raise ValueError(f"WIP on {self.work_centre}: give load_minutes (as printed) or both remaining_qty "
+                             "and std_min_per_unit")
+        return self
+
+    def clock_minutes(self, units: float, efficiency: float) -> float:
+        """Minutes of work-centre time: load_minutes as printed, else remaining_qty x
+        std_min_per_unit / (units x efficiency)."""
+        if self.load_minutes is not None:
+            return float(self.load_minutes)
+        return float(self.remaining_qty) * float(self.std_min_per_unit) / max(units * efficiency, 1e-9)
 
 
 class ScheduleToolInput(_Strict):
@@ -781,7 +809,7 @@ class Budget(_Strict):
 
 class RunConfig(_Strict):
     mode: RunMode
-    model_profile: ModelProfile = Field(default="mix", description="Ignored for baseline (always Sonnet)")
+    model_profile: ModelProfile = Field(default="mix", description="Baseline: `haiku` runs it on Haiku (B-H), anything else on Sonnet (B)")
     auto_approve: bool = Field(default=False, description="True in the benchmark: skip the human step")
     budget: Budget = Budget()
     seed: Optional[int] = None
@@ -790,8 +818,8 @@ class RunConfig(_Strict):
     @property
     def system_id(self) -> SystemId:
         if self.mode == "baseline":
-            return "B"
-        return "M-S" if self.model_profile == "sonnet" else "M-mix"
+            return "B-H" if self.model_profile == "haiku" else "B"
+        return {"sonnet": "M-S", "haiku": "M-H"}.get(self.model_profile, "M-mix")
 
 
 class RunError(_Strict):

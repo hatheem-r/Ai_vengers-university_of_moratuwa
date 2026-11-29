@@ -164,13 +164,42 @@ def _call(run_id: str, emit: Emit, fn: Callable[[Backend], RunResult]) -> RunRes
     return result
 
 
+# The API could not be used at all: nothing the system did caused it (no credit, bad key,
+# network down, rate limit or overload left after retries).
+_INFRA_NAMES = frozenset({"AuthenticationError", "PermissionDeniedError", "RateLimitError", "APIConnectionError",
+                          "APITimeoutError", "InternalServerError", "OverloadedError", "ConnectError",
+                          "ConnectTimeout", "ReadTimeout", "RemoteProtocolError"})
+_INFRA_TEXT = ("credit balance", "billing", "invalid x-api-key", "authentication_error", "permission_error",
+               "rate_limit_error", "overloaded_error", "api_error", "connection error", "timed out")
+_INFRA_STATUS = frozenset({401, 402, 403, 408, 429, 500, 502, 503, 504, 529})
+
+
+def _is_infrastructure(exc: BaseException) -> bool:
+    seen: set[int] = set()
+    cur: Optional[BaseException] = exc
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        names = {c.__name__ for c in type(cur).__mro__}
+        status = getattr(cur, "status_code", None)
+        text = str(cur).lower()
+        if (names & _INFRA_NAMES or status in _INFRA_STATUS or any(t in text for t in _INFRA_TEXT)
+                or any(n.startswith("Anthropic") and n.endswith(("RateLimitError", "AuthenticationError")) for n in names)):
+            return True
+        cur = cur.__cause__ or cur.__context__
+    return False
+
+
 def _error_code(exc: Exception) -> str:
-    """schema_invalid: no valid answer after repair; model_error: refusal, turn limit or an API
+    """schema_invalid: no valid answer after repair; infrastructure: the API could not be used
+    (credit, key, network, rate limit, overload); model_error: refusal, turn limit or another API
     error left after retries; internal: anything else (a bug)."""
     from .harness import HarnessError, SchemaRepairFailed
     if isinstance(exc, SchemaRepairFailed):
         return "schema_invalid"
-    if isinstance(exc, HarnessError) or type(exc).__module__.split(".")[0] in ("anthropic", "httpx", "httpx2"):
+    if _is_infrastructure(exc):
+        return "infrastructure"
+    module = type(exc).__module__.split(".")[0]
+    if isinstance(exc, HarnessError) or module in ("anthropic", "httpx", "httpx2", "langchain_anthropic"):
         return "model_error"
     return "internal"
 

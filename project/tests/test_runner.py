@@ -91,6 +91,9 @@ def test_model_registry():
     assert models.model_for("intake", "mix").model_id == "claude-haiku-5-5"
     assert models.model_for("checker", "sonnet").model_id == "claude-sonnet-5-5"
     assert models.model_for("intake", "mix", mode="baseline").model_id == "claude-sonnet-5-5"
+    # the low-cost pair: B-H and every M-H step on Haiku, so both systems use the same model
+    assert models.model_for("agent", "haiku", mode="baseline").model_id == "claude-haiku-5-5"
+    assert {models.model_for(a, "haiku").model_id for a in ("intake", "planner", "checker")} == {"claude-haiku-5-5"}
     with pytest.raises(ValueError):
         models.model_for("approval")
     with pytest.raises(KeyError):

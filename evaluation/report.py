@@ -222,7 +222,7 @@ def generate_report(
     if {item.get("system_id") for item in systems} != {item["system_id"] for item in overall}:
         raise ValueError("system_metadata must describe every and only reported system_id.")
     present = {str(row["system_id"]) for row in rows}
-    pairs = [(a, b) for a, b in (("M-S", "B"), ("M-mix", "B"), ("M-S", "M-mix")) if a in present and b in present]
+    pairs = [(a, b) for a, b in (("M-S", "B"), ("M-mix", "B"), ("M-S", "M-mix"), ("M-H", "B-H")) if a in present and b in present]
     comparisons = [paired_comparison(rows, a, b) for a, b in pairs]
     compact_runs = [
         {

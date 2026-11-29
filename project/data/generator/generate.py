@@ -1,7 +1,8 @@
 """Generate synthetic factory document bundles and their answer keys.
 
 Usage (from the repository root):
-    python -m data.generator.generate --all                      # 18 test + 3 dev + 3 scale bundles
+    python -m data.generator.generate --all                      # 18 test + 10 dev + 3 scale bundles
+    python -m data.generator.generate --only dev_A_S6_messy,dev_C_S9_typical   # chosen catalogue bundles
     python -m data.generator.generate --profile A --scenario S3 --mess typical --seed 7
     python -m data.generator.generate --profile A --scenario S1 --mess typical --seed 21 --orders 5
 
@@ -196,10 +197,47 @@ def expected_flags(state, master, plan, ctx):
     if state.get("missing_due_po"):
         add("missing_field", "high", f"Customer PO {state['missing_due_po']} has no delivery date ('TBC').",
             [src(po_file[state["missing_due_po"]], "delivery_date", "TBC", page=1)], True)
+    for fl in shelf_life_flags(state, plan["work_orders"], po_file, f["stock_report"]):
+        add(**fl)
     if plan["ot_work_centres"]:
         add("needs_approval", "low", f"Plan uses overtime within policy (max 2 h/day) on {', '.join(plan['ot_work_centres'])}.",
             [src(f["policy"], "max_ot_hours_day", 2, page=1)], True, required=False)
     return flags
+
+
+SHELF_LIFE_DAYS = 548  # "at least 18 months remaining at shipment" (profile C customer POs)
+SHELF_LIFE_TYPES = ("compliance_breach", "conflict", "needs_approval")
+
+
+def shelf_life_flags(state, work_orders, po_file, stock_file):
+    """Optional flags for the profile C best-before term.
+
+    Every profile C customer PO asks for 18 months of best-before left at shipment, and the
+    stock report prints an expiry for each raw-material lot. When a lot in stock expires less
+    than 18 months after a work order finishes, a careful planner may raise it. Whether the term
+    binds depends on how the packed product's best-before is set (packing date + shelf life or
+    the raw lot's expiry), which no document says, so the flag is optional (required=False):
+    raising it is not a false flag and missing it costs nothing. One optional flag per type
+    a planner might reasonably choose; each can absorb one raised flag."""
+    if state["profile"] != "C" or not work_orders:
+        return []
+    lots = [(code, lot) for code, v in state["stock"].items() for lot in v["lots"]
+            if lot.get("expiry") and lot.get("status") == "OK"]
+    if not lots:
+        return []
+    ship = max(date.fromisoformat(str(w["planned_finish"])[:10]) for w in work_orders)
+    short = [(code, lot) for code, lot in lots if (date.fromisoformat(lot["expiry"]) - ship).days < SHELF_LIFE_DAYS]
+    if not short:
+        return []
+    earliest = min(lot["expiry"] for _, lot in short)
+    pos = sorted({w["customer_po"] for w in work_orders})
+    sources = ([src(po_file[po], "best-before requirement", "18 months at shipment", page=1) for po in pos if po in po_file]
+               + [src(stock_file, "expiry", earliest)])
+    msg = (f"Customer PO(s) {', '.join(pos)} need at least 18 months of best-before left at shipment; "
+           f"{len(short)} stock lot(s) expire as early as {earliest}, less than 18 months after the last finish "
+           f"{ship.isoformat()}. Confirm how the packed product's best-before date is set.")
+    return [{"t": t, "sev": "medium", "msg": msg, "sources": sources, "needs_human": True, "required": False}
+            for t in SHELF_LIFE_TYPES]
 
 
 def answer_key(state, master, plan, flags):
@@ -268,6 +306,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--all", action="store_true", help="build the full catalogue (test, dev, scale)")
     ap.add_argument("--set", choices=["test", "dev", "scale"], help="build only one set from the catalogue")
+    ap.add_argument("--only", help="build only these catalogue bundles (comma-separated bundle ids)")
     ap.add_argument("--profile", choices=list(MASTERS))
     ap.add_argument("--scenario", choices=list(SCENARIOS))
     ap.add_argument("--mess", choices=["clean", "typical", "messy"])
@@ -275,7 +314,14 @@ def main(argv=None):
     ap.add_argument("--orders", type=int, default=None, help="number of customer orders (scalability bundles)")
     ap.add_argument("--out", default=str(BUNDLES))
     a = ap.parse_args(argv)
-    if a.all or a.set:
+    if a.only:
+        wanted = [x.strip() for x in a.only.split(",") if x.strip()]
+        known = {e["bundle_id"]: e for e in catalogue()}
+        unknown = [w for w in wanted if w not in known]
+        if unknown:
+            ap.error(f"not in the catalogue: {', '.join(unknown)}")
+        entries = [known[w] for w in wanted]
+    elif a.all or a.set:
         entries = [e for e in catalogue() if a.all or e["set"] == a.set]
     else:
         if not (a.profile and a.scenario and a.mess):

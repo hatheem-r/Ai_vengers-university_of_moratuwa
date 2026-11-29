@@ -198,3 +198,49 @@ def test_budget_exceeded_fails_cleanly(key):
     _, r, events = start(RunConfig(mode="multi_agent", budget=Budget(max_llm_calls=5)))
     assert r.status == "failed" and r.error.code == "budget_exceeded"
     assert events[-1].type == "run_end"
+
+
+# --- the plan uses the schedule run the Planner names -----------------------------------
+
+def _two_schedule_runs(key):
+    from multi_agent.planner import record_tool_output
+    from multi_agent.stub_tools import stub_mrp_tool, stub_schedule_tool
+    docs = key["documents"]
+    mrp_in, sched_in = fakes.build_tool_inputs(docs)
+    outputs: dict = {}
+    record_tool_output(outputs, "mrp_tool", stub_mrp_tool(mrp_in).model_dump(mode="json"))
+    first = stub_schedule_tool(sched_in).model_dump(mode="json")
+    later = sched_in.model_copy(update={"planning_start": sched_in.planning_start.replace(day=sched_in.planning_start.day + 2)})
+    second = stub_schedule_tool(later).model_dump(mode="json")
+    assert first["scheduled"][0]["planned_start"] != second["scheduled"][0]["planned_start"]
+    assert record_tool_output(outputs, "schedule_tool", first) == 1
+    assert record_tool_output(outputs, "schedule_tool", second) == 2
+    return docs, outputs, first, second
+
+
+def _draft(docs, **extra):
+    from multi_agent.planner import PlannerDraft
+    return PlannerDraft(planning_start=fakes.planning_start_from(docs), work_orders=fakes.draft_work_orders(docs),
+                        rationale="test", **extra)
+
+
+def test_plan_uses_the_named_schedule_run_not_the_latest(key):
+    from multi_agent.planner import assemble_plan
+    docs, outputs, first, second = _two_schedule_runs(key)
+    plan = assemble_plan(_draft(docs, schedule_run=1), outputs, bundle_id="b", system_id="M-S")
+    assert plan.work_orders[0].planned_start.isoformat() == first["scheduled"][0]["planned_start"]
+    assert outputs["schedule_tool"] == first  # the Checker and rule_check now see run #1 too
+
+
+def test_plan_without_schedule_run_uses_the_latest(key):
+    from multi_agent.planner import assemble_plan
+    docs, outputs, first, second = _two_schedule_runs(key)
+    plan = assemble_plan(_draft(docs), outputs, bundle_id="b", system_id="M-S")
+    assert plan.work_orders[0].planned_start.isoformat() == second["scheduled"][0]["planned_start"]
+
+
+def test_unknown_schedule_run_is_sent_back_for_repair(key):
+    from multi_agent.planner import PlanAssemblyError, assemble_plan
+    docs, outputs, _, _ = _two_schedule_runs(key)
+    with pytest.raises(PlanAssemblyError, match="run #5 does not exist; runs 1 to 2"):
+        assemble_plan(_draft(docs, schedule_run=5), outputs, bundle_id="b", system_id="M-S")

@@ -16,6 +16,11 @@ from math import isclose, isfinite
 from numbers import Real
 from typing import Any
 
+# Quantities within 0.1% count as equal (Q2-Q4). Documents print per-unit BoM quantities
+# rounded to 2 decimals (41.67 per 1,000 for 1/24), so a plan computed from the printed BoM
+# can be one unit off a key computed from exact master data (1,201 vs 1,200 cartons).
+QTY_REL_TOL = 0.001
+
 from evaluation.score import calculate_pqs, determine_pass
 
 
@@ -139,7 +144,7 @@ def material_requirements_accuracy(predicted: object, expected: object, *, unit_
     if not truth:
         return 1.0 if not actual else 0.0
     matches = sum(
-        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=0, abs_tol=1e-9)
+        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=QTY_REL_TOL, abs_tol=1e-9)
         for item, (unit, quantity) in truth.items()
     )
     return matches / len(truth)
@@ -151,7 +156,7 @@ def shortage_scores(predicted: object, expected: object, *, unit_conversions: Ma
     actual = _quantities(predicted, "predicted shortages", "shortfall_qty", conversions)
     truth = _quantities(expected, "expected shortages", "shortfall_qty", conversions)
     matches = sum(
-        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=0, abs_tol=1e-9)
+        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=QTY_REL_TOL, abs_tol=1e-9)
         for item, (unit, quantity) in truth.items()
     )
     scores = _prf(matches, len(actual), len(truth))
@@ -184,7 +189,7 @@ def suggested_po_coverage(predicted_pos: object, expected_shortages: object, *, 
             if (
                 po["item_code"] == shortage["item_code"]
                 and po_unit == shortage_unit
-                and _number("PO qty", po["qty"]) * po_factor + 1e-9 >= needed
+                and _number("PO qty", po["qty"]) * po_factor + 1e-9 >= needed * (1 - QTY_REL_TOL)
                 and _date("PO need_by", po["need_by"]) <= need_by
             ):
                 used.add(po_index)
@@ -263,7 +268,8 @@ def flag_scores(predicted: object, expected: object) -> dict[str, Any]:
     flag this way) is optional: raising it is not a false flag, and missing it costs nothing.
     It is left out of Q7 recall and never triggers the Q9 gate. Required flags are matched
     first, so an optional flag can never take a predicted flag a required one needs.
-    A flag without ``required`` counts as required.
+    A flag without ``required`` counts as required. With no required flag, Q7 recall is 1.0
+    (extra flags are counted by Q8 only).
     """
     actual = _records("predicted flags", predicted)
     truth = _records("expected flags", expected)
@@ -301,7 +307,9 @@ def flag_scores(predicted: object, expected: object) -> dict[str, Any]:
         if take_match(truth[expected_index]) is not None:
             matched_optional += 1
 
-    recall = len(matched_expected) / len(required) if required else (1.0 if len(actual) == len(used) else 0.0)
+    # No required flag: nothing to recall, so Q7 is full. Extra flags already cost Q8 points;
+    # scoring Q7 as 0 as well punished them twice (a clean bundle lost 20 of 80 points).
+    recall = len(matched_expected) / len(required) if required else 1.0
     false_flags = len(actual) - len(used)
     return {
         "missed_indices": [index for index in required if index not in matched_expected],

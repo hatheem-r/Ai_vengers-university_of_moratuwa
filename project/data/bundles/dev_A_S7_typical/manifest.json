@@ -1,0 +1,117 @@
+{
+  "bundle_id": "dev_A_S7_typical",
+  "set": "dev",
+  "profile": "A",
+  "profile_name": "Apparel export (cut-make-trim)",
+  "scenario": "S7",
+  "scenario_name": "Capacity overload",
+  "mess_level": "typical",
+  "seed": 104,
+  "n_documents": 13,
+  "n_orders": 3,
+  "has_answer_key": true,
+  "human_baseline": false,
+  "files": [
+    {
+      "name": "bom_techpack.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6138,
+      "pages": null
+    },
+    {
+      "name": "capacity_shift_plan.xlsx",
+      "type": "xlsx",
+      "size_bytes": 7162,
+      "pages": null
+    },
+    {
+      "name": "customer_po_KSW-26-3810.pdf",
+      "type": "pdf",
+      "size_bytes": 3258,
+      "pages": 1
+    },
+    {
+      "name": "customer_po_KSW-26-6401.pdf",
+      "type": "pdf",
+      "size_bytes": 3235,
+      "pages": 1
+    },
+    {
+      "name": "customer_po_NWO-PO-5209.pdf",
+      "type": "pdf",
+      "size_bytes": 3251,
+      "pages": 1
+    },
+    {
+      "name": "factory_policy_working_hours.pdf",
+      "type": "pdf",
+      "size_bytes": 2518,
+      "pages": 1
+    },
+    {
+      "name": "hourly_production_report_2026-11-28.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6582,
+      "pages": null
+    },
+    {
+      "name": "maintenance_log.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5429,
+      "pages": null
+    },
+    {
+      "name": "operation_bulletin.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6196,
+      "pages": null
+    },
+    {
+      "name": "purchase_order_P00485.pdf",
+      "type": "pdf",
+      "size_bytes": 2753,
+      "pages": 1
+    },
+    {
+      "name": "routing_odoo_operations.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5357,
+      "pages": null
+    },
+    {
+      "name": "stock_on_hand_odoo.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6578,
+      "pages": null
+    },
+    {
+      "name": "supplier_invoice_INV-26-7926.pdf",
+      "type": "pdf",
+      "size_bytes": 3039,
+      "pages": 1
+    }
+  ],
+  "defects_selected": [
+    "blank_noncritical",
+    "dmy_dates"
+  ],
+  "defects_applied": [
+    {
+      "defect": "dmy_dates",
+      "document": "capacity_shift_plan.xlsx + customer POs",
+      "detail": "dates written as DD/MM/YYYY text"
+    },
+    {
+      "defect": "blank_noncritical",
+      "document": "stock_on_hand_odoo.xlsx",
+      "detail": {
+        "row": 2,
+        "column": "Location"
+      }
+    }
+  ],
+  "planted_conflicts": [],
+  "scenario_events": [],
+  "generator_version": "1.0",
+  "planning_start": "2026-11-30"
+}

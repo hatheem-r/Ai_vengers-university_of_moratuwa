@@ -155,6 +155,7 @@ def test_tool_models_accept_bundle_data():
 @pytest.mark.parametrize("mode, profile, expected", [
     ("baseline", "mix", "B"), ("baseline", "sonnet", "B"),
     ("multi_agent", "sonnet", "M-S"), ("multi_agent", "mix", "M-mix"),
+    ("baseline", "haiku", "B-H"), ("multi_agent", "haiku", "M-H"),
 ])
 def test_system_id(mode, profile, expected):
     assert RunConfig(mode=mode, model_profile=profile).system_id == expected

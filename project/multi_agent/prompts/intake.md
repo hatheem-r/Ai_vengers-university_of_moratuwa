@@ -22,9 +22,13 @@ Rules
    unit and, where the shape has it, `shown_uom` to what was printed.
 6. Item codes: use the factory's master-data item code (for example "LEG-LDS-BLK") when the document
    shows it. A buyer's article number or style goes in `buyer_ref`; if you cannot map it to an item
-   code, set item_code to null and add an issue.
+   code, set item_code to null and add an issue. Where the shape requires an item_code (BoM, stock,
+   routing, supplier PO lines) and the document prints only a name, use the name exactly as printed.
+   Never make up a code.
 7. Percentages as numbers: "5%" -> 5; efficiency "85%" -> 0.85 (efficiency is a fraction).
 8. Tables: one entry in `lines` per data row. Skip blank, total and subtotal rows.
 9. A field that the shape lists under `fields` must not appear in `lines`, and the reverse.
-10. Note anything a planner should know (conflicting dates, quality hold, crossed-out values,
+10. Production / WIP reports: fill load_minutes only if the report prints the remaining time in
+    minutes. If it prints a SAM / SMV per unit, copy it to std_min_per_unit. Never compute minutes.
+11. Note anything a planner should know (conflicting dates, quality hold, crossed-out values,
     handwritten changes, a machine marked DOWN) in `issues`, one short sentence each.

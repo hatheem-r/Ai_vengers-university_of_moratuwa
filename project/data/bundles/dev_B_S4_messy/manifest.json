@@ -1,0 +1,135 @@
+{
+  "bundle_id": "dev_B_S4_messy",
+  "set": "dev",
+  "profile": "B",
+  "profile_name": "Light assembly (steel furniture)",
+  "scenario": "S4",
+  "scenario_name": "Machine breakdown",
+  "mess_level": "messy",
+  "seed": 105,
+  "n_documents": 10,
+  "n_orders": 1,
+  "has_answer_key": true,
+  "human_baseline": false,
+  "files": [
+    {
+      "name": "bom_sapb1_export.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6055,
+      "pages": null
+    },
+    {
+      "name": "capacity_shift_plan.xlsx",
+      "type": "xlsx",
+      "size_bytes": 7680,
+      "pages": null
+    },
+    {
+      "name": "customer_po_HHL-PUR-7331.pdf",
+      "type": "pdf",
+      "size_bytes": 2949,
+      "pages": 1
+    },
+    {
+      "name": "daily_production_report_2026-12-12.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5459,
+      "pages": null
+    },
+    {
+      "name": "factory_policy_working_hours.pdf",
+      "type": "pdf",
+      "size_bytes": 2497,
+      "pages": 1
+    },
+    {
+      "name": "inventory_status_report.xlsx",
+      "type": "xlsx",
+      "size_bytes": 6476,
+      "pages": null
+    },
+    {
+      "name": "maintenance_log.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5527,
+      "pages": null
+    },
+    {
+      "name": "purchase_order_856.pdf",
+      "type": "pdf",
+      "size_bytes": 2752,
+      "pages": 1
+    },
+    {
+      "name": "routing_sapb1_stages.xlsx",
+      "type": "xlsx",
+      "size_bytes": 5402,
+      "pages": null
+    },
+    {
+      "name": "supplier_invoice_TI-26-7254.pdf",
+      "type": "pdf",
+      "size_bytes": 2925,
+      "pages": 1
+    }
+  ],
+  "defects_selected": [
+    "notes_column",
+    "title_block",
+    "blank_noncritical",
+    "missing_critical",
+    "column_renamed"
+  ],
+  "defects_applied": [
+    {
+      "defect": "missing_critical",
+      "document": "customer_po_HHL-PUR-7331.pdf",
+      "detail": "delivery / ex-factory date shown as 'TBC'"
+    },
+    {
+      "defect": "column_renamed",
+      "document": "bom_sapb1_export.xlsx",
+      "detail": "quantity column header renamed"
+    },
+    {
+      "defect": "column_renamed",
+      "document": "inventory_status_report.xlsx",
+      "detail": {
+        "In Stock": "Qty",
+        "Committed": "Booked"
+      }
+    },
+    {
+      "defect": "notes_column",
+      "document": "inventory_status_report.xlsx",
+      "detail": "free-text Remarks column"
+    },
+    {
+      "defect": "title_block",
+      "document": "inventory_status_report.xlsx",
+      "detail": "report title rows above the header"
+    },
+    {
+      "defect": "blank_noncritical",
+      "document": "inventory_status_report.xlsx",
+      "detail": {
+        "row": 7,
+        "column": "Warehouse"
+      }
+    },
+    {
+      "defect": "notes_column",
+      "document": "daily_production_report_2026-12-12.xlsx",
+      "detail": "free-text Remarks column"
+    }
+  ],
+  "planted_conflicts": [],
+  "scenario_events": [
+    {
+      "type": "breakdown",
+      "wc": "LAS-01"
+    }
+  ],
+  "generator_version": "1.0",
+  "planning_start": "2026-12-14"
+}
