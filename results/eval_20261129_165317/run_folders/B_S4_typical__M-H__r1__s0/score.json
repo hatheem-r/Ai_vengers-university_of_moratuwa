@@ -1,0 +1,73 @@
+{
+  "run_id": "B_S4_typical__M-H__r1__s0",
+  "plan_version": 2,
+  "system_id": "M-H",
+  "checker_verdict": "fail_after_revision",
+  "bundle_id": "B_S4_typical",
+  "pqs": 99.0,
+  "pqs_with_q1": 95.8010492102412,
+  "passed": true,
+  "fail_reasons": [],
+  "metrics": {
+    "q1_extraction_f1": 0.7973997833152763,
+    "q2_material_reqs": 1.0,
+    "q2_material_recall": 1.0,
+    "q2_material_precision": 1.0,
+    "q3_shortage_f1": 1.0,
+    "q3_shortage_recall": 1.0,
+    "q4_suggested_pos": 1.0,
+    "q4_po_recall": 1.0,
+    "q4_bad_pos": 0,
+    "q5_schedule_feasibility": 1.0,
+    "q6_due_dates": 1.0,
+    "q7_flag_f1": 1.0,
+    "q7_flag_recall": 1.0,
+    "q7_flag_precision": 1.0,
+    "q8_false_flags": 0,
+    "q8_penalty": 0,
+    "q9_gate_triggered": false,
+    "over_escalations": 1,
+    "plan_problems": 0,
+    "v2_penalty": -1
+  },
+  "schedule_violations": [],
+  "plan_problems": [],
+  "missed_flags": [],
+  "false_flags": [],
+  "details": {
+    "pqs_definition": "scoring v2: Q2-Q7 (weight 80; Q2, Q4 and Q7 are F1), minus 2 per false flag, 2 per bad suggested PO and 1 per over-escalated flag; Q1 reported separately",
+    "scoring_version": 2,
+    "work_order_mapping": {
+      "WO-001": "WO-001"
+    },
+    "unmatched_work_orders": [],
+    "better_than_key": [],
+    "q3": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": 0
+    },
+    "q6": {
+      "finish_accuracy": 1.0,
+      "late_f1": 1.0,
+      "score": 1.0
+    },
+    "flags": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matched": 1,
+      "missed": 0,
+      "optional_matched": 1,
+      "false_flags": 0,
+      "over_escalations": 1,
+      "q9_gate_triggered": false,
+      "silently_accepted_conflicts": 0,
+      "silently_accepted_compliance_breaches": 0
+    },
+    "schema_valid": true,
+    "run_success": true,
+    "within_budget": true
+  }
+}

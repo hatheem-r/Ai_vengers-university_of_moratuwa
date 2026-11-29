@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "C_S6_clean",
+  "system_id": "M-H",
+  "created_at": "2026-11-29T18:00:36.224326+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "Ceylon black tea BOP 200 g carton",
+      "qty": 52800.0,
+      "uom": "pcs",
+      "customer_po": "PRT9328",
+      "variant": {
+        "colour": null,
+        "size": null,
+        "sizes": {}
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-19",
+      "planned_start": "2026-12-07T08:00:00+05:30",
+      "planned_finish": "2026-12-16T10:52:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 1,
+          "operation": "Blending",
+          "machine_id": "BLD-01",
+          "start": "2026-12-07T08:00:00+05:30",
+          "end": "2026-12-09T11:08:00+05:30",
+          "qty": 52800.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 2,
+          "operation": "Filling and sealing",
+          "machine_id": "FIL-01",
+          "start": "2026-12-09T11:08:00+05:30",
+          "end": "2026-12-15T11:44:00+05:30",
+          "qty": 52800.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 3,
+          "operation": "Carton packing",
+          "machine_id": "PKG-01",
+          "start": "2026-12-15T11:44:00+05:30",
+          "end": "2026-12-16T10:52:00+05:30",
+          "qty": 52800.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "Bulk black tea BOP grade",
+      "uom": "kg",
+      "required_qty": 10718.4,
+      "on_hand_qty": 19719.15,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Inner foil laminate, 200 g pouch",
+      "uom": "m",
+      "required_qty": 11420.64,
+      "on_hand_qty": 17954.9,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed box BOP 200 g",
+      "uom": "pcs",
+      "required_qty": 53328.0,
+      "on_hand_qty": 89057.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Shipper carton, 24 units",
+      "uom": "pcs",
+      "required_qty": 2201.0,
+      "on_hand_qty": 3650.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "Delivery note DN/26/2507 shows 11,831.49 kg of lot BLK-26230 delivered, but the stock report shows 12,031.49 kg; the plan uses the delivered figure, so the stock record needs correcting and the 200 kg balance to follow needs tracking.",
+      "sources": [
+        {
+          "document": "delivery_note_DN-26-2507.pdf",
+          "field": "lines[0].qty / fields.qty",
+          "value": "11831.49 kg",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "lines[0].on_hand (batch BLK-26230)",
+          "value": "12031.49 kg",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "Customer PO PRT9328 quantity is printed as 52,800 pcs for 'Ceylon black tea BOP 200 g carton'; sales must confirm with the buyer whether pcs means packed cartons or tea packs before the order is released.",
+      "sources": [
+        {
+          "document": "customer_po_PRT9328.pdf",
+          "field": "lines[0].qty / lines[0].uom",
+          "value": "52800 pcs",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_PRT9328.pdf",
+          "field": "line description",
+          "value": "Ceylon black tea BOP 200 g carton",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "conflict",
+      "severity": "low",
+      "message": "Packing log line FIL-01 (MJ/525) shows 'pending of order' 3,550 packs, but target minus packed is 5,406; production should confirm the pending figure, since the plan uses the printed 3,550.",
+      "sources": [
+        {
+          "document": "daily_packing_log_2026-12-05.xlsx",
+          "field": "lines[FIL-01].pending_of_order",
+          "value": "3550",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "daily_packing_log_2026-12-05.xlsx",
+          "field": "lines[FIL-01].target_packs / packed",
+          "value": "10666 / 5260",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F4",
+      "type": "missing_field",
+      "severity": "high",
+      "message": "The customer requires at least 18 months of best-before remaining at shipment (about June 2028 for 19 Dec 2026), but the bulk tea lots expire 2027-09-26 and 2028-01-31; the packing team must confirm the finished-carton best-before date and batch marking meet this before dispatch.",
+      "sources": [
+        {
+          "document": "customer_po_PRT9328.pdf",
+          "field": "requirements (best-before, batch, PO number on cartons)",
+          "value": "best-before >= 18 months at shipment",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "lines[expiry] (BLK-26341, BLK-26230)",
+          "value": "2027-09-26, 2028-01-31",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start 2026-12-07: the latest report is the production log dated Sat 2026-12-05; Sunday 6 Dec is the rest day.",
+    "Calendar: Mon-Sat working days; holidays 2026-12-23 and 2026-12-25 from the capacity plan. No Poya days are listed in the documents.",
+    "No master-data item codes are printed anywhere; all items use the name as printed. Buyer article SKU2060 is not mapped to a factory code and is not used.",
+    "Bulk black tea usable stock is 19,719.15 kg (BLK-26230 at the delivered 11,831.49 kg plus BLK-26341 at 7,887.66 kg); the 200 kg in quality hold (RT-5120) is excluded.",
+    "Open PO/814/26-27 (700 pcs shipper carton, ETA 2026-12-07) was included but is not needed for WO-001; the description says '24 units' while the quantity is 700 pcs, so the unit is unconfirmed.",
+    "The 200 kg balance to follow on DN/26/2507 has no PO or ETA in the bundle and is not counted as supply.",
+    "Standard minutes per unit (Blending 0.018, Filling 0.036, Carton packing 0.025) were derived from rated speeds in the process sheet as 1/rate and should be confirmed.",
+    "Filling runs on FIL-01; FIL-02 is the alternate but is not used. The FIL-02 breakdown (MJ/…, 26 Nov) is closed in the maintenance log, so no downtime is applied.",
+    "The FIL-02 green tea order MJ/387 is a different product with no routing or SAM in the bundle, so it is not loaded as WIP.",
+    "Overtime is not used (allow_overtime false); the plan finishes on time without it, and the policy makes overtime voluntary.",
+    "The customer PO shows no variant colour or size breakdown in the extraction, so variant is left empty.",
+    "BoM quantities are used as printed, with wastage 0% because the process loss is already included."
+  ],
+  "rationale": "WO-001 (52,800 pcs of Ceylon black tea BOP 200 g carton, due 19 Dec) is the only work order and needs no shortages to be covered: bulk tea, foil, printed boxes and shipper cartons are all on hand, so material is ready on 7 Dec. The finite schedule runs Blending on BLD-01, Filling on FIL-01 (after the 3,550-pack MJ/525 WIP) and Carton packing on PKG-01, finishing 16 Dec, three days before due, without overtime. The main trade-offs were using the delivered rather than the stock-report tea quantity and the printed WIP balance rather than the reconciled one, both flagged for confirmation. The remaining risk is the customer's 18-month best-before requirement, which the bulk lot expiries do not obviously support, and the unit ambiguity on the PO, which sales must confirm before release.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 0,
+    "issues": [
+      "[rule_check:qty_mismatch] Ceylon black tea BOP 200 g carton: work orders plan 52800 but the customer POs order 0",
+      "Minor note for the human: the rule_check qty_mismatch (medium) occurs because the customer PO line has no master item code (buyer SKU2060 is unmapped), so the tool could not match the PO quantity. WO-001 does carry PRT9328 at 52,800 pcs, matching the PO, so this is not a plan error.",
+      "Minor note: F4 describes a requirement that the bulk tea expiries may not support, which is closer to a conflict between documents than a missing field. Its type can stay as is, since the packing team must act either way."
+    ],
+    "open_issues": []
+  }
+}

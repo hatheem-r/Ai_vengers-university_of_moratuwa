@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "scale_A_S1_typical_o1",
+  "system_id": "M-H",
+  "created_at": "2026-11-29T18:05:38.701886+05:30",
+  "planning_start": "2026-11-30",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SC-TEE-114",
+      "qty": 2040.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/9643",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 204,
+          "M": 612,
+          "L": 612,
+          "XL": 408,
+          "XXL": 204
+        }
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-05",
+      "planned_start": "2026-11-30T08:00:00+05:30",
+      "planned_finish": "2026-12-04T12:24:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-11-30T08:00:00+05:30",
+          "end": "2026-11-30T14:45:00+05:30",
+          "qty": 2040.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-11-30T14:45:00+05:30",
+          "end": "2026-12-03T13:06:00+05:30",
+          "qty": 2040.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-03T13:06:00+05:30",
+          "end": "2026-12-04T12:24:00+05:30",
+          "qty": 2040.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "1x1 rib fabric, Black",
+      "uom": "kg",
+      "required_qty": 25.95,
+      "on_hand_qty": 43.96,
+      "reserved_qty": 4.33,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Export carton 5-ply 60x40x30",
+      "uom": "pcs",
+      "required_qty": 57.0,
+      "on_hand_qty": 111.0,
+      "reserved_qty": 6.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Hang tag with barcode",
+      "uom": "pcs",
+      "required_qty": 2061.0,
+      "on_hand_qty": 4020.0,
+      "reserved_qty": 172.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Polybag 30x40 cm, printed warning",
+      "uom": "pcs",
+      "required_qty": 2061.0,
+      "on_hand_qty": 3238.0,
+      "reserved_qty": 159.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed care label",
+      "uom": "pcs",
+      "required_qty": 2061.0,
+      "on_hand_qty": 3008.0,
+      "reserved_qty": 104.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Sewing thread poly 40/2, 5000 m cone",
+      "uom": "cone",
+      "required_qty": 43.0,
+      "on_hand_qty": 80.0,
+      "reserved_qty": 4.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Single jersey 180 gsm, Black",
+      "uom": "kg",
+      "required_qty": 389.24,
+      "on_hand_qty": 592.15,
+      "reserved_qty": 55.42,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Woven main label",
+      "uom": "pcs",
+      "required_qty": 2061.0,
+      "on_hand_qty": 3420.0,
+      "reserved_qty": 360.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "conflict",
+      "severity": "low",
+      "message": "Confirm with sales that Kestrel Sportswear GmbH is the buyer on PO KSW/26/9643, since the header lists Kestrel under 'From Supplier' while Sapphire Coast appears as the receiving party.",
+      "sources": [
+        {
+          "document": "customer_po_KSW-26-9643.pdf",
+          "field": "customer",
+          "value": "Kestrel Sportswear GmbH",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start is Monday 2026-11-30: the latest report date is the production report of 2026-11-28, a Saturday, so the next working day is the Monday.",
+    "Buyer ref SC-TEE-11 on the customer PO is mapped to master-data style SC-TEE-114, which is the product in the BoM and routing. The PO itself prints no item code.",
+    "Supplier PO P00477 prints RIB-1X1-BLK; it is mapped to '1x1 rib fabric, Black' so it nets against the same item used in the BoM and stock report. The PO's 10 kg ETA of 2026-11-30 is usable from 2026-12-01 with the 1-day receipt lag. It is not needed, because on-hand stock covers the requirement.",
+    "The stock report has no as-of date; it is treated as current for the 2026-11-30 plan. Stock is summed across lots, and the converted units are used (button 84.17 gross to 12,120.48 pcs; woven main label 3.42 thousand to 3,420 pcs). Reserved quantities are deducted.",
+    "The 'printed warning' remark on the polybag is not a hold status, so the 3,238 pcs (less 159 reserved) are treated as usable. Confirm it with QC if the remark matters.",
+    "Work in progress from the hourly sewing report: LINE-1 WH/MO/00739 has 1,180 pcs balance at SAM 9.2, LINE-2 WH/MO/00716 has 130 pcs at SAM 18.5, and LINE-3 WH/MO/00654 has 740 pcs at SAM 11.4. The balances are cut minus sewn. The report prints no remaining minutes, so these are converted from pieces by the tool. The 12-1* column's asterisk is not used.",
+    "The scheduler placed WO-001 sewing on LINE-2 (an alternate listed in the capacity plan) rather than LINE-1, because LINE-1 is loaded with 1,180 pcs of WIP. Routing sewing is LINE-1 in the routing document.",
+    "No overtime is used (allow_overtime = false). The plan finishes without it, so no overtime approval is needed.",
+    "The maintenance log breakdown on LINE-1 (2026-11-20) is closed, so no downtime is applied and no work centre is marked DOWN.",
+    "Holidays are 2026-12-23 and 2026-12-25 from the capacity plan. The capacity plan marks 2027-01-01 as a working day, which is not reached by this schedule; confirm it before extending the plan.",
+    "The routing's 'Bill of Material' column holds the style code SC-TEE-114 and is mapped to the style. Routing centres 'CUT-01 Cutting room table 1', 'LINE-1 Sewing line 1' and 'PACK-01 Finishing and packing' are matched to the capacity plan codes.",
+    "Sewing thread is in cones (uom 'cone', 5000 m each). The BoM quantity of 0.02 per garment is taken as cones per garment.",
+    "The supplier invoice SI/26/3219 is for a past receipt (lot THR-26340, already in stock) and quotes P00395, which is not in the bundle. This is not a planning issue."
+  ],
+  "rationale": "WO-001 is the only customer-PO line: 2,040 pcs of SC-TEE-114 due 2026-12-05. Material is fully covered from stock, and the 10 kg rib PO is not needed, so no purchase orders are suggested and no shortages arise. Sewing on LINE-1 is blocked by 1,180 pcs of WIP, so the scheduler moved sewing to the listed alternate LINE-2, which avoids overtime. The run finishes on 2026-12-04 at 12:24, about one working day before the ex-factory date, with no late work orders. The main residual risk is that the ex-factory date is a printed date and not a confirmed delivery date, and that the buyer identity on the PO header needs sales confirmation.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 0,
+    "issues": [
+      "[rule_check:qty_mismatch] SC-TEE-114: work orders plan 2040 but the customer POs order 0",
+      "The rule_check qty_mismatch (medium) says the customer PO orders 0 for SC-TEE-114. This comes from the buyer-ref mapping SC-TEE-11 to SC-TEE-114, which rule_check does not follow. WO-001's 2,040 pcs and size split match the PO line, so no plan change is needed, but the human should know the mapping is an assumption."
+    ],
+    "open_issues": []
+  }
+}

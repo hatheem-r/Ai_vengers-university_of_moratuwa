@@ -1,0 +1,57 @@
+{
+  "run_id": "dev_A_S7_typical__B-H__r3__s2",
+  "status": "failed",
+  "plan_version": 0,
+  "error": {
+    "code": "infrastructure",
+    "message": "AnthropicConnectionError: Connection error."
+  },
+  "updated_at": "2026-11-29T15:01:00.292919+05:30",
+  "metrics": {
+    "events": 29,
+    "llm_calls": 4,
+    "tool_calls": 17,
+    "tool_calls_by_tool": {
+      "read_document": 13,
+      "mrp_tool": 1,
+      "schedule_tool": 2,
+      "rule_check": 1
+    },
+    "input_tokens": 113111,
+    "cached_input_tokens": 56891,
+    "output_tokens": 16052,
+    "tokens": 129163,
+    "cost_usd": 0.015622,
+    "cost_complete": true,
+    "llm_latency_ms": 76076,
+    "wall_seconds": 1203.964,
+    "active_seconds": 1203.964,
+    "handoffs": 0,
+    "revisions": 0,
+    "errors": 5,
+    "by_agent": {
+      "agent": {
+        "llm_calls": 4,
+        "input_tokens": 113111,
+        "output_tokens": 16052,
+        "cost_usd": 0.015622
+      }
+    },
+    "status": "failed"
+  },
+  "config": {
+    "mode": "baseline",
+    "model_profile": "haiku",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 600000,
+      "max_seconds": 600.0
+    },
+    "seed": 2,
+    "system_id": "B-H"
+  },
+  "system_id": "B-H",
+  "bundle_id": "dev_A_S7_typical",
+  "started_at": "2026-11-29T14:40:56.328910+05:30"
+}

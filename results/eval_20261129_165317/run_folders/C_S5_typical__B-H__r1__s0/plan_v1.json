@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "C_S5_typical",
+  "system_id": "B-H",
+  "created_at": "2026-11-29T17:57:12.016793+05:30",
+  "planning_start": "2026-11-30",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SKU2060",
+      "qty": 72000.0,
+      "uom": "pcs",
+      "customer_po": "PRT6408",
+      "variant": null,
+      "bom_version": "B-2026",
+      "priority": 1,
+      "due_date": "2026-12-14",
+      "planned_start": "2026-12-10T08:00:00+05:30",
+      "planned_finish": "2026-12-21T10:33:00+05:30",
+      "is_late": true,
+      "days_late": 6,
+      "operations": [
+        {
+          "seq": 1,
+          "operation": "Blending",
+          "machine_id": "BLD-01",
+          "start": "2026-12-10T08:00:00+05:30",
+          "end": "2026-12-12T13:55:00+05:30",
+          "qty": 72000.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 2,
+          "operation": "Filling and sealing",
+          "machine_id": "FIL-01",
+          "start": "2026-12-12T13:55:00+05:30",
+          "end": "2026-12-19T08:55:00+05:30",
+          "qty": 72000.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 3,
+          "operation": "Carton packing",
+          "machine_id": "PKG-01",
+          "start": "2026-12-19T08:55:00+05:30",
+          "end": "2026-12-21T10:33:00+05:30",
+          "qty": 72000.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "Bulk black tea BOP grade",
+      "uom": "kg",
+      "required_qty": 14616.0,
+      "on_hand_qty": 28652.63,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Inner foil laminate, 200 g pouch",
+      "uom": "m",
+      "required_qty": 15573.6,
+      "on_hand_qty": 22435.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed box BOP 200 g",
+      "uom": "pcs",
+      "required_qty": 72720.0,
+      "on_hand_qty": 22913.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 49807.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Shipper carton, 24 units",
+      "uom": "pcs",
+      "required_qty": 3001.0,
+      "on_hand_qty": 6297.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [
+    {
+      "item_code": "Printed box BOP 200 g",
+      "uom": "pcs",
+      "shortfall_qty": 49807.0,
+      "need_by": "2026-11-30",
+      "affected_work_orders": [
+        "WO-001"
+      ],
+      "cause": "supplier_delay"
+    }
+  ],
+  "suggested_pos": [
+    {
+      "item_code": "Printed box BOP 200 g",
+      "qty": 49807.0,
+      "uom": "pcs",
+      "supplier_id": null,
+      "need_by": "2026-11-30",
+      "expedite": true,
+      "reason": "Open PO PO/421/26-27 is only usable on 2026-12-10, after the need-by date 2026-11-30; order 49807 pcs elsewhere or accept the delay. Needs approval."
+    }
+  ],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "supplier_delay",
+      "severity": "high",
+      "message": "Kandy Print & Box has moved PO/421/26-27 (62,000 pcs Printed box BOP 200 g) to 9 Dec 2026, usable 10 Dec; WO-001 needs 72,720 pcs and only 22,913 are on hand, so expedite PO/421 or source the 49,807 pcs shortfall elsewhere (approval needed).",
+      "sources": [
+        {
+          "document": "supplier_email_PO-421-26-27.txt",
+          "field": "new_eta",
+          "value": "2026-12-09",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "purchase_order_PO-421-26-27.pdf",
+          "field": "Due on",
+          "value": "2026-12-01",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "Closing Quantity",
+          "value": 22913,
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "due_date_risk",
+      "severity": "high",
+      "message": "WO-001 (PRT6408, 72,000 pcs) finishes 21 Dec 2026, 6 working days after the 14 Dec shipment date, even with overtime on BLD-01 and FIL-01; the buyer or sales must be told or the box supplier must recover earlier.",
+      "sources": [
+        {
+          "document": "customer_po_PRT6408.pdf",
+          "field": "Shipment date",
+          "value": "2026-12-14",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "The schedule uses overtime on BLD-01 and FIL-01 (10-12 Dec, up to 2 h/day); this is within policy HR-07 (60 h/week total, 12 h OT/week) but needs planning approval before work starts.",
+      "sources": [
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "OT allowed (h/day)",
+          "value": 2,
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "Section 3",
+          "value": "2 h/day, 12 h/week",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Customer PO item SKU2060 is used as the item code; the BoM and stock name the same product 'Ceylon black tea BOP 200 g carton' (mapped to SKU2060).",
+    "Planning start 30 Nov 2026: 28 Nov is the latest report date, 29 Nov is a Sunday.",
+    "BoM quantities already include process loss (no extra wastage); BoM unit of manufacture 1,000 pcs, so per-unit qty = printed / 1000.",
+    "Stock from godown_summary_tally.xlsx as of 28 Nov 2026: 350 kg bulk tea in Quality Hold godown (RT-5192) excluded; foil 44.87 rolls converted to 22,435 m; 'supplier label missing' remark on box BOX-26040 does not change usable quantity but should be checked before packing.",
+    "Shipper cartons: 6,297 pcs on hand (lot CTN-26660, matches supplier invoice SI-26-2289 dated 25 Nov); PO/465/26-27 (900 pcs, due 30 Nov) is open but not needed by WO-001.",
+    "Daily packing log 28 Nov: FIL-01 load for MJ/875 (15,880 pending, printed balance) loaded as WIP at 0.036 min/unit; it clears FIL-01 before 10 Dec so it does not change WO-001. FIL-02 green tea line not loaded (different product, no routing).",
+    "Routing from process sheet: Blending BLD-01 55.56 units/min, Filling FIL-01 27.78 units/min, Carton packing PKG-01 40 units/min (std min = 1/rate); setups 30/60/15 min. Filling alternate FIL-02 not used (65% efficiency, slower).",
+    "Maintenance log has only a closed FIL-01 breakdown (20 Nov); no work centre marked DOWN.",
+    "Calendar: Mon-Sat working, Sundays off, Poya 23 Dec and Christmas 25 Dec non-working. Receipt lag 1 working day; PO/421 usable 10 Dec, WO-001 material ready 10 Dec.",
+    "Overtime capped at 2 h/day; schedule stays within 60 h/week and 12 h OT/week."
+  ],
+  "rationale": "One work order for PRT6408 (72,000 pcs SKU2060, shipment 14 Dec). Material is the constraint: the printed boxes are short by 49,807 pcs until Kandy Print & Box delivers on 9 Dec (usable 10 Dec), so the job cannot start before 10 Dec. Run 2 starts the job on 10 Dec with overtime on blending and filling; it finishes 21 Dec, 6 working days late. Without the box delay (run 1) the job would finish 12 Dec, so the delay is the driver. Alternate filling line FIL-02 is slower and does not help. The plan needs the box supplier expedited or the shortfall sourced elsewhere, and the buyer informed of the late shipment.",
+  "checker": null
+}

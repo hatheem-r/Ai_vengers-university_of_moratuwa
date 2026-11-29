@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "B_S3_messy",
+  "system_id": "M-H",
+  "created_at": "2026-11-29T17:46:17.440816+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "CHR-OFF-01",
+      "qty": 480.0,
+      "uom": "pcs",
+      "customer_po": "HHL-PUR-7035",
+      "variant": {
+        "colour": null,
+        "size": null,
+        "sizes": null
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2027-01-29",
+      "planned_start": "2026-12-14T11:55:00+05:30",
+      "planned_finish": "2027-01-04T10:29:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "LAS-01",
+          "start": "2026-12-14T11:55:00+05:30",
+          "end": "2026-12-19T10:19:00+05:30",
+          "qty": 480.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-19T10:19:00+05:30",
+          "end": "2026-12-26T08:49:00+05:30",
+          "qty": 480.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-26T08:49:00+05:30",
+          "end": "2026-12-30T12:29:00+05:30",
+          "qty": 480.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 40,
+          "operation": "Assembly",
+          "machine_id": "ASM-01",
+          "start": "2026-12-30T12:29:00+05:30",
+          "end": "2027-01-02T08:49:00+05:30",
+          "qty": 480.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 50,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2027-01-02T08:49:00+05:30",
+          "end": "2027-01-04T10:29:00+05:30",
+          "qty": 480.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "CST-50",
+      "uom": "pcs",
+      "required_qty": 2424.0,
+      "on_hand_qty": 5279.0,
+      "reserved_qty": 423.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "CTN-CHR",
+      "uom": "pcs",
+      "required_qty": 480.0,
+      "on_hand_qty": 879.0,
+      "reserved_qty": 88.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "FAB-UPH-BLK",
+      "uom": "m",
+      "required_qty": 453.6,
+      "on_hand_qty": 715.36,
+      "reserved_qty": 83.64,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "FOAM-40",
+      "uom": "pcs",
+      "required_qty": 485.0,
+      "on_hand_qty": 771.0,
+      "reserved_qty": 69.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "GAS-LFT",
+      "uom": "pcs",
+      "required_qty": 480.0,
+      "on_hand_qty": 962.0,
+      "reserved_qty": 47.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PLY-SEAT",
+      "uom": "pcs",
+      "required_qty": 485.0,
+      "on_hand_qty": 752.0,
+      "reserved_qty": 88.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PWD-BLK",
+      "uom": "kg",
+      "required_qty": 129.6,
+      "on_hand_qty": 223.49,
+      "reserved_qty": 23.37,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "SCR-M6-20",
+      "uom": "pcs",
+      "required_qty": 5876.0,
+      "on_hand_qty": 4420.0,
+      "reserved_qty": 713.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 2169.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-SHT-2",
+      "uom": "kg",
+      "required_qty": 559.68,
+      "on_hand_qty": 1269.02,
+      "reserved_qty": 40.07,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-TUB-25",
+      "uom": "m",
+      "required_qty": 1597.44,
+      "on_hand_qty": 2943.73,
+      "reserved_qty": 83.32,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [
+    {
+      "item_code": "SCR-M6-20",
+      "uom": "pcs",
+      "shortfall_qty": 2169.0,
+      "need_by": "2026-12-14",
+      "affected_work_orders": [
+        "WO-001"
+      ],
+      "cause": "insufficient_stock"
+    }
+  ],
+  "suggested_pos": [
+    {
+      "item_code": "SCR-M6-20",
+      "qty": 2169.0,
+      "uom": "pcs",
+      "supplier_id": null,
+      "need_by": "2026-12-14",
+      "expedite": true,
+      "reason": "Covers the 2169 pcs shortfall for WO-001."
+    }
+  ],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "shortage",
+      "severity": "high",
+      "message": "SCR-M6-20 is short by 2169 pcs for WO-001 (need 5876 incl. 2% wastage vs 3707 usable after 713 reserved), and no open PO covers it; raise an expedited PO for 2169 pcs and confirm the location of the 4420 pcs stock marked 'moved from receiving bay'.",
+      "sources": [
+        {
+          "document": "inventory_status_report.xlsx",
+          "field": "lines[SCR-M6-20].in_stock / committed / status",
+          "value": "4420 / 713 / moved from receiving bay",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "bom_sapb1_export.xlsx",
+          "field": "lines[SCR-M6-20].qty_per, wastage_pct",
+          "value": "12 pcs per unit, 2% wastage",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "missing_field",
+      "severity": "high",
+      "message": "Customer PO HHL-PUR-7035 has delivery date TBC; WO-001 uses the placeholder due date 2027-01-29, so get the real delivery date from Harbourview Hotels and re-run the schedule for lateness.",
+      "sources": [
+        {
+          "document": "customer_po_HHL-PUR-7035.pdf",
+          "field": "delivery_date",
+          "value": "TBC",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start 2026-12-14: the stock report and production report are dated 2026-12-12 (Saturday), and 2026-12-13 is Sunday.",
+    "Customer PO line ART-2006 (office chair, steel frame, fabric seat) is mapped to CHR-OFF-01 by BoM and routing description match; the buyer article number is not a factory code, so this mapping should be confirmed.",
+    "The PO has no colour or size breakdown, so the variant is empty and the 480 pcs is planned as one quantity.",
+    "WO-001 due_date 2027-01-29 is a placeholder, because the PO delivery date is TBC; it is used only to run the scheduler and is not a buyer date, so no due_date_risk is raised. The schedule finishes 2027-01-04.",
+    "Stock for sub-assemblies SA-CHR-FRM and SA-CHR-SEAT is not in the stock report, so they are treated as made in this order.",
+    "CTN-CHR usable on-hand is 879 less 88 reserved = 791 pcs; the 150 pcs on order (BoxCraft, vendor 871, ETA 2026-12-14, PO number not printed) is counted only as open supply, not stock. Need is 480, so it is covered from stock.",
+    "STL-SHT-2 lot is marked 'supplier label missing' in the status column. Per the rule that only hold status or expiry make stock unusable, it is planned as usable (1228.95 kg after reservation against 559.68 kg need). If the lot is held, STL-SHT-2 becomes short and this must be rechecked.",
+    "Stock remarks 'moved from receiving bay' (SCR-M6-20, STL-TUB-25) do not change usable quantity; PWD-GRY 'count pending' is not in the BoM and is not used.",
+    "Production report PRD-546 (CHR-OFF-01 at LAS-01): the printed remaining 50 pcs and load of 235 min are used as given. The 4 rejected units are not added, per the printed balance.",
+    "LAS-01 already has 235 min of PRD-546 load before WO-001. The WLD-01 breakdown on 2026-12-03 is closed, so no downtime is applied.",
+    "Overtime is not used (allow_overtime false), so no overtime approval is needed. Policy allows voluntary OT up to 2 h/day and 12 h/week if later needed.",
+    "Calendar: Mon-Sat working days, with 2026-12-23 (Poya) and 2026-12-25 (Christmas) as non-working days.",
+    "The SCR-M6-20 suggested PO has no supplier and no lead time, so the earliest screw receipt date is unknown; assembly, which takes the screws, may not start on the scheduled date until the screws arrive.",
+    "Supplier invoice SI/26/8173 (CR sheet 2.0 mm, lot STL-26220, 761.41 kg received 2026-12-10) is a past receipt, not open supply, and quotes 'Your order 389', which is not in the bundle; it is not used in this plan.",
+    "The invoice date 10/12/2026 is read as 10 December 2026 (DD/MM). It does not affect the plan.",
+    "PO 871 line check: 150 x 410 = 61,500 plus VAT 11,070 = 72,570 LKR, which is arithmetically consistent."
+  ],
+  "rationale": "WO-001 is the only customer PO line, for 480 chairs. It is planned from stock and the open carton PO, with one shortage: SCR-M6-20 is short by 2169 pcs, so an expedited screw PO is needed before assembly. The schedule runs from 2026-12-14 on LAS-01 (behind the PRD-546 load) through to packing, finishing 2027-01-04 with no overtime and no conflicts. The main open decision is the missing delivery date on the buyer PO, which makes lateness unassessable; the due date used is only a placeholder. The buyer article mapping to CHR-OFF-01 and the held-status reading of STL-SHT-2 are assumptions to confirm.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 0,
+    "issues": [
+      "[rule_check:qty_mismatch] CHR-OFF-01: work orders plan 480 but the customer POs order 0",
+      "Minor: F1 asks a person to confirm the location of the 4420 pcs SCR-M6-20 stock 'moved from receiving bay'. That is a stock remark, which the Planner's rules exclude from flags. The shortage itself is real, so consider trimming that clause from F1's message.",
+      "Minor: the suggested SCR-M6-20 PO has need_by 2026-12-14, but assembly does not start until 2026-12-30. The assumptions say assembly may wait for screws, and the PO should carry a need-by date that matches the schedule."
+    ],
+    "open_issues": []
+  }
+}

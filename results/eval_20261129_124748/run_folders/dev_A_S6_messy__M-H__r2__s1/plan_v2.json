@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_A_S6_messy",
+  "system_id": "M-H",
+  "created_at": "2026-11-29T14:24:42.811234+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SC-TEE-114",
+      "qty": 2880.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-2455",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 288,
+          "M": 864,
+          "L": 864,
+          "XL": 576,
+          "XXL": 288
+        }
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-26",
+      "planned_start": "2026-12-14T08:00:00+05:30",
+      "planned_finish": "2026-12-21T08:13:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-14T08:00:00+05:30",
+          "end": "2026-12-15T09:13:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-15T09:13:00+05:30",
+          "end": "2026-12-18T14:07:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-18T14:07:00+05:30",
+          "end": "2026-12-21T08:13:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "1x1 rib fabric, Black",
+      "uom": "kg",
+      "required_qty": 36.64,
+      "on_hand_qty": 62.3,
+      "reserved_qty": 4.2,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Export carton 5-ply 60x40x30",
+      "uom": "pcs",
+      "required_qty": 81.0,
+      "on_hand_qty": 121.0,
+      "reserved_qty": 8.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Hang tag with barcode",
+      "uom": "pcs",
+      "required_qty": 2909.0,
+      "on_hand_qty": 6601.0,
+      "reserved_qty": 468.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Polybag 30x40 cm, printed warning",
+      "uom": "pcs",
+      "required_qty": 2909.0,
+      "on_hand_qty": 4479.0,
+      "reserved_qty": 181.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed care label",
+      "uom": "pcs",
+      "required_qty": 2909.0,
+      "on_hand_qty": 4765.0,
+      "reserved_qty": 491.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Sewing thread poly 40/2, 5000 m cone",
+      "uom": "cone",
+      "required_qty": 61.0,
+      "on_hand_qty": 126.0,
+      "reserved_qty": 8.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Single jersey 180 gsm, Black",
+      "uom": "kg",
+      "required_qty": 549.51,
+      "on_hand_qty": 1163.03,
+      "reserved_qty": 36.61,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Woven main label",
+      "uom": "pcs",
+      "required_qty": 2909.0,
+      "on_hand_qty": 5875.0,
+      "reserved_qty": 440.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "conflict",
+      "severity": "high",
+      "message": "Customer PO NWO-PO-2455 orders 2,880 pcs but factory sales-order confirmation S14682 shows 2,520 pcs; the plan uses the PO's 2,880, so sales must confirm the quantity with the buyer.",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-2455.pdf",
+          "field": "lines[0].qty",
+          "value": "2880",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "sales_order_confirmation_NWO-PO-2455.pdf",
+          "field": "qty",
+          "value": "2520",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "missing_field",
+      "severity": "medium",
+      "message": "The customer PO prints no factory item code and its buyer style reads SC-TEE-11 (partly hidden); WO-001 is mapped to BoM style SC-TEE-114, while the sales-order confirmation prints TEE-CRW-BLK. Sales should confirm the master item code.",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-2455.pdf",
+          "field": "lines[0].buyer_ref",
+          "value": "SC-TEE-11",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "sales_order_confirmation_NWO-PO-2455.pdf",
+          "field": "item_code",
+          "value": "TEE-CRW-BLK",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "The open sewing order WH/MO/00392 on LINE-1 is for style SC-TEE-114 but item TEE-CRW-GRY (Grey), while WO-001 and the BoM are Black; confirm the colour before cutting so the correct fabric and trims are issued.",
+      "sources": [
+        {
+          "document": "hourly_production_report_2026-12-12.xlsx",
+          "field": "Open orders item_code",
+          "value": "TEE-CRW-GRY",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "sales_order_confirmation_NWO-PO-2455.pdf",
+          "field": "item_code",
+          "value": "TEE-CRW-BLK",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F4",
+      "type": "needs_approval",
+      "severity": "low",
+      "message": "The customer PO carries a handwritten note 'check price w/ costing' on the USD 3.40 unit price; costing should confirm the price before the order is accepted (the sales order shows the same 3.40).",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-2455.pdf",
+          "field": "lines[0].unit_price",
+          "value": "3.4",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start 2026-12-14: the latest report is the production report dated 2026-12-12 (a Saturday), so the next working day is Monday 2026-12-14.",
+    "Calendar is Mon-Sat with holidays 2026-12-23 and 2026-12-25 from the capacity plan; no Poya days were printed. The capacity plan marks 2027-01-01 as a working day; this does not affect the current schedule but should be confirmed.",
+    "WIP is loaded in schedule run 2: LINE-1 530 pcs (SAM 9.2, WH/MO/00392), LINE-2 230 pcs (SAM 18.5, WH/MO/00735), LINE-3 300 pcs (SAM 11.4, WH/MO/00480). The tool converted remaining quantity to minutes. The LINE-1 WIP (about 302 clock minutes at 26 operators and 0.62 efficiency) runs from 2026-12-14 08:00 and clears before WO-001 sewing can start at 2026-12-15 09:13, so it does not delay WO-001's sewing window, which is why the WO-001 times match the earlier run.",
+    "Customer PO buyer style SC-TEE-11 was read as SC-TEE-114 and mapped through the BoM and routing. Colour Black is taken from the sales-order description and matches the Black fabric and trims in the BoM.",
+    "Stock is summed by item across lots: Single jersey 180 gsm, Black = FAB-26870 + FAB-26851 (1,163.03 kg on hand, 36.61 reserved); 1x1 rib fabric, Black = RIB-26970 + RIB-26511 (62.30 kg on hand, 4.2 reserved).",
+    "Stock remarks did not change usable quantity: count-pending items (Polybag FAB/PLY-26390, Printed care label LBL-26220) and 'partly wet, check' Woven main label LBL-26770 are planned as usable. The 2 keep-aside rolls of Grey marl (FAB-26091) and the keep-aside buttons (BTN-26870) are not BoM items for this style. The moved White flat-knit collar RIB-26190 is not in this BoM.",
+    "Export carton 5-ply 60x40x30 is planned under the printed name to match the stock report. Open PO P00607 (printed item code CTN-5PLY, 25 pcs, ETA 2026-12-14) is mapped to that item. Usable carton stock (113 pcs) covers the 81 pcs needed even without the PO.",
+    "The thread invoice SI-26-3990 is for a past receipt of lot THR-26560 (126 cones), already in stock; it is not an open supply.",
+    "The CUT-01 breakdown on 2026-11-30 is closed in the maintenance log and the machine is back in service, so CUT-01 is Running with no downtime window.",
+    "Routing operations: Cutting on CUT-01 (0.6 min/unit, 45 min setup), Sewing on LINE-1 (9.2 min/unit, 90 min setup), Finishing and packing on PACK-01 (1.8 min/unit, 30 min setup). The sewing alternates were not needed.",
+    "Overtime was not allowed in the run (allow_overtime false); the schedule fits within regular hours, so no overtime is proposed. The overtime premium of 125% is ambiguous and is not used.",
+    "The PO's ex-factory date of 2026-12-26 is used as the due date. The PO requires delays to be advised in writing immediately, so any slip must be notified to the buyer.",
+    "The PO deadline 12/09/2026 is ambiguous and is not used in the plan."
+  ],
+  "rationale": "WO-001 (2,880 pcs, due 2026-12-26) is the only new work order, and all materials are covered from usable stock, so no purchase orders are needed. The schedule runs cutting on CUT-01 from 2026-12-14, sewing on LINE-1 from 2026-12-15 09:13 to 2026-12-18 14:07 (after the 530-pc WIP clears), and finishing on PACK-01 to 2026-12-21 08:13, which is 5 days before the due date with no overtime. The main trade-off is that the buyer's quantity (2,880) differs from the sales confirmation (2,520), and the item code and colour are unconfirmed, so the plan should not be released until sales and the buyer confirm them. Sewing uses LINE-1 without alternates, which keeps the plan within regular hours and the working-hours policy.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 1,
+    "issues": [
+      "[rule_check:qty_mismatch] SC-TEE-114: work orders plan 2880 but the customer POs order 0",
+      "Minor: F2 is typed missing_field, but its substance is an item-code conflict between the customer PO (buyer style SC-TEE-11) and the sales-order confirmation (TEE-CRW-BLK). Consider retyping it as conflict.",
+      "Minor: the rule_check qty_mismatch (medium) reads 'customer POs order 0' because the PO prints no master code and the style is only partly legible. This is explained by F2 and the 2,880 vs 2,520 conflict in F1, so it does not need a plan change."
+    ],
+    "open_issues": []
+  }
+}

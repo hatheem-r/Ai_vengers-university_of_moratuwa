@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "A_S6_typical",
+  "system_id": "B-H",
+  "created_at": "2026-11-29T17:03:50.946096+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 1680.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/1102",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 168,
+          "M": 504,
+          "L": 504,
+          "XL": 336,
+          "XXL": 168
+        }
+      },
+      "bom_version": "v1",
+      "priority": 1,
+      "due_date": "2026-12-15",
+      "planned_start": "2026-12-07T08:00:00+05:30",
+      "planned_finish": "2026-12-11T13:06:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-07T08:00:00+05:30",
+          "end": "2026-12-07T14:31:00+05:30",
+          "qty": 1680.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-12-08T08:50:00+05:30",
+          "end": "2026-12-10T15:37:00+05:30",
+          "qty": 1680.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-10T15:37:00+05:30",
+          "end": "2026-12-11T13:06:00+05:30",
+          "qty": 1680.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "CTN-5PLY",
+      "uom": "pcs",
+      "required_qty": 35.0,
+      "on_hand_qty": 78.0,
+      "reserved_qty": 2.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "ELS-30MM",
+      "uom": "m",
+      "required_qty": 1297.8,
+      "on_hand_qty": 2482.79,
+      "reserved_qty": 254.78,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "FAB-SPX-BLK",
+      "uom": "kg",
+      "required_qty": 388.08,
+      "on_hand_qty": 809.78,
+      "reserved_qty": 22.81,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "LBL-CARE",
+      "uom": "pcs",
+      "required_qty": 1697.0,
+      "on_hand_qty": 2704.0,
+      "reserved_qty": 99.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "LBL-MAIN",
+      "uom": "pcs",
+      "required_qty": 1697.0,
+      "on_hand_qty": 2929.0,
+      "reserved_qty": 121.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PLY-BAG",
+      "uom": "pcs",
+      "required_qty": 1697.0,
+      "on_hand_qty": 3678.0,
+      "reserved_qty": 303.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "TAG-HNG",
+      "uom": "pcs",
+      "required_qty": 1697.0,
+      "on_hand_qty": 3097.0,
+      "reserved_qty": 263.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "THR-PL-40",
+      "uom": "cone",
+      "required_qty": 45.0,
+      "on_hand_qty": 74.0,
+      "reserved_qty": 5.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "conflict",
+      "severity": "high",
+      "message": "Sales order confirmation S12127 shows 1,320 units (USD 6,864) against customer PO KSW/26/1102 for 1,680 pcs (USD 8,736); the plan keeps the PO quantity of 1,680, so sales must confirm the quantity with the buyer before release.",
+      "sources": [
+        {
+          "document": "customer_po_KSW-26-1102.pdf",
+          "field": "qty",
+          "value": 1680,
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "sales_order_confirmation_KSW-26-1102.pdf",
+          "field": "qty",
+          "value": 1320,
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start 2026-12-07: the hourly production report dated 05/12/2026 is the latest report; 06/12 is a Sunday.",
+    "PO style SC-LEG-308 mapped to item LEG-LDS-BLK (BoM tech pack and hourly report); the PO has no printed item code.",
+    "Holidays: 23 Dec 2026 (Unduvap Poya) and 25 Dec 2026 (Christmas) are non-working; Sundays are the weekly rest day.",
+    "Sewing is scheduled on LINE-2, a listed alternate of LINE-3 in the capacity plan, to finish 11 Dec; LINE-3 remains the routed centre. WIP on LINE-1, LINE-2 and LINE-3 from the 05/12 report is loaded.",
+    "No overtime is used; the schedule meets the 15 Dec ex-factory date with regular hours only.",
+    "Stock remarks (CTN-26010 'partly wet, check'; PLY-BAG and FAB-SJ 'keep aside') are not holds, so stock is planned as reported. Usable stock covers all components with no shortage.",
+    "Supplier invoice INV/26/1511 for 78 cartons (lot CTN-26010) quotes PO P00392, which is not in the bundle; the quantity agrees with stock, so it is treated as a past receipt.",
+    "Open PO P00696 (1,000 TAG-HNG, ETA 7 Dec) is not needed for this order; stock covers the tags.",
+    "The maintenance log's only entry (BH-201, LINE-2, 30/11/2026) is closed, so no work centre is marked down."
+  ],
+  "rationale": "One work order covers customer PO KSW/26/1102 for 1,680 pcs at the PO's quantity and size split, due 15 Dec. Material is fully covered from usable stock, so no purchase orders are needed and materials are ready on 7 Dec. The schedule (run 1) cuts on CUT-01 on 7 Dec, sews on LINE-2 from 8 to 10 Dec, and packs on PACK-01, finishing 11 Dec, two working days before the ex-factory date, with no overtime. The sales order confirmation quantity (1,320) disagrees with the PO, so the plan keeps 1,680 and raises a conflict flag for sales to confirm with the buyer.",
+  "checker": null
+}

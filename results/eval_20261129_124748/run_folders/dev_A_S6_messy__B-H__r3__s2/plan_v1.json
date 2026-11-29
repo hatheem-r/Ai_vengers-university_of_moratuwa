@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_A_S6_messy",
+  "system_id": "B-H",
+  "created_at": "2026-11-29T14:15:35.071997+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "TEE-CRW-BLK",
+      "qty": 2880.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-2455",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 288,
+          "M": 864,
+          "L": 864,
+          "XL": 576,
+          "XXL": 288
+        }
+      },
+      "bom_version": "v2",
+      "priority": 1,
+      "due_date": "2026-12-26",
+      "planned_start": "2026-12-14T08:00:00+05:30",
+      "planned_finish": "2026-12-21T08:13:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-14T08:00:00+05:30",
+          "end": "2026-12-15T09:13:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-15T09:13:00+05:30",
+          "end": "2026-12-18T14:07:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-18T14:07:00+05:30",
+          "end": "2026-12-21T08:13:00+05:30",
+          "qty": 2880.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "1x1 rib fabric, Black",
+      "uom": "kg",
+      "required_qty": 36.64,
+      "on_hand_qty": 62.3,
+      "reserved_qty": 4.2,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Export carton 5-ply 60x40x30",
+      "uom": "pcs",
+      "required_qty": 81.0,
+      "on_hand_qty": 121.0,
+      "reserved_qty": 8.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Hang tag with barcode",
+      "uom": "pcs",
+      "required_qty": 2909.0,
+      "on_hand_qty": 6601.0,
+      "reserved_qty": 468.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Polybag 30x40 cm, printed warning",
+      "uom": "pcs",
+      "required_qty": 2909.0,
+      "on_hand_qty": 4479.0,
+      "reserved_qty": 181.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed care label",
+      "uom": "pcs",
+      "required_qty": 2909.0,
+      "on_hand_qty": 4765.0,
+      "reserved_qty": 491.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Sewing thread poly 40/2, 5000 m cone",
+      "uom": "cone",
+      "required_qty": 61.0,
+      "on_hand_qty": 126.0,
+      "reserved_qty": 8.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Single jersey 180 gsm, Black",
+      "uom": "kg",
+      "required_qty": 549.51,
+      "on_hand_qty": 1163.03,
+      "reserved_qty": 36.61,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Woven main label",
+      "uom": "pcs",
+      "required_qty": 2909.0,
+      "on_hand_qty": 5875.0,
+      "reserved_qty": 440.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "conflict",
+      "severity": "high",
+      "message": "Sales order confirmation shows 2,520 units for NWO-PO-2455 but the customer PO says 2,880 pcs; the plan uses the customer PO's 2,880, so sales must confirm the quantity with the buyer.",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-2455.pdf",
+          "field": "qty",
+          "value": 2880,
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "sales_order_confirmation_NWO-PO-2455.pdf",
+          "field": "qty",
+          "value": 2520,
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Customer PO style SC-TEE-11x is partly hidden in the scan; mapped to item TEE-CRW-BLK via the sales order's [TEE-CRW-BLK] code and the tech pack (style SC-TEE-114, BoM v2, Black).",
+    "Routing keyed by style SC-TEE-114 applied to TEE-CRW-BLK: Cutting CUT-01 0.6 min/pc, Sewing LINE-1 9.2 min/pc, Finishing and packing PACK-01 1.8 min/pc, with setup times from routing.",
+    "Planning start 2026-12-14: stock report has no as-of date; latest report date is the 2026-12-12 hourly production report (Saturday), and 13 Dec is Sunday.",
+    "Calendar: Mon-Sat working; holidays 2026-12-23 (Poya) and 2026-12-25 (Christmas); Sundays are the weekly rest day. Overtime not used.",
+    "WIP on LINE-1, LINE-2 and LINE-3 from the hourly production report (balance to sew 530, 230, 300 pcs at SAM 9.2, 18.5, 11.4) loaded ahead of WO-001.",
+    "Stock: rib, fabric, thread, labels, tags, polybags and cartons usable; remarks (count pending, partly wet, shade variation) do not change usable quantity.",
+    "Open supply P00607 (PackPro, 25 cartons, ETA 2026-12-14) is not needed for WO-001 since carton stock covers the requirement.",
+    "Supplier invoice SI-26-3990 (thread lot THR-26560, 126 cones, 04/12/2026) matches the stock report quantity already on hand; it quotes P00368, which is not in the bundle, and is treated as a past receipt.",
+    "Handwritten note 'check price w/ costing' on the customer PO; unit price 3.40 matches the sales order, so no flag raised.",
+    "No open maintenance: breakdown of CK-01 on 30/11/2026 is closed, so no downtime windows."
+  ],
+  "rationale": "WO-001 (2,880 pcs, customer PO NWO-PO-2455, due 2026-12-26) is planned from the customer PO quantity, not the 2,520 on the sales confirmation. Materials are fully covered from stock, so no purchase orders are needed and material is ready 2026-12-14. Schedule run 1 finishes 2026-12-21 without overtime, ahead of the 2026-12-26 ex-factory date, after WIP on the sewing lines is loaded. The only issue needing a person is the quantity conflict with sales.",
+  "checker": null
+}

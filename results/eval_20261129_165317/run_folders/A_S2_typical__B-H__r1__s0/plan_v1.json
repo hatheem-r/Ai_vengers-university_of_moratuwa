@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "A_S2_typical",
+  "system_id": "B-H",
+  "created_at": "2026-11-29T16:56:15.454871+05:30",
+  "planning_start": "2026-11-30",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SC-POLO-261",
+      "qty": 1440.0,
+      "uom": "pcs",
+      "customer_po": "450003444",
+      "variant": {
+        "colour": "White",
+        "size": null,
+        "sizes": {
+          "S": 144,
+          "M": 432,
+          "L": 432,
+          "XL": 288,
+          "XXL": 144
+        }
+      },
+      "bom_version": "v3",
+      "priority": 1,
+      "due_date": "2026-12-08",
+      "planned_start": "2026-11-30T08:00:00+05:30",
+      "planned_finish": "2026-12-04T15:10:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-11-30T08:00:00+05:30",
+          "end": "2026-11-30T15:21:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-11-30T15:21:00+05:30",
+          "end": "2026-12-03T16:57:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-04T08:00:00+05:30",
+          "end": "2026-12-04T15:10:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-002",
+      "item_code": "SC-POLO-261",
+      "qty": 3120.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/4072",
+      "variant": {
+        "colour": "White",
+        "size": null,
+        "sizes": {
+          "S": 312,
+          "M": 936,
+          "L": 936,
+          "XL": 624,
+          "XXL": 312
+        }
+      },
+      "bom_version": "v3",
+      "priority": 2,
+      "due_date": "2026-12-14",
+      "planned_start": "2026-11-30T08:00:00+05:30",
+      "planned_finish": "2026-12-14T12:02:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-02",
+          "start": "2026-11-30T08:00:00+05:30",
+          "end": "2026-12-02T12:30:00+05:30",
+          "qty": 3120.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-12-03T16:57:00+05:30",
+          "end": "2026-12-11T13:05:00+05:30",
+          "qty": 3120.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-11T13:05:00+05:30",
+          "end": "2026-12-14T12:02:00+05:30",
+          "qty": 3120.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "BTN-4H-15L",
+      "uom": "pcs",
+      "required_qty": 14091.0,
+      "on_hand_qty": 18175.0,
+      "reserved_qty": 562.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "CTN-5PLY",
+      "uom": "pcs",
+      "required_qty": 191.0,
+      "on_hand_qty": 286.0,
+      "reserved_qty": 20.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "FAB-PIQ-WHT",
+      "uom": "kg",
+      "required_qty": 1220.94,
+      "on_hand_qty": 1808.22,
+      "reserved_qty": 54.26,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "LBL-CARE",
+      "uom": "pcs",
+      "required_qty": 4606.0,
+      "on_hand_qty": 6099.0,
+      "reserved_qty": 209.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "LBL-MAIN",
+      "uom": "pcs",
+      "required_qty": 4606.0,
+      "on_hand_qty": 6868.0,
+      "reserved_qty": 387.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "PLY-BAG",
+      "uom": "pcs",
+      "required_qty": 4606.0,
+      "on_hand_qty": 6146.0,
+      "reserved_qty": 389.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "RIB-COL-WHT",
+      "uom": "pcs",
+      "required_qty": 4652.0,
+      "on_hand_qty": 5992.0,
+      "reserved_qty": 178.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "TAG-HNG",
+      "uom": "pcs",
+      "required_qty": 4606.0,
+      "on_hand_qty": 6738.0,
+      "reserved_qty": 382.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "THR-PL-40",
+      "uom": "cone",
+      "required_qty": 144.0,
+      "on_hand_qty": 198.0,
+      "reserved_qty": 18.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "Meeting WO-002 (Kestrel KSW/26/4072, ex-factory 14 Dec) needs overtime on LINE-2 of up to 2 h per day Mon-Sat (12 h/week, 60 h total with regular time). This is within policy HR-07, but voluntary overtime must be approved and staffed by the planner or production manager.",
+      "sources": [
+        {
+          "document": "customer_po_KSW-26-4072.pdf",
+          "field": "delivery_date (ex-factory)",
+          "value": "2026-12-14",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "OT allowed (h/day)",
+          "value": 2,
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "SC-POLO-26 on both customer POs is mapped to the master style SC-POLO-261 (BoM v3 and routing). The PO prints the style without the last digit.",
+    "Stock as of 2026-11-28; planning start 2026-11-30. Holidays 2026-12-23 (Poya) and 2026-12-25 (Christmas) are excluded; Sundays are off.",
+    "WIP from the hourly production report of 28 Nov is loaded on LINE-1, LINE-2 and LINE-3 by balance to sew x SAM, using the capacity-plan efficiencies.",
+    "Supplier invoice TI-26-7607 (THR-26990, 198 cone) matches the stock lot exactly, so no action. PO P00484 (50 ctn CTN-5PLY, arriving 30 Nov) is not needed for coverage.",
+    "No open maintenance entries. The CK-01 breakdown of 17 Nov is closed. No work centre is marked DOWN.",
+    "Overtime is scheduled on LINE-2 only, at most 120 min per day Mon-Sat. That is 12 h/week, the policy limit, and 60 h total with regular hours. No Sunday work."
+  ],
+  "rationale": "Two work orders are released from the two customer POs for the white polo SC-POLO-261: WO-001 (1,440 pcs, due 8 Dec) and WO-002 (3,120 pcs, due 14 Dec). Materials are covered from stock for both orders, so there are no shortages and no purchase orders to raise. Without overtime, WO-002 finishes three working days late, so schedule run 2 adds up to 2 h/day of overtime on LINE-2. Both orders then finish on time, within the policy's 12 h/week overtime and 60 h total limits. The overtime needs approval. The buyer's rush request on PO 450003444 asks for capacity confirmation within 24 hours, which sales should action.",
+  "checker": null
+}

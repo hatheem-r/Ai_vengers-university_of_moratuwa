@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "A_S4_messy",
+  "system_id": "M-H",
+  "created_at": "2026-11-29T17:02:41.821463+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 3240.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/4743",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 324,
+          "M": 972,
+          "L": 972,
+          "XL": 648,
+          "XXL": 324
+        }
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-17",
+      "planned_start": "2026-12-07T08:00:00+05:30",
+      "planned_finish": "2026-12-17T08:31:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-07T08:00:00+05:30",
+          "end": "2026-12-08T11:52:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-09T14:44:00+05:30",
+          "end": "2026-12-15T14:25:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-15T14:25:00+05:30",
+          "end": "2026-12-17T08:31:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "Cotton spandex jersey 240 gsm, Black",
+      "uom": "kg",
+      "required_qty": 748.44,
+      "on_hand_qty": 730.26,
+      "reserved_qty": 122.13,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 140.31,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Export carton 5-ply 60x40x30",
+      "uom": "pcs",
+      "required_qty": 68.0,
+      "on_hand_qty": 121.0,
+      "reserved_qty": 9.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Hang tag with barcode",
+      "uom": "pcs",
+      "required_qty": 3273.0,
+      "on_hand_qty": 5891.0,
+      "reserved_qty": 352.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Polybag 30x40 cm, printed warning",
+      "uom": "pcs",
+      "required_qty": 3273.0,
+      "on_hand_qty": 6505.0,
+      "reserved_qty": 427.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed care label",
+      "uom": "pcs",
+      "required_qty": 3273.0,
+      "on_hand_qty": 7314.0,
+      "reserved_qty": 331.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Sewing thread poly 40/2, 5000 m cone",
+      "uom": "cone",
+      "required_qty": 86.0,
+      "on_hand_qty": 192.0,
+      "reserved_qty": 12.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Waistband elastic 30 mm",
+      "uom": "m",
+      "required_qty": 2502.9,
+      "on_hand_qty": 5378.06,
+      "reserved_qty": 492.1,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Woven main label",
+      "uom": "pcs",
+      "required_qty": 3273.0,
+      "on_hand_qty": 6360.0,
+      "reserved_qty": 520.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [
+    {
+      "item_code": "Cotton spandex jersey 240 gsm, Black",
+      "uom": "kg",
+      "shortfall_qty": 140.31,
+      "need_by": "2026-12-07",
+      "affected_work_orders": [
+        "WO-001"
+      ],
+      "cause": "insufficient_stock"
+    }
+  ],
+  "suggested_pos": [
+    {
+      "item_code": "Cotton spandex jersey 240 gsm, Black",
+      "qty": 140.31,
+      "uom": "kg",
+      "supplier_id": null,
+      "need_by": "2026-12-07",
+      "expedite": true,
+      "reason": "Covers the 140.31 kg shortfall for WO-001."
+    }
+  ],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "shortage",
+      "severity": "high",
+      "message": "Cotton spandex jersey 240 gsm, Black is 140.31 kg short for WO-001 (748.44 kg required, 608.13 kg usable) because the 486.84 kg keep-aside lot FAB-26951 is excluded; raise a purchase order for 140.31 kg (no open PO or supplier lead time is on file), or have QC confirm the shade-variation rolls are usable, before cutting starts on 7 Dec.",
+      "sources": [
+        {
+          "document": "stock_on_hand_odoo.xlsx",
+          "field": "lot FAB-26951 status / on_hand",
+          "value": "2 rolls shade variation, keep aside; 486.84 kg",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "stock_on_hand_odoo.xlsx",
+          "field": "Cotton spandex jersey 240 gsm, Black on_hand / reserved (FAB-26170)",
+          "value": "730.26 / 122.13 kg",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "bom_techpack.xlsx",
+          "field": "qty_per x (1 + wastage) for Cotton spandex jersey",
+          "value": "0.22 kg x 1.05 x 3240 = 748.44 kg",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "machine_down",
+      "severity": "high",
+      "message": "LINE-3 (FL-305 motor burnt, awaiting spare part) is down until 11 Dec 2026, which blocks the open MO WH/MO/00687 (630 pcs still to sew); decide whether that MO is re-routed or waits, and confirm whether 11 Dec is an inclusive return date.",
+      "sources": [
+        {
+          "document": "maintenance_log.xlsx",
+          "field": "unavailable_until_incl / expected_return",
+          "value": "2026-12-11 (Open - awaiting repair)",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "LINE-3 status",
+          "value": "DOWN - see maintenance log",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "hourly_production_report_2026-12-05.xlsx",
+          "field": "Open orders balance_to_sew WH/MO/00687",
+          "value": "630",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": "WO-001 is not affected: its sewing is scheduled on LINE-1 (a listed alternate) and finishes on time. The WH/MO/00687 balance is not re-planned here."
+    },
+    {
+      "flag_id": "F3",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "The customer PO carries a handwritten note 'pls confirm ex-fty date' against the 17 Dec 2026 delivery date; sales should confirm the date with Kestrel Sportswear GmbH.",
+      "sources": [
+        {
+          "document": "customer_po_KSW-26-4743.pdf",
+          "field": "delivery_date / handwritten note",
+          "value": "2026-12-17, 'pls confirm ex-fty date'",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start Monday 2026-12-07: the latest dated report is the hourly production report of Saturday 2026-12-05. The stock report has no as-of date and is taken as current.",
+    "Cotton spandex lot FAB-26951 (486.84 kg, 'shade variation, keep aside') is treated as on hold and excluded from usable stock, so usable black jersey is 608.13 kg against 748.44 kg required, a 140.31 kg shortage. Sensitivity: if QC releases the lot, the shortage disappears.",
+    "Other stock remarks ('partly wet, check', 'count pending', 'recount done') do not change usable quantity; these lots are not in this BoM except the trims, which are sufficient.",
+    "LEG-LDS-BLK is the BoM product code (sheet name, style SC-LEG-308 on the routing). The PO's buyer ref 'SC-LEG-30?' is partly hidden and is mapped to it manually. Colour 'Black' comes from the BoM fabric and the item code.",
+    "No open supplier PO exists for the jersey and no supplier lead time is known, so the suggested PO has no supplier and the earliest arrival date is unknown; the schedule assumes material ready on 7 Dec, which holds only if the jersey is released from QC or the PO lands by then.",
+    "The Polybag supplier PO P00720 (1,000 pcs, ambiguous arrival 12/07/2026) is not used as open supply; usable polybags (6,078) cover the 3,273 pcs requirement. The stray 'warning' marker on that PO is not a planning item.",
+    "Thread invoice SI-26-2145 is for lot THR-26700 (192 cones) already in stock; it is not treated as open supply.",
+    "Thread is planned in cones (the purchasing unit); the BoM qty per is per cone.",
+    "The Polybag BoM component 'Polybag 30x40 cm, printed warning' is matched by name to the PO's 'Polybag 30x40 cm, printed' with no code printed. Hang tag, labels and carton use the item names as printed.",
+    "Routing sewing is on LINE-3, which is DOWN until 11 Dec (inclusive assumed). The sewing operation is moved to LINE-1, a listed alternate, with no overtime.",
+    "WIP loads from the 5 Dec Open orders sheet use remaining quantities and SAM (LINE-1: 320 and 2,070 pcs at 9.2 min; LINE-2: 280 and 840 pcs at 18.5 min; LINE-3: 630 pcs at 11.4 min). Efficiency and units come from the capacity plan.",
+    "Holidays are 23 Dec 2026 (Poya) and 25 Dec 2026 (Christmas); Sundays are non-working under the Mon-Sat calendar. Factory policy overtime is not used, so no approval is needed.",
+    "Work centre codes are the capacity plan's short codes (CUT-01, LINE-1, PACK-01), not the routing's long names.",
+    "Checked, not flagged (Mapped buyer code/style (SC-LEG-308 confirmed by the BoM, routing, bulletin and hourly report); the quantity is consistent with the sizes, so it is not a flag under 'Not flags'.): The PO line's buyer style code is partly hidden ('SC-LEG-30?') and was mapped manually to LEG-LDS-BLK via the BoM/routing style SC-LEG-308; sales should confirm the mapping and the 3,240 pcs quantity with the buyer."
+  ],
+  "rationale": "Excluding the keep-aside jersey lot (FAB-26951) leaves 140.31 kg of cotton spandex jersey short for WO-001, so the plan now carries a shortage with a suggested expedited PO for 140.31 kg, which the planner must place or clear through QC. The other trims and the polybag, label, tag and carton requirements are covered from stock. The schedule (run 2) keeps WO-001 on time: cutting on CUT-01 from 7 Dec, sewing moved from the down LINE-3 to LINE-1 with WIP loaded, and packing finishing 17 Dec at 08:31, with no overtime used. That margin is thin, and the jersey arrival date sets whether cutting can actually start on 7 Dec. The LINE-3 breakdown and the buyer's ex-factory and style-code confirmations remain open for a human.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 1,
+    "issues": [
+      "[rule_check:qty_mismatch] LEG-LDS-BLK: work orders plan 3240 but the customer POs order 0",
+      "[dropped flag F4 missing_field: Mapped buyer code/style (SC-LEG-308 confirmed by the BoM, routing, bulletin and hourly report); the quantity is consistent with the sizes, so it is not a flag under 'Not flags'.] removed from the plan; do not raise it again",
+      "Minor note for the human: rule_check reports a medium qty_mismatch (customer PO shows 0 for LEG-LDS-BLK) because the PO's buyer ref is partly hidden and was mapped by hand. The 3,240 pcs quantity matches the PO and the size breakdown sums to 3,240, so this is not a reason to revise.",
+      "Minor note for the human: F2 asks whether 11 Dec is an inclusive return date; the maintenance log only gives the printed expected return."
+    ],
+    "open_issues": []
+  }
+}

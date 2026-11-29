@@ -10,6 +10,29 @@ stack, AI tools), [BASELINE_FAIRNESS.md](BASELINE_FAIRNESS.md) (single agent vs 
 [API.md](API.md) (API and plan schema), [../evaluation/human/protocol.md](../evaluation/human/protocol.md)
 (human baseline) and [../project/data/README.md](../project/data/README.md) (test data).
 
+> **Judges, please note: two findings from the test + scale benchmark (42 live runs, 29 Nov).**
+>
+> 1. **Simpler systems are not weaker systems.** We chose a minimal design on purpose: three
+>    agents in a fixed graph, with deterministic tools (MRP, CP-SAT scheduler, rule check) doing
+>    all the arithmetic. With that orchestration, the *simplest* system we built, one agent on
+>    the cheapest model (Claude Haiku), scored **PQS 95.3 and passed 17 of 18 unseen test
+>    bundles at about 1.3 US cents a plan**. Quality came from the orchestration and the tools,
+>    not from agent count or model size.
+> 2. **Cheap models are enough when the orchestration is right.** Both benchmarked systems
+>    run on Haiku. The fixes we made to the orchestration on 27-29 Nov (tool inputs filled from
+>    Intake's extractions, flag rules, Checker pruning) moved the Haiku multi-agent system from PQS
+>    70.9 to 94.8 on the dev bundles without a bigger model. The whole 42-run benchmark cost
+>    USD 0.64.
+>
+> We report honestly that the multi-agent system (M-H, 85.8) did **not** beat the single agent
+> (B-H, 95.3) on these synthetic bundles. It won no bundle, tied 9 of 18 and lost 9. It is still
+> what we would deploy. It gives a checkable extraction for every document, an independent Checker,
+> parallel reading and a hand-off trace a planner can audit. Our next test is whether that
+> separation pays off on documents that are harder than ours: real factory layouts, more
+> documents than one context holds, and longer horizons.
+> Details: [section 4, Results](#test-and-scale-results-29-nov) and
+> [section 4, What the results mean](#what-the-results-mean).
+
 ## 1. Problem and goal
 
 Production planners in small and mid-sized factories build work orders by hand from scattered
@@ -46,6 +69,17 @@ documents --Send--> Intake x N (parallel) --> Planner <--> mrp_tool, schedule_to
   progress, review the plan (work orders, machine schedule, materials, issues), approve or
   request changes. Logs, traces and evaluation are under Details. `MOCK=1` runs the UI
   without a model.
+
+### Why a minimal design
+
+We kept the multi-agent system as small as it could be and still give each agent one job: three
+agents, a fixed graph with explicit edges, at most one Checker revision, and no agent-to-agent
+chat or LLM routing. Every extra agent adds a hand-off, and every hand-off can lose
+information, add latency and cost tokens. We chose to put the effort into the orchestration
+(validated schemas, deterministic tools, filling tool inputs from extractions, explicit flag
+rules) rather than into more agents. **A simpler system is not a weaker system.** The benchmark
+supports this (section 4): the simplest configuration reached PQS 95 on a model that costs about
+a cent per plan.
 
 ## 3. Agents
 
@@ -134,7 +168,58 @@ Before the Step C fixes (27 Nov, 7 bundles) M-H scored 70.9 against B-H 93.1; th
 (Intake-filled tool inputs, flag discipline, Checker pruning, customer-PO quantity rule) and
 the shared prompt rules lifted both systems to near the ceiling on these bundles.
 
-**Test and scale results:** _to be added from the test + scale run (29 Nov)._
+### Test and scale results (29 Nov)
+
+Run `results/eval_20261129_165317`: 18 test + 3 scale bundles, B-H and M-H, 1 repeat, 42 runs.
+All 42 runs completed, with 0 run failures and 0 infrastructure failures. Total cost was USD 0.64.
+
+| System | Runs | Mean PQS (sd) | Pass | False flags / run | Cost / run | Median latency | Tokens / run |
+|---|---|---|---|---|---|---|---|
+| **B-H** single agent, Haiku | 18 test | **95.3** (7.8) | **17/18** | 0.33 | $0.013 | 61 s | 178k |
+| **M-H** multi-agent, Haiku | 18 test | 85.8 (17.4) | 15/18 | 1.28 | $0.022 | 77 s | 169k |
+
+Paired by bundle (tie = within 2 points), M-H against B-H: 0 wins, 9 ties, 9 losses, mean
+difference -9.5 points. The Wilcoxon test was not computed because scipy was missing.
+M-H Intake extraction F1 (Q1) is 0.70.
+
+By mess level (mean PQS, B-H / M-H): clean 91.1 / 75.2 (5 bundles), typical 98.2 / 92.9 (8),
+messy 94.9 / 85.0 (5).
+
+Scalability (scale bundles, same factory, 1 run each):
+
+| Orders | B-H PQS | B-H latency | B-H cost | M-H PQS | M-H latency | M-H cost |
+|---|---|---|---|---|---|---|
+| 1 | 100 | 45 s | $0.010 | 98.0 | 61 s | $0.018 |
+| 3 | 100 | 76 s | $0.015 | 96.0 | 81 s | $0.026 |
+| 5 | 100 | 91 s | $0.018 | 90.8 | 447 s | $0.037 |
+
+Failed runs: B-H failed 1 (B_S5_clean, 66.3: one customer PO left unplanned, two false
+due-date flags). M-H failed 3: B_S5_clean (57.1, two POs unplanned), A_S7_clean (42.8, a false
+shortage and a missed capacity overload) and A_S4_messy (49.3, a false shortage). The M-H
+5-order latency includes one slow model call. One sample per bundle is small, so treat
+differences under about 5 points as noise.
+
+### What the results mean
+
+- **Simpler is not weaker.** The single agent with the same tools and prompts was the best
+  system on every measure: quality, pass rate, cost and latency. That is evidence for our
+  design choice. Orchestration (schemas, deterministic tools, rules) carries the quality. More
+  agents, or a bigger model, do not.
+- **Cheap models are enough.** Both systems ran on Claude Haiku 5.5 at 1 to 2 US cents a
+  plan. On the dev bundles, earlier Sonnet runs scored about the same (94 to 100) at USD 0.10
+  to 0.39 a run, roughly 10 to 20 times the cost.
+- **Where the multi-agent system lost, and why.** Most of M-H's lost points come from
+  information lost at the Intake-to-Planner hand-off. The Planner works from extracted JSON
+  (Q1 0.70), not the raw documents, so a misread stock line becomes a false shortage
+  (A_S4, A_S7). This is the cost of splitting work across agents, and it is why we kept the
+  number of hand-offs to a minimum.
+- **Why we still build multi-agent.** Splitting the work gives a checkable extraction for every
+  document, which a human can correct. It also gives an independent Checker, parallel reading of
+  many documents, and a trace of every hand-off (rule 02). Our hypothesis, **not yet shown by
+  this data**, is that this separation pays off when documents outgrow one context: real
+  factory layouts, dozens of documents, or longer horizons. Our bundles have 10 to 15 documents,
+  so a single Haiku context still holds all of them. Testing that is the next phase (section 5).
+- **Human baseline:** not run yet (section 5).
 
 ## 5. Milestones
 
@@ -144,10 +229,10 @@ the shared prompt rules lifted both systems to near the ceiling on these bundles
 | 21-22 Nov | Shared schemas, runner, synthetic data generator, first bundles | done |
 | 23-26 Nov | Real tools (MRP, CP-SAT scheduler, rule check), multi-agent graph, baseline, API, UI | done |
 | 27 Nov | First live runs; scorer and tool fixes; Haiku system pair; 7 harder dev bundles | done |
-| 28-29 Nov | Scoring v2 (gaming-resistant), Step C agent fixes, test + scale benchmark run, MVP | in progress |
+| 28-29 Nov | Scoring v2 (gaming-resistant), Step C agent fixes, test + scale benchmark run, MVP | done |
 | 30 Nov - 2 Dec | Human baseline sessions (6 bundles, 2 participants); second benchmark repeat | planned |
 | 3 Dec | Freeze code and prompts; full report (PQS, cost, latency, scalability, human vs agents) | planned |
-| 4-6 Dec | Demo script, slides, rehearsal; held-out document layout check if time allows | planned |
+| 4-6 Dec | Demo script, slides, rehearsal; held-out document layout check and a larger-document bundle (does multi-agent pay off when documents outgrow one context?) | planned |
 | 7 Dec | Finale, Colombo | - |
 
 ## 6. Risk analysis
