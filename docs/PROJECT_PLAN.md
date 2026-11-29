@@ -265,6 +265,10 @@ differences under about 5 points as noise.
   may differ with other models. The Sonnet configurations are implemented but not benchmarked.
 - **Human baseline:** planned for 30 Nov - 2 Dec; until then the report has no human results.
 - **Mock mode:** the UI can run with `MOCK=1` (canned plan and trace, no model) for demos.
+- **MVP checklist (29 Nov, mock + live):** 50 of 54 checks pass. Open issues: the typed plan
+  name is not shown (Recent plans and plan header show the bundle id), an unknown run id shows
+  loading boxes instead of "not found", and a PO-only upload fails with a technical message
+  instead of a plan that flags the missing data. Details in the README, "MVP test results".
 - **Known tool limits:** supplier lead times are not in the documents, so suggested POs carry no
   supplier timing unless documents give it; overtime is decided per work centre for the whole
   horizon; lunch breaks are not modelled in the scheduler; suggested PO quantities are not
