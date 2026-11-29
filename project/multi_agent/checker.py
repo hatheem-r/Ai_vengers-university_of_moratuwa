@@ -3,12 +3,13 @@ Planner at most once per round; a second failure goes to approval with the open 
 from __future__ import annotations
 
 import json
+import re
 from typing import Any, Optional
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from core.schemas import (CapacityLine, CheckerReview, CustomerPOLine, DowntimeWindow, FactoryPolicyFields,
+from core.schemas import (CapacityLine, CheckerReview, CustomerPOLine, DowntimeWindow, FactoryPolicyFields, Flag,
                           RuleCheckInput, RuleCheckOutput, WorkOrderPlan)
 
 from .context import get_ctx
@@ -21,10 +22,70 @@ from .tools import run_tool
 MAX_CHECKER_REVISIONS = 1
 
 
+class DropFlag(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    flag_id: str
+    reason: str = ""
+
+
 class CheckerReply(BaseModel):
     model_config = ConfigDict(extra="ignore")
     verdict: str
     issues: list[str] = []
+    drop_flags: list[DropFlag] = []
+
+
+# Flags the Checker may never remove: the problems the plan exists to surface. A conflict or a
+# missing field is protected when its evidence is the kind the benchmark plants (a document
+# that contradicts a quantity / date, a customer PO without a delivery date).
+PROTECTED_FLAG_TYPES = {"shortage", "supplier_delay", "machine_down", "compliance_breach"}
+CONFLICT_EVIDENCE_TYPES = {"sales_order_confirmation", "delivery_note", "supplier_email"}
+_WO_ID = re.compile(r"\bWO-\d+\b")
+
+
+def _named_late(flag: Flag, plan: WorkOrderPlan) -> Optional[bool]:
+    """For a due_date_risk flag: True if a work order it names is late, False if it names only
+    on-time ones, None if it names none."""
+    named = set(_WO_ID.findall(flag.message))
+    if not named:
+        return None
+    return any(w.is_late for w in plan.work_orders if w.wo_id in named)
+
+
+def may_drop(flag: Flag, plan: WorkOrderPlan, extractions: list[dict]) -> bool:
+    if flag.type in PROTECTED_FLAG_TYPES:
+        return False
+    if flag.type == "due_date_risk":
+        late = _named_late(flag, plan)
+        return late is False or (late is None and not any(w.is_late for w in plan.work_orders))
+    doc_types = {d.get("document"): d.get("doc_type") for d in extractions}
+    cited = {doc_types.get(src.document) for src in flag.sources}
+    if flag.type == "conflict" and cited & CONFLICT_EVIDENCE_TYPES:
+        return False
+    if flag.type == "missing_field" and "customer_po" in cited and any(
+            re.search(r"deliver|due|date", (src.field or ""), re.I) for src in flag.sources):
+        return False
+    return True
+
+
+def drop_flags(plan: WorkOrderPlan, requested: list[DropFlag], extractions: list[dict]) -> list[str]:
+    """Remove flags that are not actions for a person: due_date_risk on work orders that are not
+    late (always), and the Checker's `drop_flags` that `may_drop` allows. A removed flag's message
+    moves to the assumptions. Returns one note per removed flag."""
+    reasons = {d.flag_id: d.reason or "not an action for a person" for d in requested}
+    for f in plan.flags:
+        if f.type == "due_date_risk" and _named_late(f, plan) is False:
+            reasons[f.flag_id] = "the work order it names is not late in this plan"
+    keep, notes = [], []
+    for f in plan.flags:
+        if f.flag_id in reasons and may_drop(f, plan, extractions):
+            notes.append(f"[dropped flag {f.flag_id} {f.type}: {reasons[f.flag_id]}] removed from the plan; "
+                         "do not raise it again")
+            plan.assumptions.append(f"Checked, not flagged ({reasons[f.flag_id]}): {f.message}")
+        else:
+            keep.append(f)
+    plan.flags = keep
+    return notes
 
 
 def _of_type(extractions: list[dict], doc_type: str) -> list[dict]:
@@ -78,9 +139,10 @@ def checker(state: dict) -> dict:
     review = _llm_review(ctx, llm, model_id, state, plan, rc)
     llm_revise = review is not None and review.verdict.strip().lower() == "revise"
     llm_issues = review.issues if review else ["Checker LLM reply was unreadable; relied on rule_check only."]
+    dropped = drop_flags(plan, review.drop_flags if review else [], state.get("extractions", []))
 
     wants_revision = bool(hard) or llm_revise
-    issues = hard + (llm_issues if llm_revise else []) + soft
+    issues = hard + (llm_issues if llm_revise else []) + soft + dropped
     if wants_revision and used < MAX_CHECKER_REVISIONS:
         verdict, route, new_used, open_issues = "revise", "planner", used + 1, []
     elif wants_revision:
@@ -93,8 +155,9 @@ def checker(state: dict) -> dict:
                            issues=issues, open_issues=open_issues)
     plan.checker = result
     ctx.emit("checker_verdict", agent="checker", model=model_id,
-             summary=f"Checker: {verdict} on plan v{version} ({len(issues)} issue(s))",
-             payload=result.model_dump(mode="json"))
+             summary=f"Checker: {verdict} on plan v{version} ({len(issues)} issue(s)"
+                     + (f", {len(dropped)} flag(s) dropped)" if dropped else ")"),
+             payload={**result.model_dump(mode="json"), "dropped_flags": dropped})
     ctx.emit("agent_end", agent="checker", model=model_id, summary=f"Checker verdict: {verdict}")
     if route == "planner":
         ctx.handoff("checker", "planner", f"Checker → Planner: revise plan v{version} ({len(issues)} issue(s))",

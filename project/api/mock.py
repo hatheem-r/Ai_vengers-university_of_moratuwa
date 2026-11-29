@@ -642,7 +642,9 @@ class MockStore:
                     "q1_extraction_f1": 0.88,
                     "q5_schedule_feasibility": 0.75,
                     "q6_due_dates": 0.50,
+                    "q7_flag_f1": 0.50,
                     "q7_flag_recall": 0.50,
+                    "q7_flag_precision": 0.50,
                     "q8_false_flags": 1,
                     "q8_penalty": -2,
                 }

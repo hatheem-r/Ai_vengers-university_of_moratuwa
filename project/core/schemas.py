@@ -428,6 +428,9 @@ class OvertimeProposal(_Strict):
 
 class CapacityShiftPlanFields(_Strict):
     ot_proposal: Optional[OvertimeProposal] = None
+    holidays: list[date] = Field(
+        default=[], description="Dates the plan's calendar marks as not working, other than the weekly rest day "
+                                "(public holidays, Poya days)")
 
 
 class CapacityLine(_Strict):

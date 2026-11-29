@@ -29,7 +29,7 @@ Production planners in small and mid-sized factories build work orders by hand f
 
 ## Architecture
 
-See [Workflow.md](Workflow.md). In short: Intake Agent (parallel) → Planner Agent with `mrp_tool` and `schedule_tool` → Checker Agent (at most one revision) → human approval.
+See [Workflow.md](Workflow.md) and [PROJECT_PLAN.md](PROJECT_PLAN.md) section 2. In short: Intake Agent (parallel) → Planner Agent with `mrp_tool` and `schedule_tool` → Checker Agent (at most one revision) → human approval. Tool arguments the Planner leaves out are filled in code from Intake's extractions, and the Checker can drop unsupported flags (safety flag types are protected in code).
 
 ## Tech stack
 
@@ -50,12 +50,13 @@ See [Workflow.md](Workflow.md). In short: Intake Agent (parallel) → Planner Ag
 
 | System | Description |
 |---|---|
-| Single-agent baseline | One Claude Sonnet 5.5 agent with the same tools, prompts, output schema and budgets |
-| Multi-agent, same model | Intake, Planner and Checker all on Claude Sonnet 5.5 (main comparison) |
-| Multi-agent, mixed models | Haiku 5.5 for Intake and Checker, Sonnet 5.5 for Planner (cost-optimised) |
+| B-H, single-agent baseline | One Claude Haiku 5.5 agent with the same tools, rules, output schema and budgets |
+| M-H, multi-agent, same model | Intake, Planner and Checker all on Claude Haiku 5.5 (main comparison) |
 | Human baseline | Team members who did not build the test cases plan a subset of the bundles by hand |
 
-Metrics: plan quality (extraction accuracy, material requirements, schedule feasibility, risk detection), completion time and cost per run. Scored automatically against answer keys for synthetic factory document bundles. All expected gains are hypotheses until the benchmark is run.
+Both systems use the same model so the comparison isolates the architecture. The harness also has Sonnet 5.5 profiles (B-S, M-S, M-mix), but the reported benchmark runs on Haiku only, to stay within our API budget.
+
+Metrics: plan quality (extraction accuracy, material requirements, schedule feasibility, risk detection), completion time and cost per run. Scored automatically against answer keys for synthetic factory document bundles, with a plan validator and false-flag penalties so a system cannot score well by gaming the scorer. Full plan, current results and test conditions: [PROJECT_PLAN.md](PROJECT_PLAN.md) section 4.
 
 ## AI models and tools used
 
@@ -65,12 +66,10 @@ As required by the competition rules, we declare every AI model and AI tool used
 
 | Model / tool | Provider | Used for |
 |---|---|---|
-| Claude Haiku 5.5 (`claude-haiku-5-5`) | Anthropic | Intake Agent (document extraction) and Checker Agent (plan review) |
-| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Anthropic | Planner Agent and the single-agent baseline |
+| Claude Haiku 5.5 (`claude-haiku-5-5`) | Anthropic | All three agents (Intake, Planner, Checker) and the single-agent baseline in the benchmark |
+| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | Anthropic | Optional profiles in the harness (B-S, M-S, M-mix); not used in the reported results |
 | LangGraph / LangChain | LangChain | Agent orchestration and tool-calling loop |
 | OR-Tools CP-SAT | Google | Production scheduling (not an AI model; a constraint solver) |
-
-Development fallbacks (only if used, to be confirmed): Gemini 3.5 Flash-Lite and Gemini 3.8 Flash (Google), gpt-oss-120b on Groq.
 
 ### In development
 
@@ -78,8 +77,9 @@ Development fallbacks (only if used, to be confirmed): Gemini 3.5 Flash-Lite and
 |---|---|---|
 | Claude (Claude Code and claude.ai) | Anthropic | AI coding assistant: research, planning documents, proposal drafting, repository scaffolding and code assistance |
 
-> TODO: add any other AI tools the team uses (for example GitHub Copilot or ChatGPT) before submission.
+
 
 ## Reused components and limitations
 
-> TODO: list reused open-source components and any mocked or incomplete parts (the test data is synthetic).
+- Reused open-source components and their licenses: [PROJECT_PLAN.md](PROJECT_PLAN.md) section 8.
+- Mocked, simulated or incomplete parts (synthetic test data, auto-approval during benchmark runs, `MOCK=1` UI mode, the pending human baseline and others): [PROJECT_PLAN.md](PROJECT_PLAN.md) section 7.

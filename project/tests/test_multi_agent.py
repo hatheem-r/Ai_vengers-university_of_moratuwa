@@ -244,3 +244,52 @@ def test_unknown_schedule_run_is_sent_back_for_repair(key):
     docs, outputs, _, _ = _two_schedule_runs(key)
     with pytest.raises(PlanAssemblyError, match="run #5 does not exist; runs 1 to 2"):
         assemble_plan(_draft(docs, schedule_run=5), outputs, bundle_id="b", system_id="M-S")
+
+
+# --- Checker flag pruning (drop_flags) ----------------------------------------------------------
+
+def _example_plan():
+    from core.schemas import WorkOrderPlan
+    data = json.loads((Path(__file__).parent / "fixtures" / "api_example_plan.json").read_text(encoding="utf-8"))
+    return WorkOrderPlan.model_validate(data)
+
+
+def _flag(flag_id, type_, message, document="report.xlsx", field="qty"):
+    from core.schemas import Flag
+    return Flag(flag_id=flag_id, type=type_, severity="low", message=message,
+                sources=[{"document": document, "field": field}], needs_human=True)
+
+
+def test_checker_drops_only_flags_that_ask_no_action():
+    from multi_agent.checker import DropFlag, drop_flags
+    plan = _example_plan()
+    plan.flags += [_flag("F3", "missing_field", "Buyer style SC-TEE-11 is cut off; mapped to TEE-CRW-BLK."),
+                   _flag("F4", "conflict", "Customer PO says 2,880 pcs, the sales confirmation says 2,520.",
+                         document="so.pdf"),
+                   _flag("F5", "conflict", "Report balance 100 vs 180 - 80 - 2 = 98.")]
+    extractions = [{"document": "so.pdf", "doc_type": "sales_order_confirmation"},
+                   {"document": "report.xlsx", "doc_type": "production_wip_report"}]
+    asked = [DropFlag(flag_id=i, reason="not an action") for i in ("F1", "F2", "F3", "F4", "F5")]
+    notes = drop_flags(plan, asked, extractions)
+    # shortage (protected type), the late WO's due_date_risk and the planted conflict stay
+    assert [f.flag_id for f in plan.flags] == ["F1", "F2", "F4"]
+    assert len(notes) == 2 and all(n.startswith("[dropped flag F") for n in notes)
+    assert any("SC-TEE-11" in a for a in plan.assumptions)
+
+
+def test_due_date_risk_on_an_on_time_work_order_is_always_dropped():
+    from multi_agent.checker import drop_flags
+    plan = _example_plan()
+    plan.work_orders[0].is_late = False
+    plan.work_orders[0].days_late = 0
+    notes = drop_flags(plan, [], [])
+    assert [f.type for f in plan.flags] == ["shortage"] and "not late" in notes[0]
+
+
+def test_missing_delivery_date_on_a_customer_po_is_protected():
+    from multi_agent.checker import DropFlag, drop_flags
+    plan = _example_plan()
+    plan.flags.append(_flag("F3", "missing_field", "PO 4471 has no delivery date (TBC).",
+                            document="customer_po_4471.pdf", field="delivery_date"))
+    drop_flags(plan, [DropFlag(flag_id="F3")], [{"document": "customer_po_4471.pdf", "doc_type": "customer_po"}])
+    assert "F3" in [f.flag_id for f in plan.flags]

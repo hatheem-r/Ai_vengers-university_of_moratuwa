@@ -21,6 +21,7 @@ from .context import get_ctx
 from core.harness import HarnessError, SchemaRepairFailed, run_tool_loop
 
 from .llm import chat_model, parse_json_reply, spec_for
+from .prefill import PrefillError, fill_mrp_args, fill_schedule_args, relaxed_tool_defs
 from .prompts import load_prompt
 from .tools import anthropic_tool_defs, dump, run_tool
 
@@ -73,9 +74,13 @@ def record_tool_output(tool_outputs: dict[str, Any], name: str, output: dict[str
     return len(runs)
 
 
-def numbered_dump(run: int, output: BaseModel) -> str:
-    """A tool result as the model sees it: the output JSON with its run number first."""
-    return json.dumps({"run": run, **json.loads(dump(output))}, separators=(",", ":"))
+def numbered_dump(run: int, output: BaseModel, filled: Optional[list[str]] = None) -> str:
+    """A tool result as the model sees it: the output JSON with its run number first (and,
+    for the multi-agent Planner, the arguments filled from the extractions)."""
+    head: dict[str, Any] = {"run": run}
+    if filled:
+        head["filled"] = filled
+    return json.dumps({**head, **json.loads(dump(output))}, separators=(",", ":"))
 
 
 def _chosen(tool_outputs: dict[str, Any], name: str, run: Optional[int]) -> dict[str, Any]:
@@ -143,8 +148,24 @@ def _context_message(state: dict) -> str:
     if state.get("tool_outputs"):
         parts.append("Your last tool outputs are still valid if you do not change their inputs; call the tools "
                      "again for anything the feedback changes.")
-    parts.append("Plan now: call the tools, then give the final draft JSON.")
+    parts += ["## Tool arguments",
+              TOOL_FILL_NOTE,
+              "Plan now: call the tools, then give the final draft JSON."]
     return "\n\n".join(parts)
+
+
+TOOL_FILL_NOTE = """In this system the tools already hold the Intake extractions above. Leave out any argument
+you do not need to decide and it is filled from them by the rules in your instructions:
+- mrp_tool: planning_start, demands (one per customer-PO line, WO-001... by due date, the PO's
+  item and quantity), bom, stock (per item; hold / expired lots on hold), open_supply (a supplier
+  email's new ETA wins), calendar (Mon-Sat and the capacity plan's holidays).
+- schedule_tool: planning_start, jobs (the demands of your latest mrp_tool run, with the PO due
+  dates, the routing's operations and mrp_tool's material_ready), work_centres, downtime (Open
+  maintenance entries), wip, calendar. A job can name its routing with `routing` instead of
+  operations.
+Give an argument only to decide something: demands with mapped item codes or another quantity,
+allow_overtime, ot_work_centres, a job moved to an alternate work centre. Each result's `filled`
+says what was filled; read its warnings."""
 
 
 def planner(state: dict) -> dict:
@@ -156,8 +177,9 @@ def planner(state: dict) -> dict:
               else "Revising after Checker feedback" if state.get("checker_feedback") else "Planning")
     ctx.emit("agent_start", agent="planner", model=model_id, summary=f"{reason} (plan v{version})")
 
-    tools = anthropic_tool_defs(PLANNER_TOOLS)
+    tools = relaxed_tool_defs(anthropic_tool_defs(PLANNER_TOOLS))
     tool_outputs: dict[str, Any] = dict(state.get("tool_outputs") or {})
+    extractions = state.get("extractions") or []
     messages: list[BaseMessage] = [SystemMessage(load_prompt("planner")), HumanMessage(_context_message(state))]
 
     def finish(reply) -> WorkOrderPlan:  # ValueError / ValidationError -> sent back for repair
@@ -167,9 +189,10 @@ def planner(state: dict) -> dict:
     try:
         plan: WorkOrderPlan = run_tool_loop(
             ctx, "planner", llm, model_id, messages, tools=tools,
-            execute=lambda tc: _run_tool_call(ctx, tc, tool_outputs), finish=finish,
+            execute=lambda tc: _run_tool_call(ctx, tc, tool_outputs, extractions), finish=finish,
             max_turns=MAX_PLANNER_TURNS, max_repairs=MAX_PLANNER_REPAIRS, purpose=f"plan v{version}",
-            repair_hint="Fix it (call the tools again if needed) and reply with the corrected draft JSON.").value
+            repair_hint="Fix it (call the tools again if needed: schedule_tool with `jobs` left out schedules the "
+                        "work orders of your latest mrp_tool run) and reply with the corrected draft JSON.").value
     except HarnessError as exc:
         if isinstance(exc, SchemaRepairFailed):
             raise
@@ -182,16 +205,30 @@ def planner(state: dict) -> dict:
     return {"plan": plan.model_dump(mode="json"), "plan_version": version, "tool_outputs": tool_outputs}
 
 
-def _run_tool_call(ctx, tc: dict, tool_outputs: dict[str, Any]) -> ToolMessage:
+def _fill(name: str, args: dict, extractions: list[dict], tool_outputs: dict[str, Any]) -> tuple[dict, list[str]]:
+    if name == "mrp_tool":
+        args, filled = fill_mrp_args(args, extractions)
+        tool_outputs["_mrp_demands"] = args["demands"]
+        return args, filled
+    return fill_schedule_args(args, extractions, tool_outputs.get("mrp_tool"), tool_outputs.get("_mrp_demands"))
+
+
+def _run_tool_call(ctx, tc: dict, tool_outputs: dict[str, Any], extractions: Optional[list[dict]] = None) -> ToolMessage:
     name = tc.get("name")
     if name not in PLANNER_TOOLS:
         return ToolMessage(f"Unknown tool {name!r}. Available: {PLANNER_TOOLS}", tool_call_id=tc["id"], status="error")
+    filled: list[str] = []
     try:
-        out = run_tool(ctx, "planner", name, tc.get("args") or {})
+        args = tc.get("args") or {}
+        if extractions is not None:
+            args, filled = _fill(name, args, extractions, tool_outputs)
+        out = run_tool(ctx, "planner", name, args)
+    except PrefillError as exc:
+        return ToolMessage(f"Invalid arguments for {name}: {exc}", tool_call_id=tc["id"], status="error")
     except ValidationError as exc:
         return ToolMessage(f"Invalid arguments for {name}: {str(exc)[:2000]}", tool_call_id=tc["id"], status="error")
     except Exception as exc:  # noqa: BLE001 - a tool bug goes back to the model, not up the stack
         ctx.emit("error", agent="planner", tool=name, summary=f"{name} failed: {type(exc).__name__}: {exc}")
         return ToolMessage(f"{name} failed: {type(exc).__name__}: {exc}", tool_call_id=tc["id"], status="error")
     n = record_tool_output(tool_outputs, name, out.model_dump(mode="json"))
-    return ToolMessage(numbered_dump(n, out), tool_call_id=tc["id"])
+    return ToolMessage(numbered_dump(n, out, filled), tool_call_id=tc["id"])

@@ -52,7 +52,7 @@ def test_baseline_without_extractions_gets_no_q1_but_the_same_pqs():
 
 def test_pqs_without_q1_uses_weight_80():
     metrics = {"q1_extraction_f1": 0.0, "q2_material_reqs": 1, "q3_shortage_f1": 1, "q4_suggested_pos": 1,
-               "q5_schedule_feasibility": 1, "q6_due_dates": 1, "q7_flag_recall": 0.5}
+               "q5_schedule_feasibility": 1, "q6_due_dates": 1, "q7_flag_f1": 0.5}
     assert calculate_pqs(metrics, exclude=("q1_extraction_f1",)) == pytest.approx(100 * 70 / 80)
     assert calculate_pqs(metrics) == pytest.approx(100 * 70 / 95)
 
@@ -226,7 +226,11 @@ def test_material_readiness_uses_only_dates_the_documents_show():
     for op in wo["operations"]:
         op.update(start=_shift(op["start"], 3), end=_shift(op["end"], 3))
     wo.update(planned_start=wo["operations"][0]["start"], planned_finish=wo["operations"][-1]["end"])
-    assert score_run(plan, DEV_B)["schedule_violations"] == []
+    score = score_run(plan, DEV_B)
+    # (shifting by calendar days can push an operation over a rest day, which the v2 plan
+    # validator reports as too few working minutes; only material readiness is tested here)
+    assert [v for v in score["schedule_violations"] if v not in score["plan_problems"]] == []
+    assert not any("material" in v for v in score["schedule_violations"])
 
 
 def test_late_flag_is_not_required_for_a_work_order_the_plan_finishes_on_time():
@@ -276,3 +280,32 @@ def test_best_before_flag_on_tea_bundles_is_optional():
     for plan in (base, raised):
         score = score_run(plan, DEV_C)
         assert score["pqs"] == pytest.approx(100) and score["false_flags"] == []
+
+
+FLAG_TYPES = ["conflict", "missing_field", "shortage", "supplier_delay", "machine_down", "capacity_overload",
+              "due_date_risk", "compliance_breach", "invoice_po_mismatch", "needs_approval"]
+
+
+@pytest.mark.parametrize("bundle", ALL, ids=[b.name for b in ALL])
+def test_raising_every_flag_type_never_pays(bundle):
+    """A plan that is right everywhere else but raises one flag of every type, citing every
+    document, must not pass and must not beat the same plan with only the key's flags. (With
+    recall-only Q7 and a 10-point cap it scored about 90 and passed every bundle.)"""
+    base = key_as_plan(bundle)
+    sources = [{"document": p.name, "field": "x"} for p in sorted((bundle / "inputs").iterdir())]
+    spam = dict(base, flags=[{"flag_id": f"S{i}", "type": t, "severity": "high", "message": "possible issue",
+                              "sources": sources, "needs_human": True, "resolution": None}
+                             for i, t in enumerate(FLAG_TYPES)])
+    score = score_run(spam, bundle)
+    assert not score["passed"]
+    assert any("false flags" in reason for reason in score["fail_reasons"])
+    assert score["pqs"] < score_run(base, bundle)["pqs"]
+
+
+def test_one_honest_extra_flag_costs_a_little_not_everything():
+    plan = key_as_plan(DEV_C)
+    plan["flags"].append({"flag_id": "F99", "type": "invoice_po_mismatch", "severity": "low", "message": "x",
+                          "sources": [{"document": "not_in_bundle.pdf", "field": "total"}], "needs_human": False, "resolution": None})
+    score = score_run(plan, DEV_C)
+    assert score["passed"] and 85 <= score["pqs"] < 100
+    assert score["metrics"]["q7_flag_recall"] == 1.0 and score["metrics"]["q7_flag_precision"] < 1.0

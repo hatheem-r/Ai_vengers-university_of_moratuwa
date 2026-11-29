@@ -101,7 +101,7 @@ Due dates are set from a first, undisrupted solve, then the scenario's disruptio
 | `dev_C_S5_messy` | dev | Supplier delay | messy | 13 | 2 | 1 | 2 | supplier_delay, due_date_risk, due_date_risk | blank_noncritical, mixed_currency, dmy_dates, two_sheets, scanned_doc | |
 | `dev_A_S1_typical_o5` | dev | Normal order | typical | 15 | 5 | 0 | 0 | - | notes_column, blank_noncritical, unit_variant, mixed_currency | |
 | `dev_A_S6_messy` | dev | Conflicting documents | messy | 12 | 1 | 0 | 0 | conflict | notes_column, names_not_codes, scanned_doc, two_sheets | |
-| `dev_A_S7_typical` | dev | Capacity overload | typical | 13 | 3 | 0 | 0 | capacity_overload | blank_noncritical, dmy_dates | |
+| `dev_A_S7_typical` | dev | Capacity overload | typical | 13 | 3 | 0 | 0 | capacity_overload (optional: overtime absorbs it) | blank_noncritical, dmy_dates | |
 | `dev_B_S4_messy` | dev | Machine breakdown | messy | 10 | 1 | 0 | 1 | machine_down, due_date_risk, missing_field | notes_column, title_block, blank_noncritical, missing_critical, column_renamed | |
 | `dev_B_S8_messy` | dev | Combined shock (shortage + breakdown) | messy | 11 | 2 | 1 | 0 | shortage, machine_down, missing_field | blank_noncritical, mixed_currency, dmy_dates, missing_critical | |
 | `dev_C_S2_messy` | dev | Rush order | messy | 11 | 2 | 0 | 0 | - | title_block, notes_column, blank_noncritical, scanned_doc, column_renamed | |

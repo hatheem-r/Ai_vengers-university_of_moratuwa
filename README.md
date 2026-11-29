@@ -13,6 +13,8 @@ Work Order Planner is a multi-agent system, built on LangGraph, that turns a fac
 | Checker Agent | Claude Haiku 5.5 | Reviews the plan independently (`rule_check`) and can send it back to the Planner once |
 | Human approval | Planner (person) | Approves or rejects the final plan with notes before release |
 
+The models above are the product's default profile. In the benchmark every agent, and the single-agent baseline, runs on Claude Haiku 5.5 (systems B-H and M-H), so the comparison isolates the architecture. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+
 We benchmark this system against a single-agent baseline (same model, same tools) and against human planners, on plan quality, completion time and cost. See [docs/Workflow.md](docs/Workflow.md) and [docs/PROJECT_DETAILS.md](docs/PROJECT_DETAILS.md).
 
 ## Repository structure

@@ -386,17 +386,27 @@ Response `200` (`RunScore`):
   "metrics": {
     "q1_extraction_f1": 0.94,
     "q2_material_reqs": 1.0,
+    "q2_material_recall": 1.0,
+    "q2_material_precision": 1.0,
     "q3_shortage_f1": 1.0,
     "q3_shortage_recall": 1.0,
     "q4_suggested_pos": 1.0,
+    "q4_po_recall": 1.0,
+    "q4_bad_pos": 0,
     "q5_schedule_feasibility": 1.0,
     "q6_due_dates": 0.75,
+    "q7_flag_f1": 0.67,
     "q7_flag_recall": 0.67,
+    "q7_flag_precision": 0.67,
     "q8_false_flags": 1,
     "q8_penalty": -2,
-    "q9_gate_triggered": false
+    "q9_gate_triggered": false,
+    "over_escalations": 0,
+    "plan_problems": 0,
+    "v2_penalty": 0
   },
   "schedule_violations": [],
+  "plan_problems": [],
   "missed_flags": [ { "type": "conflict", "description": "Delivery note vs stock report on FAB-PIQ-NVY received qty" } ],
   "false_flags": [ { "flag_id": "F4", "type": "due_date_risk" } ]
 }

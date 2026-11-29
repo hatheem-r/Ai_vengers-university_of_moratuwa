@@ -37,7 +37,8 @@ the tool inputs.
 Before your final answer, call rule_check with your draft plan (the same JSON as your final
 answer) and the facts from the documents, and review the plan against the checklist below.
 You may revise the plan once after this review. Do not reply with the Checker's verdict
-JSON: your final answer is the Planner's final-answer JSON from Part 2.
+JSON: your final answer is the Planner's final-answer JSON from Part 2. A flag your review
+would put in `drop_flags` is left out of the final answer (its message goes to `assumptions`).
 
 {checker}
 """

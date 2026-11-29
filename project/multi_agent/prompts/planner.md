@@ -16,15 +16,25 @@ Steps
    (for example "Printed box BOP 200 g"). Never make up a code (no "BOX-BOP-200G" or "FOIL-100G").
    Use the same code or name for an item everywhere: work orders, BoM lines, stock and tool inputs.
    qty and uom from the PO line, variant colour and size breakdown from the PO, due_date = the PO
-   delivery / ex-factory date, priority 1 = earliest due date. If a sales-order confirmation or a later
-   document changes a date or quantity, use the latest one and raise a `conflict` flag.
+   delivery / ex-factory date, priority 1 = earliest due date. The customer PO is the buyer's
+   contract: if another document (for example the factory's sales-order confirmation) shows a
+   different quantity or date, plan the customer PO's value and raise one `conflict` flag for sales
+   to confirm with the buyer.
 3. Call mrp_tool:
    - demands: one per work order (same wo_id), need_by = planning start.
    - bom: the BoM lines (all levels).
    - stock: one position per item code; sum lots and locations; on_hold_qty = stock in "Quality hold"
-     or expired; reserved_qty = reserved / committed.
+     (or another hold status) or expired; reserved_qty = reserved / committed. Only the status and
+     the expiry date make stock unusable. Free-text remarks ("count pending", "shade variation, keep
+     aside", "partly wet, check", "moved from receiving bay") do not change the usable quantity:
+     plan with the stock and mention the remark in `assumptions` if it matters. If a delivery note
+     shows a lower quantity for a lot than the stock report, use the delivered quantity and raise
+     a `conflict` flag.
    - open_supply: every open supplier PO (latest ETA: a supplier email overrides the printed date).
    - receipt_lag_working_days: 1 unless the policy says otherwise.
+   - calendar: working_weekdays Mon-Sat unless the documents say otherwise; holidays = every
+     non-working date in the capacity plan's calendar (public holidays, Poya days). Pass the same
+     calendar to schedule_tool.
 4. Call schedule_tool:
    - jobs: one per work order (same wo_id), operations from the routing for that item or style
      (seq, operation, work_centre, std_min_per_unit, setup_min), earliest_start = mrp_tool's
@@ -51,10 +61,17 @@ Steps
      `shortage` flag for the same item. Use `shortage` when no open PO covers the need.
    - Overtime within the policy is `needs_approval`, not `capacity_overload`.
    - `due_date_risk` only for work orders that are late in the schedule run the plan uses.
+   - A flag asks a person to decide or do something the plan does not already do. Before you add
+     one, name that action; if there is none, it is an assumption, not a flag.
    - Not flags (mention them in `assumptions` if useful): a supplier invoice for a past receipt
      that quotes a PO not in the bundle; a report with no as-of date when another report gives the
-     planning date; buyer codes or item names you mapped to items; lot-number naming quirks;
-     prices in another currency when quantities agree; a missing value the plan does not need.
+     planning date; buyer codes, styles or item names you mapped to items (even when the printed
+     code is cut off or partly hidden); lot-number naming quirks; prices in another currency when
+     quantities agree; a missing value the plan does not need, such as a supplier PO number, vendor
+     reference, lot location or quality status that is not printed; a report's own arithmetic that
+     is off by rejects or rounding (plan the printed balance); document headers and boilerplate;
+     a sub-assembly with no routing (it is made within its parent's operations); stock remarks
+     (see step 3); moving an operation to an alternate work centre the capacity plan lists.
 
 Final answer
 When the tool outputs are final, reply with ONE JSON object and nothing else:

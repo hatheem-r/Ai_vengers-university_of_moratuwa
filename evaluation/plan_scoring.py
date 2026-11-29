@@ -39,6 +39,11 @@ Scoring choices (also in the report's limitations):
   work order that finishes earlier than the key's and on or before its due date counts as
   correct, and as not late, and the key's ``due_date_risk`` flag for that work order is no
   longer required. The answer key comes from a simple greedy solver, so a good plan can beat it.
+- **Flags cannot be gamed by volume (Q7/Q8).** Q7 is the F1 of required-flag recall and
+  precision, every false flag costs 2 PQS points with no cap, and more than 3 false flags
+  fails the run. A flag's evidence matches only through a document the key cites. (With
+  recall alone and a 10-point cap, a plan raising one flag of every type citing every
+  document averaged 89.8 and passed all 28 bundles; now it averages about 73 and passes none.)
 - **Working days** for Q6 are Monday to Saturday minus the generator's public holidays.
 """
 from __future__ import annotations
@@ -54,9 +59,8 @@ from typing import Any
 
 from evaluation._core import ensure_project_on_path, schemas, tracing
 from evaluation.feasibility import evaluate_schedule
-from evaluation.metrics import (due_date_accuracy, field_level_f1, flag_scores,
-                                material_requirements_accuracy, schedule_feasibility_score,
-                                shortage_scores, suggested_po_coverage)
+from evaluation.metrics import (due_date_accuracy, field_level_f1, flag_scores, material_requirements_scores,
+                                schedule_feasibility_score, shortage_scores, suggested_po_scores)
 from evaluation.score import calculate_pqs, determine_pass
 
 COUNTABLE_UOMS = {"pcs", "cone", "set", "box", "roll"}
@@ -66,6 +70,13 @@ UNIT_CONVERSIONS: dict[str, tuple[str, float]] = {
 }
 REST_WEEKDAYS = (6,)  # Sunday; the generated factories work Monday to Saturday
 Q1 = "q1_extraction_f1"
+# Plan validator (scoring v2): an operation may run only in the factory's daily window (08:00
+# shift start, 8 h + 1 h lunch + at most 2 h overtime = 19:00) and needs at least its standard
+# time there, less a tolerance for lunch handling and rounding.
+DAY_OPEN, DAY_CLOSE = time(8, 0), time(19, 0)
+DURATION_TOLERANCE = 0.10
+BAD_PO_PENALTY = 2          # points per suggested PO that covers no shortage (or over-orders)
+OVER_ESCALATION_PENALTY = 1  # points per flag sent to a human that the key's plan resolves
 
 
 # --- bundle data ---------------------------------------------------------------------------
@@ -104,6 +115,7 @@ def _reference(bundle_dir: str) -> dict[str, Any]:
         "material_ready": ready,  # key WO id -> ISO date
         "holidays": sorted(d.isoformat() for d in common.HOLIDAYS),
         "item_aliases": _item_aliases(master, extraction_key),
+        "master": master,
     }
 
 
@@ -256,6 +268,103 @@ def _is_on_time(work_order: Mapping[str, Any]) -> bool:
     return bool(finish) and finish <= str(work_order.get("due_date", ""))[:10]
 
 
+# --- plan validator (scoring v2) -------------------------------------------------------------
+
+def _aware(value: Any) -> datetime:
+    moment = datetime.fromisoformat(str(value))
+    return moment if moment.tzinfo else moment.replace(tzinfo=schemas.FACTORY_TZ)
+
+
+def _working_minutes(start: datetime, end: datetime, down_days: Sequence[tuple[date, date]]) -> float:
+    """Minutes of [start, end] inside the factory's daily window on working days the work
+    centre is not down."""
+    common, _, _ = _generator()
+    start, end = start.astimezone(schemas.FACTORY_TZ), end.astimezone(schemas.FACTORY_TZ)
+    total, day = 0.0, start.date()
+    while day <= end.date():
+        if common.is_working_day(day) and not any(a <= day <= b for a, b in down_days):
+            lo = max(start, datetime.combine(day, DAY_OPEN, schemas.FACTORY_TZ))
+            hi = min(end, datetime.combine(day, DAY_CLOSE, schemas.FACTORY_TZ))
+            if hi > lo:
+                total += (hi - lo).total_seconds() / 60
+        day = date.fromordinal(day.toordinal() + 1)
+    return total
+
+
+def validate_plan(work_orders: Sequence[Mapping[str, Any]], ref: Mapping[str, Any]) -> list[str]:
+    """Hard problems the feasibility check cannot see, from the hidden truth (state.json and
+    master data), ITC-style. ``work_orders`` must already carry master item codes. Returns one
+    sentence per problem; any problem fails the run (it counts as a hard schedule violation).
+
+    1. Every customer PO is planned in full (sum of its work orders >= the PO quantity).
+    2. Every routing step of the item is scheduled, for the work order's full quantity.
+    3. Each operation gets at least its standard time (setup + qty x std / (units x eff) on the
+       work centre it runs on), counting only working-window minutes, less 10%.
+    4. The claimed planned_finish and is_late match the operations.
+    Without these, a plan could claim any finish date, drop steps or quantity, and still pass."""
+    _, solver, _ = _generator()
+    state, master = ref["state"], ref["master"]
+    from data.generator.masters import routing_for
+    down: dict[str, list[tuple[date, date]]] = {}
+    for item in state.get("downtime") or []:
+        down.setdefault(item["wc"], []).append((date.fromisoformat(str(item["start"])),
+                                                 date.fromisoformat(str(item["end"]))))
+    problems: list[str] = []
+    order_items: dict[str, str] = {}
+    for order in state.get("orders") or []:
+        ordered = sum(float(line["qty"]) for line in order["lines"])
+        planned = sum(float(wo.get("qty") or 0) for wo in work_orders if wo.get("customer_po") == order["po_no"])
+        if planned + 1e-6 < ordered * (1 - 1e-3):
+            problems.append(f"customer PO {order['po_no']}: {planned:g} of {ordered:g} planned")
+        if len(order["lines"]) == 1:
+            order_items[order["po_no"]] = order["lines"][0]["item_code"]
+    for wo in work_orders:
+        try:
+            problems += _validate_work_order(wo, master, order_items, down, routing_for, solver)
+        except (TypeError, ValueError, KeyError) as exc:
+            problems.append(f"{wo.get('wo_id')}: unreadable work order ({type(exc).__name__}: {exc})")
+    return problems
+
+
+def _validate_work_order(wo, master, order_items, down, routing_for, solver) -> list[str]:
+    problems: list[str] = []
+    wo_id, qty = wo.get("wo_id"), float(wo.get("qty") or 0)
+    item = wo.get("item_code")
+    if item not in (master.get("items") or {}):
+        item = order_items.get(wo.get("customer_po"))
+    try:
+        routing = routing_for(master, item) if item else None
+    except KeyError:
+        routing = None
+    if routing is None:
+        return [f"{wo_id}: not an item or customer PO of this bundle"]
+    ops = sorted(wo.get("operations") or [], key=lambda op: op.get("seq") or 0)
+    if len(ops) < len(routing):
+        problems.append(f"{wo_id}: {len(ops)} of {len(routing)} routing steps scheduled")
+    for op, (_seq, _name, _wc, std, setup) in zip(ops, routing):
+        wc = op.get("machine_id")
+        if wc not in master["work_centres"]:
+            problems.append(f"{wo_id} op {op.get('seq')}: unknown work centre {wc}")
+            continue
+        op_qty = float(op.get("qty") or qty)
+        if op_qty + 1e-6 < qty * (1 - 1e-3):
+            problems.append(f"{wo_id} op {op.get('seq')}: runs {op_qty:g} of {qty:g}")
+        need = solver.duration(master, wc, op_qty, std, setup)
+        have = _working_minutes(_aware(op["start"]), _aware(op["end"]), down.get(wc, []))
+        if have < need * (1 - DURATION_TOLERANCE):
+            problems.append(f"{wo_id} op {op.get('seq')} on {wc}: {have:.0f} working min for {need:.0f} min of work")
+    if ops:
+        last = max(_aware(op["end"]) for op in ops)
+        if wo.get("planned_finish") and abs((_aware(wo["planned_finish"]) - last).total_seconds()) > 60:
+            problems.append(f"{wo_id}: claims finish {str(wo['planned_finish'])[:16]}, "
+                            f"operations end {last.isoformat()[:16]}")
+        late = last.astimezone(schemas.FACTORY_TZ).date() > date.fromisoformat(str(wo.get("due_date"))[:10])
+        if bool(wo.get("is_late")) != late:
+            problems.append(f"{wo_id}: is_late={bool(wo.get('is_late'))} but its operations end "
+                            f"{'after' if late else 'by'} the due date")
+    return problems
+
+
 # --- scoring -------------------------------------------------------------------------------
 
 def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mapping[str, Any]] | None = None,
@@ -300,11 +409,12 @@ def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mappin
                                        downtime=_downtime_windows(ref["state"]),
                                        material_ready=material_ready)
     hard_violations = [v for v in raw_violations if v.get("type") != "validation_error"] or raw_violations
+    plan_problems = validate_plan(plan_json.get("work_orders") or [], ref) if schema_valid else []
 
     # Q6 with "better than the key" credit, only for a schedule without hard violations.
     expected_wos = [dict(wo) for wo in key["work_orders"]]
     better_than_key = []
-    if not raw_violations:
+    if not raw_violations and not plan_problems:
         by_id = {wo["wo_id"]: wo for wo in predicted_wos}
         for exp in expected_wos:
             got = by_id.get(exp["wo_id"])
@@ -313,14 +423,14 @@ def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mappin
                 exp["is_late"] = False
                 better_than_key.append(exp["wo_id"])
 
-    q2 = material_requirements_accuracy(_rounded(plan_json.get("material_requirements") or [], "required_qty"),
-                                        _rounded(key["material_requirements"], "required_qty"),
-                                        unit_conversions=UNIT_CONVERSIONS)
+    q2 = material_requirements_scores(_rounded(plan_json.get("material_requirements") or [], "required_qty"),
+                                      _rounded(key["material_requirements"], "required_qty"),
+                                      unit_conversions=UNIT_CONVERSIONS)
     q3 = shortage_scores(_rounded(plan_json.get("shortages") or [], "shortfall_qty"),
                          _rounded(key["shortages"], "shortfall_qty"), unit_conversions=UNIT_CONVERSIONS)
-    q4 = suggested_po_coverage(_rounded(plan_json.get("suggested_pos") or [], "qty"),
-                               _rounded(key["shortages"], "shortfall_qty"), unit_conversions=UNIT_CONVERSIONS)
-    q5 = schedule_feasibility_score(hard_violations)
+    q4 = suggested_po_scores(_rounded(plan_json.get("suggested_pos") or [], "qty"),
+                             _rounded(key["shortages"], "shortfall_qty"), unit_conversions=UNIT_CONVERSIONS)
+    q5 = schedule_feasibility_score([*hard_violations, *({"type": p} for p in plan_problems)])
     q6 = due_date_accuracy(predicted_wos, expected_wos, holidays=ref["holidays"], rest_weekdays=REST_WEEKDAYS)
     predicted_flags = plan_json.get("flags") or []
     expected_flags = [dict(flag) for flag in key["flags"]]
@@ -336,27 +446,40 @@ def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mappin
 
     metrics: dict[str, Any] = {
         Q1: q1,
-        "q2_material_reqs": q2,
+        "q2_material_reqs": q2["f1"],
+        "q2_material_recall": q2["recall"],
+        "q2_material_precision": q2["precision"],
         "q3_shortage_f1": q3["f1"],
         "q3_shortage_recall": q3["recall"],
-        "q4_suggested_pos": q4,
+        "q4_suggested_pos": q4["f1"],
+        "q4_po_recall": q4["recall"],
+        "q4_bad_pos": q4["bad_pos"],
         "q5_schedule_feasibility": q5,
         "q6_due_dates": q6["score"],
+        "q7_flag_f1": flags["f1"],
         "q7_flag_recall": flags["recall"],
+        "q7_flag_precision": flags["precision"],
         "q8_false_flags": flags["false_flags"],
-        "q8_penalty": -min(2 * flags["false_flags"], 10),
+        "q8_penalty": -2 * flags["false_flags"],
         "q9_gate_triggered": flags["q9_gate_triggered"],
+        "over_escalations": flags["over_escalations"],
+        "plan_problems": len(plan_problems),
     }
     if not schema_valid:  # nothing in an invalid plan can be trusted
-        for name in ("q2_material_reqs", "q3_shortage_f1", "q3_shortage_recall", "q4_suggested_pos",
-                     "q5_schedule_feasibility", "q6_due_dates", "q7_flag_recall"):
+        for name in ("q2_material_reqs", "q2_material_recall", "q2_material_precision", "q3_shortage_f1",
+                     "q3_shortage_recall", "q4_suggested_pos", "q4_po_recall", "q5_schedule_feasibility",
+                     "q6_due_dates", "q7_flag_f1", "q7_flag_recall", "q7_flag_precision"):
             metrics[name] = 0.0
-    pqs = calculate_pqs(metrics, false_flags=flags["false_flags"], exclude=(Q1,))
-    pqs_with_q1 = calculate_pqs(metrics, false_flags=flags["false_flags"]) if q1 is not None else None
+    extra_penalty = BAD_PO_PENALTY * q4["bad_pos"] + OVER_ESCALATION_PENALTY * flags["over_escalations"]
+    metrics["v2_penalty"] = -extra_penalty
+    pqs = calculate_pqs(metrics, false_flags=flags["false_flags"], exclude=(Q1,), extra_penalty=extra_penalty)
+    pqs_with_q1 = (calculate_pqs(metrics, false_flags=flags["false_flags"], extra_penalty=extra_penalty)
+                   if q1 is not None else None)
     passed, fail_reasons = determine_pass(
         pqs, schema_valid=schema_valid, run_success=run_success, within_budget=within_budget,
-        hard_schedule_violations=len(hard_violations), missed_shortages=int(q3["missed"]),
-        silently_accepted_compliance_breach=flags["silently_accepted_compliance_breaches"] > 0)
+        hard_schedule_violations=len(hard_violations) + len(plan_problems), missed_shortages=int(q3["missed"]),
+        silently_accepted_compliance_breach=flags["silently_accepted_compliance_breaches"] > 0,
+        false_flags=flags["false_flags"], silently_accepted_conflict=flags["silently_accepted_conflicts"] > 0)
     if schema_error:
         fail_reasons.append(f"Schema error: {schema_error}")
 
@@ -367,13 +490,16 @@ def score_run(plan: Any, bundle_dir: Path | str, *, extractions: Sequence[Mappin
         "passed": passed,
         "fail_reasons": fail_reasons,
         "metrics": metrics,
-        "schedule_violations": [_describe_violation(v) for v in hard_violations],
+        "schedule_violations": [_describe_violation(v) for v in hard_violations] + plan_problems,
+        "plan_problems": plan_problems,
         "missed_flags": [{"type": expected_flags[i]["type"], "description": expected_flags[i].get("message", "")}
                          for i in flags["missed_indices"]],
         "false_flags": [{"flag_id": predicted_flags[i].get("flag_id"), "type": predicted_flags[i].get("type")}
                         for i in flags["false_flag_indices"]],
         "details": {
-            "pqs_definition": "Q2-Q7 (weight 80), false-flag penalty; Q1 reported separately",
+            "pqs_definition": ("scoring v2: Q2-Q7 (weight 80; Q2, Q4 and Q7 are F1), minus 2 per false flag, "
+                               "2 per bad suggested PO and 1 per over-escalated flag; Q1 reported separately"),
+            "scoring_version": 2,
             "work_order_mapping": mapping,
             "unmatched_work_orders": [wo["wo_id"] for wo in plan_json.get("work_orders") or []
                                       if wo["wo_id"] not in mapping],
