@@ -40,3 +40,6 @@ __MACOSX/
 *.tsbuildinfo
 
 results/fake_*/
+# demo video build files
+demo/build/
+demo/.recvenv/

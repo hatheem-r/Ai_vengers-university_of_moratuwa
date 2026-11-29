@@ -1,0 +1,110 @@
+[
+  {
+    "id": "01_cold_open",
+    "kind": "scene",
+    "chapter": "The Problem",
+    "text": "It's Monday morning in a garment factory. Two new customer orders have just landed. Five thousand polo shirts, due in three weeks. Before a single machine starts, someone has to answer a hard question: can we actually make this on time?"
+  },
+  {
+    "id": "02_pile",
+    "kind": "scene",
+    "chapter": "The Problem",
+    "text": "That someone is the production planner. And the answer is buried in a pile of documents. Customer purchase orders. Bills of materials. Stock reports. Supplier invoices. Machine capacity sheets. Maintenance logs. Some are PDFs, some are spreadsheets, some are scans with a handwritten note in the corner. Every one has its own layout."
+  },
+  {
+    "id": "03_stakes",
+    "kind": "scene",
+    "chapter": "The Problem",
+    "text": "Miss one fabric shortage, or book a job on a machine that's down for repair, and the order ships late. In small and mid-sized factories, all of this is still done by hand. It's slow, and it's easy to get wrong."
+  },
+  {
+    "id": "04_meet",
+    "kind": "scene",
+    "chapter": "Meet Work Order Planner",
+    "text": "So we built Work Order Planner. You give it the factory's documents, exactly as they are. It reads them, works out what materials you need and what's missing, schedules every job onto the machines, checks the plan for risks, and hands it to the planner. The planner has the final say. Nothing is released until a person approves it."
+  },
+  {
+    "id": "05_team",
+    "kind": "scene",
+    "chapter": "A Team of Agents",
+    "text": "Under the hood, it's not one A I. It's a small team. First, the Intake agent. It reads every document at the same time, and turns each one into clean, checked data. If something doesn't fit the expected format, it gets one chance to fix it."
+  },
+  {
+    "id": "06_planner",
+    "kind": "scene",
+    "chapter": "A Team of Agents",
+    "text": "Next, the Planner agent, the decision maker. It decides which order goes first, whether to split a job or rush a supplier, and explains why, in plain language."
+  },
+  {
+    "id": "07_checker",
+    "kind": "scene",
+    "chapter": "A Team of Agents",
+    "text": "Then the Checker. Like a second pair of eyes, it reviews the plan on its own. If it finds a problem, it sends the plan back to the Planner for one more try. And finally, the human planner approves it, or sends it back with notes."
+  },
+  {
+    "id": "08_trust",
+    "kind": "scene",
+    "chapter": "How It Earns Trust",
+    "text": "Here's the part we care about most. The A I reads and judges. But the maths is done by code. A material planning tool works out exactly what's needed, and what's short. A scheduling engine, built on Google's OR-Tools, fits every job onto a machine without double booking and around maintenance. And a rule checker tests the result against overtime limits and the customer's order. The numbers are exact, and every one can be traced back."
+  },
+  {
+    "id": "09_demo_intro",
+    "kind": "scene",
+    "chapter": "See It Work",
+    "text": "Let's walk through it. This is a sample run on one of our test factories, an apparel maker, recorded in the web app."
+  },
+  {
+    "id": "10_demo_new",
+    "kind": "screen",
+    "chapter": "See It Work",
+    "text": "You start by uploading your documents, or picking a sample set. Under Advanced, you can choose which system does the planning. Then, one click."
+  },
+  {
+    "id": "11_demo_running",
+    "kind": "screen",
+    "chapter": "See It Work",
+    "text": "The agents get to work. Reading, planning, checking."
+  },
+  {
+    "id": "12_demo_plan",
+    "kind": "screen",
+    "chapter": "See It Work",
+    "text": "And here's the plan. At the top, the headline. Two work orders, one at risk of being late, one material shortage. Right below, the Planner explains its reasoning. Each work order is tied to a customer order line. The machine schedule shows exactly when each job runs. Materials shows what's covered, what's short, and a suggested purchase order to close the gap. And Issues lists every risk the agents found."
+  },
+  {
+    "id": "13_demo_approve",
+    "kind": "screen",
+    "chapter": "See It Work",
+    "text": "The planner stays in charge. Request changes with a note, and the plan goes back to the agents. Or approve it, and export it."
+  },
+  {
+    "id": "14_demo_trace",
+    "kind": "screen",
+    "chapter": "See It Work",
+    "text": "And nothing is a black box. Every step, every model call and every tool call, is recorded, with its time and cost."
+  },
+  {
+    "id": "15_measure",
+    "kind": "scene",
+    "chapter": "Tested and Measured",
+    "text": "How do we know it's any good? We built a test lab. A generator creates realistic document sets for three kinds of factory, apparel, steel furniture and tea packing, from clean to really messy, each with a known correct answer. Every plan gets a quality score out of one hundred."
+  },
+  {
+    "id": "16_fair",
+    "kind": "scene",
+    "chapter": "Tested and Measured",
+    "text": "And we set up a fair fight. Our agent team, against a single A I doing everything alone. Same model. Same tools. Same budget. The only difference is teamwork. The idea we're testing is simple. When the models are smaller and cheaper, and the documents get messier, splitting the job between specialists should matter the most."
+  },
+  {
+    "id": "17_next",
+    "kind": "scene",
+    "chapter": "Tested and Measured",
+    "text": "We also started comparing different models for each agent's role, to find the best balance of accuracy and cost. That full comparison didn't fit into the competition timeline, so it's the first thing on our list next."
+  },
+  {
+    "id": "18_delivered",
+    "kind": "scene",
+    "chapter": "What We Delivered",
+    "text": "So, what did we build? A team of three A I agents, backed by exact planning tools, with a human always in control. A web app to run it, review it, and approve it. And a test lab to measure it fairly. Scattered paperwork in. A clear, checked plan out. We're team A I vengers, from the University of Moratuwa. Thanks for watching."
+  }
+]
