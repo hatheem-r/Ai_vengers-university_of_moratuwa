@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work Order Planner Scenes</title>
+<style>
+  :root {
+    --bg: #0b111b; --bg2: #111a29; --panel: #152033; --line: #26374f; --ink: #eef3fa; --muted: #9db0c8;
+    --accent: #f5a524; --blue: #4ea1ff; --green: #3fcf8e; --red: #ff6b6b; --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(1200px 700px at 15% 10%, rgba(78,161,255,.10), transparent 60%),
+                radial-gradient(900px 600px at 90% 90%, rgba(245,165,36,.08), transparent 60%); }
+  .scene { display: none; position: absolute; inset: 0; padding: 120px 140px; }
+  .scene.on { display: block; }
+  .chap { position: absolute; top: 52px; left: 140px; font-size: 24px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; display: flex; gap: 16px; align-items: center; }
+  .chap i { font-style: normal; color: var(--muted); }
+  .brand { position: absolute; top: 52px; right: 140px; font-size: 22px; color: var(--muted); }
+
+  /* reveal system */
+  .r { opacity: 0; transform: translateY(34px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .r.in { opacity: 1; transform: none; }
+  .r.pop { transform: scale(.85); }
+  .r.pop.in { transform: none; }
+  .r.left { transform: translateX(-60px); }
+  .r.left.in { transform: none; }
+
+  h1 { font-size: 104px; font-weight: 750; letter-spacing: -.025em; line-height: 1.04; }
+  h2 { font-size: 72px; font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
+  .lead { font-size: 40px; color: var(--muted); line-height: 1.4; }
+  .hl { color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 32px 36px; }
+  .card h3 { font-size: 36px; margin-bottom: 10px; }
+  .card p { font-size: 26px; color: var(--muted); line-height: 1.4; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; padding: 8px 18px;
+    border-radius: 999px; background: rgba(78,161,255,.14); color: var(--blue); }
+  .chip.amber { background: rgba(245,165,36,.15); color: var(--accent); }
+  .chip.green { background: rgba(63,207,142,.15); color: var(--green); }
+  .chip.red { background: rgba(255,107,107,.15); color: var(--red); }
+  .chip.violet { background: rgba(167,139,250,.15); color: var(--violet); }
+
+  /* 01 cold open */
+  #s01 .clock { font-size: 34px; color: var(--muted); margin: 70px 0 26px; font-family: Consolas, monospace; }
+  #s01 .orders { display: flex; gap: 30px; margin-top: 46px; }
+  #s01 .order { width: 560px; }
+  #s01 .order .big { font-size: 64px; font-weight: 700; }
+  #s01 .q { margin-top: 70px; font-size: 64px; font-weight: 700; border-left: 10px solid var(--accent); padding-left: 36px; }
+
+  /* 02 pile */
+  #s02 .docs { position: absolute; left: 140px; top: 210px; width: 1000px; height: 800px; }
+  #s02 .doc { position: absolute; width: 430px; border-radius: 8px; box-shadow: 0 30px 60px rgba(0,0,0,.55); background: #fff; }
+  #s02 .doc img { width: 100%; display: block; border-radius: 8px; }
+  #s02 .sheet { position: absolute; width: 760px; background: #fff; color: #1d2733; border-radius: 8px; font-size: 17px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.55); overflow: hidden; }
+  #s02 .sheet .bar { background: #1f7a45; color: #fff; padding: 10px 16px; font-weight: 600; font-size: 18px; }
+  #s02 .sheet table { border-collapse: collapse; width: 100%; }
+  #s02 .sheet td, #s02 .sheet th { border: 1px solid #d5dbe3; padding: 6px 9px; text-align: left; white-space: nowrap; }
+  #s02 .sheet th { background: #eef2f6; font-weight: 600; }
+  #s02 .sheet .note { color: #c0392b; font-style: italic; }
+  #s02 .side { position: absolute; right: 140px; top: 250px; width: 600px; display: flex; flex-direction: column; gap: 22px; }
+  #s02 .side .chip { font-size: 30px; padding: 12px 24px; align-self: flex-start; }
+
+  /* 03 stakes */
+  #s03 .row { display: flex; gap: 34px; margin-top: 60px; align-items: center; }
+  #s03 .warn { width: 520px; border-color: rgba(255,107,107,.5); }
+  #s03 .warn h3 { color: var(--red); }
+  #s03 .arrow { font-size: 80px; color: var(--red); }
+  #s03 .late { font-size: 60px; font-weight: 800; color: var(--red); }
+  #s03 .foot { margin-top: 90px; display: flex; gap: 28px; }
+  #s03 .foot .chip { font-size: 34px; padding: 14px 28px; }
+
+  /* pipeline (04-07) */
+  .pipe { display: flex; align-items: stretch; gap: 20px; margin-top: 70px; }
+  .pipe .card { flex: 1; transition: border-color .5s, box-shadow .5s, opacity .5s, transform .5s; position: relative; }
+  .pipe .card.dim { opacity: .35; }
+  .pipe .card.act { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245,165,36,.25), 0 30px 60px rgba(0,0,0,.4); transform: translateY(-10px); }
+  .pipe .ar { align-self: center; font-size: 54px; color: var(--accent); }
+  .pipe .card .n { font-size: 22px; color: var(--muted); margin-bottom: 12px; display: block; }
+  .agentpipe .card { padding: 36px 34px 40px; }
+  .agentpipe h3 { font-size: 40px; }
+  .agentpipe p { font-size: 26px; }
+  .detail { margin-top: 56px; display: flex; gap: 22px; flex-wrap: wrap; }
+  .detail .chip { font-size: 28px; padding: 12px 24px; }
+  .stream { display: flex; gap: 16px; margin-top: 54px; align-items: center; }
+  .stream .f { font-family: Consolas, monospace; font-size: 22px; padding: 12px 16px; border-radius: 10px; background: #1b2940; border: 1px solid var(--line); }
+  .stream .json { color: var(--green); }
+
+  /* 08 trust */
+  #s08 .split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 50px; margin-top: 60px; }
+  #s08 .ai { border-color: rgba(167,139,250,.5); }
+  #s08 .tools { display: flex; flex-direction: column; gap: 20px; }
+  #s08 .tools .card { padding: 24px 30px; display: flex; gap: 24px; align-items: center; }
+  #s08 .tools .card h3 { font-family: Consolas, monospace; font-size: 32px; margin: 0; min-width: 300px; }
+  #s08 .tools .card p { font-size: 25px; }
+  #s08 .gantt { margin-top: 26px; position: relative; height: 180px; background: #101a2a; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+  #s08 .gantt .lane { position: absolute; left: 150px; right: 20px; height: 34px; }
+  #s08 .gantt .lbl { position: absolute; left: 18px; font-family: Consolas, monospace; font-size: 20px; color: var(--muted); }
+  #s08 .gantt .bar { position: absolute; height: 34px; border-radius: 6px; width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  #s08 .gantt .down { position: absolute; height: 34px; border-radius: 6px; background: repeating-linear-gradient(45deg, rgba(255,107,107,.45) 0 10px, rgba(255,107,107,.15) 10px 20px); }
+
+  /* chapter card */
+  #chapter { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; flex-direction: column; }
+  #chapter.on { display: flex; }
+  #chapter .num { font-size: 30px; color: var(--accent); letter-spacing: .3em; font-weight: 600; margin-bottom: 26px; }
+  #chapter .t { font-size: 120px; font-weight: 750; letter-spacing: -.03em; }
+  #chapter .line { height: 6px; background: var(--accent); width: 0; margin-top: 34px; border-radius: 3px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  #chapter .line.in { width: 260px; }
+
+  /* 15/16/17 */
+  .factories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 56px; }
+  .factories .card { text-align: center; padding: 40px; }
+  .factories .ico { font-size: 90px; margin-bottom: 16px; }
+  .mess { display: flex; align-items: center; gap: 20px; margin-top: 46px; font-size: 30px; color: var(--muted); }
+  .mess .track { flex: 1; height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--green), var(--accent), var(--red)); }
+  .score { margin-top: 46px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .score .chip { font-size: 26px; }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: center; margin-top: 56px; }
+  .vs .card { text-align: center; padding: 44px; }
+  .vs .vsx { font-size: 64px; font-weight: 800; color: var(--accent); }
+  .same { display: flex; gap: 20px; justify-content: center; margin-top: 34px; }
+  .same .chip { font-size: 28px; padding: 12px 24px; }
+  .idea { margin-top: 50px; border: 2px solid var(--accent); background: rgba(245,165,36,.07); border-radius: 22px; padding: 34px 44px; }
+  .idea .k { font-size: 24px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+  .idea .v { font-size: 44px; font-weight: 650; line-height: 1.3; }
+  .grid-m { display: grid; grid-template-columns: 300px repeat(4, 1fr); gap: 14px; margin-top: 56px; font-size: 28px; }
+  .grid-m div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; text-align: center; }
+  .grid-m .h { background: transparent; border: none; color: var(--muted); font-size: 24px; }
+  .grid-m .rl { text-align: left; font-weight: 600; }
+  .grid-m .p { color: var(--accent); }
+
+  /* 18 */
+  #s18 ul { list-style: none; margin-top: 50px; }
+  #s18 li { font-size: 42px; margin-bottom: 26px; padding-left: 70px; position: relative; }
+  #s18 li::before { content: "✓"; position: absolute; left: 0; top: -2px; width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(63,207,142,.18); color: var(--green); font-size: 32px; display: grid; place-items: center; }
+  #s18 .tag { margin-top: 56px; font-size: 52px; font-weight: 700; }
+  #s18 .credits { position: absolute; left: 140px; right: 140px; bottom: 56px; border-top: 1px solid var(--line); padding-top: 24px;
+    display: flex; justify-content: space-between; font-size: 22px; color: var(--muted); line-height: 1.6; }
+
+  .label { position: absolute; right: 140px; bottom: 54px; }
+</style>
+</head>
+<body>
+
+<div id="chapter"><div class="num" id="chnum"></div><div class="t" id="chtitle"></div><div class="line" id="chline"></div></div>
+
+<!-- 01 -->
+<section class="scene" id="s01" data-id="01_cold_open">
+  <div class="chap">01 <i>·</i> The problem</div>
+  <div class="clock r" data-at="0.02">MON · 08:00 · Garment factory, Sri Lanka</div>
+  <h1 class="r" data-at="0.10">Two new orders just landed.</h1>
+  <div class="orders">
+    <div class="card order r pop" data-at="0.28"><span class="chip">Customer PO</span><div class="big" style="margin-top:18px">5,000 polo shirts</div><p>Navy and white · S to XXL</p></div>
+    <div class="card order r pop" data-at="0.40"><span class="chip amber">Due</span><div class="big" style="margin-top:18px">3 weeks</div><p>Ex-factory date, no slack</p></div>
+  </div>
+  <div class="q r left" data-at="0.66">Can we actually make this on time?</div>
+</section>
+
+<!-- 02 -->
+<section class="scene" id="s02" data-id="02_pile">
+  <div class="chap">01 <i>·</i> The problem</div>
+  <div class="docs">
+    <div class="doc r" data-at="0.20" style="left:0; top:20px; transform-origin:center; rotate:-6deg"><img src="build/docs/02_A_S4_messy_purchase_order_P00720.png"></div>
+    <div class="doc r" data-at="0.28" style="left:250px; top:0; rotate:4deg"><img src="build/docs/03_A_S4_messy_supplier_invoice_SI-26-2145.png"></div>
+    <div class="sheet r" data-at="0.40" style="left:60px; top:380px; rotate:-2deg">
+      <div class="bar">stock_on_hand_odoo.xlsx</div>
+      <table>
+        <tr><th>Product</th><th>Lot</th><th>On hand</th><th>UoM</th><th>Remarks</th></tr>
+        <tr><td>Pique knit 220 gsm, Navy</td><td>FAB-26870</td><td>48.65</td><td>kg</td><td class="note">supplier label missing</td></tr>
+        <tr><td>Pique knit 220 gsm, White</td><td>FAB-26040</td><td>100.99</td><td>kg</td><td></td></tr>
+        <tr><td>Single jersey 180 gsm, Black</td><td>FAB-26160</td><td>47.33</td><td>kg</td><td class="note">partly wet, check</td></tr>
+        <tr><td>Single jersey 180 gsm, Grey</td><td>FAB-26320</td><td>113.91</td><td>kg</td><td class="note">recount done</td></tr>
+      </table>
+    </div>
+    <div class="doc r" data-at="0.58" style="left:520px; top:60px; width:470px; rotate:7deg"><img src="build/docs/00_A_S4_messy_customer_po_KSW-26-4743.png"></div>
+  </div>
+  <div class="side">
+    <span class="chip r" data-at="0.18">Customer purchase orders</span>
+    <span class="chip r" data-at="0.24">Bills of materials</span>
+    <span class="chip r" data-at="0.30">Stock reports</span>
+    <span class="chip r" data-at="0.36">Supplier POs &amp; invoices</span>
+    <span class="chip r" data-at="0.42">Machine capacity</span>
+    <span class="chip r" data-at="0.48">Maintenance logs</span>
+    <span class="chip amber r" data-at="0.66">Scans · stamps · handwritten notes</span>
+    <span class="chip red r" data-at="0.80">Every layout different</span>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="scene" id="s03" data-id="03_stakes">
+  <div class="chap">01 <i>·</i> The problem</div>
+  <h2 class="r" data-at="0.02">One small miss is enough.</h2>
+  <div class="row">
+    <div class="card warn r pop" data-at="0.08"><h3>Fabric short</h3><p>Navy pique: 245 kg missing, nobody noticed</p></div>
+    <div class="card warn r pop" data-at="0.20"><h3>Machine down</h3><p>Sewing line 1 booked during its maintenance</p></div>
+    <div class="arrow r" data-at="0.32">→</div>
+    <div class="late r pop" data-at="0.36">Late order</div>
+  </div>
+  <div class="foot">
+    <span class="chip r" data-at="0.55">Still done by hand</span>
+    <span class="chip amber r" data-at="0.70">Slow</span>
+    <span class="chip red r" data-at="0.80">Easy to get wrong</span>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="scene" id="s04" data-id="04_meet">
+  <div class="chap">02 <i>·</i> Meet Work Order Planner</div>
+  <h1 class="r" data-at="0.0">Work Order <span class="hl">Planner</span></h1>
+  <p class="lead r" data-at="0.06" style="margin-top:20px">Your documents in, exactly as they are. A checked production plan out.</p>
+  <div class="pipe" data-steps="0.16,0.30,0.42,0.54,0.66">
+    <div class="card"><span class="n">1</span><h3>Read</h3><p>Every document, any format</p></div><div class="ar">→</div>
+    <div class="card"><span class="n">2</span><h3>Materials</h3><p>What's needed, what's short</p></div><div class="ar">→</div>
+    <div class="card"><span class="n">3</span><h3>Schedule</h3><p>Every job on a machine</p></div><div class="ar">→</div>
+    <div class="card"><span class="n">4</span><h3>Check</h3><p>Risks and rule breaks</p></div><div class="ar">→</div>
+    <div class="card"><span class="n">5</span><h3>You approve</h3><p>Nothing ships without a yes</p></div>
+  </div>
+</section>
+
+<!-- 05 06 07 share the agent pipeline -->
+<section class="scene" id="s05" data-id="05_team">
+  <div class="chap">03 <i>·</i> A team of agents</div>
+  <h2 class="r" data-at="0.0">Not one AI. A small team.</h2>
+  <div class="pipe agentpipe" data-focus="0">
+    <div class="card"><span class="chip green">Claude Haiku</span><h3 style="margin-top:18px">Intake</h3><p>Reads every document in parallel</p></div><div class="ar">→</div>
+    <div class="card"><span class="chip">Claude Sonnet</span><h3 style="margin-top:18px">Planner</h3><p>Makes the decisions</p></div><div class="ar">⇄</div>
+    <div class="card"><span class="chip green">Claude Haiku</span><h3 style="margin-top:18px">Checker</h3><p>Reviews on its own</p></div><div class="ar">→</div>
+    <div class="card"><span class="chip amber">Person</span><h3 style="margin-top:18px">Human planner</h3><p>Approves or sends back</p></div>
+  </div>
+  <div class="stream">
+    <span class="f r" data-at="0.40">customer_po.pdf</span><span class="f r" data-at="0.44">bom_techpack.xlsx</span>
+    <span class="f r" data-at="0.48">stock_on_hand.xlsx</span><span class="f r" data-at="0.52">scan.pdf</span>
+    <span class="r" data-at="0.58" style="font-size:44px;color:var(--accent)">⟹</span>
+    <span class="f json r" data-at="0.62">{ validated JSON }</span>
+    <span class="chip amber r" data-at="0.80">1 repair retry</span>
+  </div>
+</section>
+
+<section class="scene" id="s06" data-id="06_planner">
+  <div class="chap">03 <i>·</i> A team of agents</div>
+  <h2>The decision maker.</h2>
+  <div class="pipe agentpipe" data-focus="1">
+    <div class="card"><span class="chip green">Claude Haiku</span><h3 style="margin-top:18px">Intake</h3><p>Reads every document in parallel</p></div><div class="ar">→</div>
+    <div class="card"><span class="chip">Claude Sonnet</span><h3 style="margin-top:18px">Planner</h3><p>Makes the decisions</p></div><div class="ar">⇄</div>
+    <div class="card"><span class="chip green">Claude Haiku</span><h3 style="margin-top:18px">Checker</h3><p>Reviews on its own</p></div><div class="ar">→</div>
+    <div class="card"><span class="chip amber">Person</span><h3 style="margin-top:18px">Human planner</h3><p>Approves or sends back</p></div>
+  </div>
+  <div class="detail">
+    <span class="chip r" data-at="0.15">Which order goes first?</span>
+    <span class="chip r" data-at="0.35">Split the job?</span>
+    <span class="chip r" data-at="0.50">Rush the supplier?</span>
+    <span class="chip amber r" data-at="0.75">Explains why, in plain language</span>
+  </div>
+</section>
+
+<section class="scene" id="s07" data-id="07_checker">
+  <div class="chap">03 <i>·</i> A team of agents</div>
+  <h2>A second pair of eyes.</h2>
+  <div class="pipe agentpipe" data-focus="2" data-focus2="3" data-focus2-at="0.62">
+    <div class="card"><span class="chip green">Claude Haiku</span><h3 style="margin-top:18px">Intake</h3><p>Reads every document in parallel</p></div><div class="ar">→</div>
+    <div class="card"><span class="chip">Claude Sonnet</span><h3 style="margin-top:18px">Planner</h3><p>Makes the decisions</p></div><div class="ar">⇄</div>
+    <div class="card"><span class="chip green">Claude Haiku</span><h3 style="margin-top:18px">Checker</h3><p>Reviews on its own</p></div><div class="ar">→</div>
+    <div class="card"><span class="chip amber">Person</span><h3 style="margin-top:18px">Human planner</h3><p>Approves or sends back</p></div>
+  </div>
+  <div class="detail">
+    <span class="chip r" data-at="0.20">Independent review</span>
+    <span class="chip red r" data-at="0.38">Problem found → back to Planner, once</span>
+    <span class="chip amber r" data-at="0.68">Human: approve, or send back with notes</span>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="scene" id="s08" data-id="08_trust">
+  <div class="chap">04 <i>·</i> How it earns trust</div>
+  <h2 class="r" data-at="0.0">AI reads and judges. <span class="hl">Code does the maths.</span></h2>
+  <div class="split">
+    <div class="card ai r left" data-at="0.08"><span class="chip violet">AI agents</span><h3 style="margin-top:20px">Reading &amp; judgement</h3><p>Messy documents, priorities, trade-offs, explanations</p></div>
+    <div>
+      <div class="tools">
+        <div class="card r" data-at="0.22"><h3>mrp_tool</h3><p>Exactly what's needed and what's short</p></div>
+        <div class="card r" data-at="0.40"><h3>schedule_tool</h3><p>OR-Tools solver: no double booking, works around maintenance</p></div>
+        <div class="card r" data-at="0.66"><h3>rule_check</h3><p>Overtime limits, rest days, quantities vs the customer order</p></div>
+      </div>
+      <div class="gantt r" data-at="0.44" id="gantt">
+        <div class="lane" style="top:18px"><span class="lbl" style="left:-132px">CUT-01</span></div>
+        <div class="lane" style="top:72px"><span class="lbl" style="left:-132px">LINE-1</span></div>
+        <div class="lane" style="top:126px"><span class="lbl" style="left:-132px">LINE-2</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="scene" id="s09" data-id="09_demo_intro">
+  <div class="chap">05 <i>·</i> See it work</div>
+  <div style="height:100%; display:flex; flex-direction:column; justify-content:center; margin-top:-60px">
+    <h1 class="r" data-at="0.0">Let's walk through it.</h1>
+    <p class="lead r" data-at="0.25" style="margin-top:26px">Apparel test factory · web app (React + FastAPI)</p>
+    <div class="r" data-at="0.45" style="margin-top:40px"><span class="chip amber" style="font-size:30px;padding:12px 26px">Sample walkthrough · recorded on test data</span></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="scene" id="s15" data-id="15_measure">
+  <div class="chap">06 <i>·</i> Tested and measured</div>
+  <h2 class="r" data-at="0.0">We built a test lab.</h2>
+  <div class="factories">
+    <div class="card r pop" data-at="0.20"><div class="ico">👕</div><h3>Apparel</h3><p>Odoo + Excel</p></div>
+    <div class="card r pop" data-at="0.28"><div class="ico">🪑</div><h3>Steel furniture</h3><p>SAP Business One</p></div>
+    <div class="card r pop" data-at="0.36"><div class="ico">🍃</div><h3>Tea packing</h3><p>TallyPrime</p></div>
+  </div>
+  <div class="mess r" data-at="0.48"><span>clean</span><div class="track"></div><span>messy</span></div>
+  <div class="score">
+    <span class="chip green r" data-at="0.62">Known correct answer for every set</span>
+    <span class="chip amber r" data-at="0.78">Plan Quality Score · 0 to 100</span>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="scene" id="s16" data-id="16_fair">
+  <div class="chap">06 <i>·</i> Tested and measured</div>
+  <h2 class="r" data-at="0.0">A fair fight.</h2>
+  <div class="vs">
+    <div class="card r left" data-at="0.06"><div style="font-size:70px">🤝</div><h3>Agent team</h3><p>Intake · Planner · Checker</p></div>
+    <div class="vsx r pop" data-at="0.12">vs</div>
+    <div class="card r" data-at="0.14"><div style="font-size:70px">🧍</div><h3>Single agent</h3><p>Does everything alone</p></div>
+  </div>
+  <div class="same">
+    <span class="chip green r" data-at="0.22">Same model</span><span class="chip green r" data-at="0.26">Same tools</span><span class="chip green r" data-at="0.30">Same budget</span>
+  </div>
+  <div class="idea r" data-at="0.52">
+    <div class="k">The idea we're testing</div>
+    <div class="v">Smaller, cheaper models + messier documents → <span class="hl">teamwork should matter most.</span></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="scene" id="s17" data-id="17_next">
+  <div class="chap">06 <i>·</i> Tested and measured</div>
+  <h2 class="r" data-at="0.0">Which model for which role?</h2>
+  <div class="grid-m">
+    <div class="h"></div><div class="h r" data-at="0.10">Claude Haiku</div><div class="h r" data-at="0.13">Claude Sonnet</div><div class="h r" data-at="0.16">Gemini Flash</div><div class="h r" data-at="0.19">OCR + text model</div>
+    <div class="rl r" data-at="0.22">Intake</div><div class="p r" data-at="0.26">testing</div><div class="p r" data-at="0.28">testing</div><div class="p r" data-at="0.30">testing</div><div class="p r" data-at="0.32">testing</div>
+    <div class="rl r" data-at="0.34">Planner</div><div class="r" data-at="0.38">·</div><div class="r" data-at="0.40">·</div><div class="r" data-at="0.42">·</div><div class="r" data-at="0.44">·</div>
+    <div class="rl r" data-at="0.46">Checker</div><div class="r" data-at="0.50">·</div><div class="r" data-at="0.52">·</div><div class="r" data-at="0.54">·</div><div class="r" data-at="0.56">·</div>
+  </div>
+  <div class="r" data-at="0.66" style="margin-top:44px"><span class="chip amber" style="font-size:30px;padding:12px 26px">Started · full comparison is next on our list</span></div>
+</section>
+
+<!-- 18 -->
+<section class="scene" id="s18" data-id="18_delivered">
+  <div class="chap">07 <i>·</i> What we delivered</div>
+  <h2 class="r" data-at="0.0">What we built</h2>
+  <ul>
+    <li class="r" data-at="0.08">Three AI agents, backed by exact planning tools</li>
+    <li class="r" data-at="0.18">A human always in control</li>
+    <li class="r" data-at="0.26">A web app to run, review and approve plans</li>
+    <li class="r" data-at="0.34">A test lab to measure it fairly</li>
+  </ul>
+  <div class="tag r" data-at="0.46">Scattered paperwork in. <span class="hl">A clear, checked plan out.</span></div>
+  <div class="credits r" data-at="0.62">
+    <div><b style="color:var(--ink)">Team Ai vengers · University of Moratuwa</b><br>Hatheem Rafee · Shazan Shaheed · Ajey Abishek · Jiffry Jizfaaz</div>
+    <div style="text-align:right">Innodata AI Catalyst 2026 · Manufacturing track<br>Narration: AI voice (ElevenLabs) · Music: original, generated</div>
+  </div>
+</section>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = params.get("s") || "01_cold_open";
+  const dur = parseFloat(params.get("dur") || "12") * 1000;
+  const at = (f, fn) => setTimeout(fn, Math.max(0, f) * dur);
+
+  if (id === "chapter") {
+    document.getElementById("chapter").classList.add("on");
+    document.getElementById("chnum").textContent = params.get("num") || "";
+    document.getElementById("chtitle").textContent = params.get("title") || "";
+    const t = document.getElementById("chtitle"), n = document.getElementById("chnum");
+    [n, t].forEach(e => e.classList.add("r"));
+    setTimeout(() => n.classList.add("in"), 150);
+    setTimeout(() => t.classList.add("in"), 350);
+    setTimeout(() => document.getElementById("chline").classList.add("in"), 600);
+  } else {
+    const sc = document.querySelector(`.scene[data-id="${id}"]`);
+    sc.classList.add("on");
+    sc.querySelectorAll(".r").forEach(el => at(parseFloat(el.dataset.at || 0), () => el.classList.add("in")));
+
+    // step-through pipeline (scene 04)
+    const steps = sc.querySelector(".pipe[data-steps]");
+    if (steps) {
+      const cards = [...steps.querySelectorAll(".card")];
+      cards.forEach(c => c.classList.add("dim"));
+      steps.dataset.steps.split(",").map(Number).forEach((f, i) => at(f, () => {
+        cards.forEach(c => c.classList.remove("act"));
+        cards[i].classList.remove("dim"); cards[i].classList.add("act");
+      }));
+      at(0.86, () => cards.forEach(c => { c.classList.remove("dim"); c.classList.remove("act"); }));
+    }
+    // focus one agent (05-07)
+    const focus = sc.querySelector(".pipe[data-focus]");
+    if (focus) {
+      const cards = [...focus.querySelectorAll(".card")];
+      const set = i => cards.forEach((c, j) => { c.classList.toggle("act", j === i); c.classList.toggle("dim", j !== i); });
+      at(0.04, () => set(+focus.dataset.focus));
+      if (focus.dataset.focus2) at(+focus.dataset.focus2At, () => set(+focus.dataset.focus2));
+    }
+    // gantt (08)
+    if (id === "08_trust") {
+      const lanes = document.querySelectorAll("#gantt .lane");
+      const down = document.createElement("div"); down.className = "down"; down.style.left = "0"; down.style.width = "22%";
+      lanes[1].appendChild(down);
+      const bars = [[0, 0, 30, "#4ea1ff"], [0, 33, 28, "#3fcf8e"], [1, 24, 40, "#4ea1ff"], [2, 30, 36, "#3fcf8e"], [2, 70, 22, "#4ea1ff"]];
+      bars.forEach(([lane, left, w, col], k) => {
+        const b = document.createElement("div"); b.className = "bar"; b.style.left = left + "%"; b.style.background = col;
+        lanes[lane].appendChild(b);
+        at(0.50 + k * 0.03, () => b.style.width = w + "%");
+      });
+    }
+  }
+</script>
+</body>
+</html>
