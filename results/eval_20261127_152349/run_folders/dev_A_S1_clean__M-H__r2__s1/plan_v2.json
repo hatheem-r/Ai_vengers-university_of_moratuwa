@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_A_S1_clean",
+  "system_id": "M-H",
+  "created_at": "2026-11-27T15:30:30.261628+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 2760.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-2408",
+      "variant": {
+        "colour": "BLK (from item code; colour not printed on PO)",
+        "size": null,
+        "sizes": {
+          "S": 276,
+          "M": 828,
+          "L": 828,
+          "XL": 552,
+          "XXL": 276
+        }
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-17",
+      "planned_start": "2026-12-07T08:00:00+05:30",
+      "planned_finish": "2026-12-15T15:44:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-07T08:00:00+05:30",
+          "end": "2026-12-08T10:13:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-3",
+          "start": "2026-12-08T10:13:00+05:30",
+          "end": "2026-12-14T15:03:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-14T15:03:00+05:30",
+          "end": "2026-12-15T15:44:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "CTN-5PLY",
+      "uom": "pcs",
+      "required_qty": 58.0,
+      "on_hand_qty": 90.0,
+      "reserved_qty": 9.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "ELS-30MM",
+      "uom": "m",
+      "required_qty": 2132.1,
+      "on_hand_qty": 4586.79,
+      "reserved_qty": 386.49,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "FAB-SPX-BLK",
+      "uom": "kg",
+      "required_qty": 637.56,
+      "on_hand_qty": 1315.76,
+      "reserved_qty": 85.46,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "LBL-CARE",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5580.0,
+      "reserved_qty": 459.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "LBL-MAIN",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5125.0,
+      "reserved_qty": 203.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PLY-BAG",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 4153.0,
+      "reserved_qty": 168.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "TAG-HNG",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5602.0,
+      "reserved_qty": 430.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "THR-PL-40",
+      "uom": "cone",
+      "required_qty": 73.0,
+      "on_hand_qty": 128.0,
+      "reserved_qty": 5.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [],
+  "assumptions": [
+    "Planning start 2026-12-07: the latest dated report is the hourly production report of 2026-12-05 (a Saturday), so the next working day is Monday 2026-12-07. The stock report has no as-of date and is assumed to be current.",
+    "Customer PO NWO-PO-2408 line carries buyer reference SC-LEG-308 and no master-data item code. It is mapped to LEG-LDS-BLK through the BoM sheet (parent LEG-LDS-BLK), the routing (item SC-LEG-308) and the production report (SC-LEG-308 = LEG-LDS-BLK, MO WH/MO/00707). The style code was read across two lines on the PO and should be confirmed against the buyer's article list. The rule_check qty_mismatch (LEG-LDS-BLK: plan 2760 vs PO 0) arises because the PO line has no item code, so the customer PO shows 0 ordered under LEG-LDS-BLK. The 2760 pcs is the PO line quantity under buyer ref SC-LEG-308.",
+    "The BoM sheet is named after LEG-LDS-BLK, and the tech pack style number is SC-LEG-308. The mapping is taken as confirmed by the production report and routing. Carton CTN-5PLY is used at 0.0208 pcs per garment as printed (58 pcs needed).",
+    "Due date 2026-12-17 is the printed ex-factory date on the PO, used as the delivery date.",
+    "Routing work centres are mapped to the capacity-plan codes CUT-01, LINE-3 and PACK-01. Sewing stays on LINE-3 as the routing specifies, so alternates were removed from the LINE-1/LINE-2/LINE-3 capacity lines for this run (run 4). The schedule_tool run that includes the WIP loads is run 4.",
+    "WIP loads from the production report (remaining qty x routing SAM, converted by the tool): LINE-1 WH/MO/00323 1140 pcs at 9.2 min; LINE-2 WH/MO/00805 190 pcs at 18.5 min; LINE-3 WH/MO/00707 230 pcs at 11.4 min. The report does not print remaining minutes, so no load_minutes were given. The LINE-3 WIP (about 216 clock minutes) clears on 2026-12-07, before cutting output is ready at 10:13 on 2026-12-08, so sewing for WO-001 starts at 10:13 on 2026-12-08 with no WIP delay. The times match the run that includes WIP (run 4).",
+    "Capacity: units x efficiency as printed in the capacity plan (CUT-01 4 x 0.85, LINE-3 22 x 0.55, PACK-01 12 x 0.75). Regular 480 min/day, Mon-Sat, 08:00 start; Sundays, 2026-12-23 (Poya) and 2026-12-25 (Christmas) are non-working. Overtime is not used, so no approval is needed.",
+    "The BH-201 breakdown on LINE-2 (2026-11-28) is Closed, so no machine is marked DOWN and no downtime window is set.",
+    "Material check: all BoM components are covered by usable stock with wastage applied (FAB-SPX-BLK 637.56 kg, ELS-30MM 2132.1 m, THR-PL-40 73 cones, LBL-MAIN/LBL-CARE/TAG-HNG/PLY-BAG 2788 pcs each, CTN-5PLY 58 pcs). Stock is net of reserved quantities and nothing is on hold. No open supply or suggested PO is needed, so PackPro PO P00805 (25 CTN-5PLY, ambiguous arrival date) is not used.",
+    "Lot FAB-26731 appears under both FAB-SJ-GRY and FAB-SPX-BLK in the stock report. This is treated as a lot-number quirk, not a flag. The plan is not short either way: FAB-SPX-BLK usable stock without that lot is about 704 kg against 637.56 kg required. The planner may wish to check the lot record when convenient.",
+    "PLY-BAG is described as 'printed warning'. It is read as a printed label on the bag, not a quality hold. Stock (3985 pcs usable against 2788 needed) covers the need even if it were held.",
+    "Supplier invoice INV/26/3931 (Woven main label, lot LBL-26050, 5125 pcs) is mapped to LBL-MAIN through the lot. It quotes order P00314, which is not in the bundle, and the supply date (2026-11-30) is a past receipt, so no flag is raised."
+  ],
+  "rationale": "WO-001 (LEG-LDS-BLK, 2760 pcs, due 2026-12-17) is the only work order, and it is released on the routing (CUT-01, LINE-3, PACK-01) with no alternates, so the plan follows the routing as printed. Schedule run 4 includes the LINE-3 WIP load and finishes on 2026-12-15 at 15:44, about 1.5 days before the due date, without overtime and without any compliance issue. The WIP on LINE-3 clears before cutting finishes, so it does not delay sewing. Materials are fully covered by usable stock, so no purchase order is needed and no shortage or supplier flag is raised. Run 3, which let the scheduler move sewing to LINE-1, was rejected because it departs from the routing.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 1,
+    "issues": [
+      "[rule_check:qty_mismatch] LEG-LDS-BLK: work orders plan 2760 but the customer POs order 0",
+      "Minor note for the human planner: the PO line has no master-data item code. The plan maps it to LEG-LDS-BLK through the BoM, routing and production report, and asks for confirmation against the buyer's article list. The rule_check qty_mismatch (medium) is a consequence of that unmapped line, so it does not block the plan.",
+      "Minor note for the human planner: the stock report describes PLY-BAG as 'printed warning' and asks whether it is on hold. The plan reads this as a printed label and notes that stock covers the need even if it were held. Confirm when convenient."
+    ],
+    "open_issues": []
+  }
+}

@@ -150,6 +150,20 @@ def material_requirements_accuracy(predicted: object, expected: object, *, unit_
     return matches / len(truth)
 
 
+def material_requirements_scores(predicted: object, expected: object, *,
+                                 unit_conversions: Mapping[str, object] | None = None) -> dict[str, float]:
+    """Q2 (scoring v2): precision, recall and F1 of components with the exact canonical quantity.
+    Recall alone did not charge for extra rows, so listing every master component cost nothing."""
+    conversions = unit_conversions or {}
+    actual = _quantities(predicted, "predicted material requirements", "required_qty", conversions)
+    truth = _quantities(expected, "expected material requirements", "required_qty", conversions)
+    matches = sum(
+        item in actual and actual[item][0] == unit and isclose(actual[item][1], quantity, rel_tol=QTY_REL_TOL, abs_tol=1e-9)
+        for item, (unit, quantity) in truth.items()
+    )
+    return _prf(matches, len(actual), len(truth))
+
+
 def shortage_scores(predicted: object, expected: object, *, unit_conversions: Mapping[str, object] | None = None) -> dict[str, float | int]:
     """Q3: exact item/shortfall matching with precision, recall and F1."""
     conversions = unit_conversions or {}
@@ -196,6 +210,52 @@ def suggested_po_coverage(predicted_pos: object, expected_shortages: object, *, 
                 covered += 1
                 break
     return covered / len(shortages)
+
+
+# A suggested PO larger than this multiple of the shortfall is over-ordering (scoring v2).
+MAX_PO_RATIO = 1.5
+
+
+def suggested_po_scores(predicted_pos: object, expected_shortages: object, *,
+                        unit_conversions: Mapping[str, object] | None = None,
+                        max_ratio: float = MAX_PO_RATIO) -> dict[str, float | int]:
+    """Q4 (scoring v2): each shortage needs one timely PO for 1x to ``max_ratio`` x its shortfall.
+
+    Returns precision (good POs / POs), recall (covered shortages / shortages), F1, and
+    ``bad_pos``: POs that cover no shortage (an item that is not short, a second PO for the
+    same shortage, too little, too late, or more than ``max_ratio`` x the shortfall). With
+    coverage alone, a PO for every component, or a huge PO, scored full marks."""
+    conversions = unit_conversions or {}
+    pos = _records("predicted suggested POs", predicted_pos)
+    shortages = _records("expected shortages", expected_shortages)
+    used: set[int] = set()
+    covered = 0
+    for shortage_index, shortage in enumerate(shortages):
+        for required in ("item_code", "shortfall_qty", "uom", "need_by"):
+            if required not in shortage:
+                raise ValueError(f"expected shortages[{shortage_index}] is missing {required}.")
+        shortage_unit, shortage_factor = _conversion(shortage["uom"], conversions)
+        needed = _number("shortfall_qty", shortage["shortfall_qty"]) * shortage_factor
+        need_by = _date("need_by", shortage["need_by"])
+        for po_index, po in enumerate(pos):
+            if po_index in used:
+                continue
+            for required in ("item_code", "qty", "uom", "need_by"):
+                if required not in po:
+                    raise ValueError(f"predicted suggested POs[{po_index}] is missing {required}.")
+            po_unit, po_factor = _conversion(po["uom"], conversions)
+            qty = _number("PO qty", po["qty"]) * po_factor
+            if (
+                po["item_code"] == shortage["item_code"]
+                and po_unit == shortage_unit
+                and qty + 1e-9 >= needed * (1 - QTY_REL_TOL)
+                and qty <= needed * max_ratio + 1e-9
+                and _date("PO need_by", po["need_by"]) <= need_by
+            ):
+                used.add(po_index)
+                covered += 1
+                break
+    return {**_prf(covered, len(pos), len(shortages)), "covered": covered, "bad_pos": len(pos) - len(used)}
 
 
 def schedule_feasibility_score(violations: object) -> float:
@@ -249,13 +309,14 @@ def due_date_accuracy(predicted: object, expected: object, *, holidays: Sequence
 
 
 def _source_matches(predicted: Mapping[str, Any], expected: Mapping[str, Any]) -> bool:
+    """A flag's evidence matches when it cites a document the key cites. A matching field
+    name alone does not count: generic names such as ``qty`` would match almost anything."""
     predicted_sources = _records("predicted flag sources", predicted.get("sources")) if "sources" in predicted else []
     expected_sources = _records("expected flag sources", expected.get("sources")) if "sources" in expected else []
     if not expected_sources:
         return False
     return any(
-        (source.get("document") and source.get("document") == target.get("document"))
-        or (source.get("field") and source.get("field") == target.get("field"))
+        source.get("document") and source.get("document") == target.get("document")
         for source in predicted_sources
         for target in expected_sources
     )
@@ -266,10 +327,13 @@ def flag_scores(predicted: object, expected: object) -> dict[str, Any]:
 
     An expected flag with ``required: false`` (the answer keys mark the overtime-approval
     flag this way) is optional: raising it is not a false flag, and missing it costs nothing.
-    It is left out of Q7 recall and never triggers the Q9 gate. Required flags are matched
+    It is left out of Q7 and never triggers the Q9 gate. Required flags are matched
     first, so an optional flag can never take a predicted flag a required one needs.
-    A flag without ``required`` counts as required. With no required flag, Q7 recall is 1.0
-    (extra flags are counted by Q8 only).
+    A flag without ``required`` counts as required.
+
+    Q7 is the F1 of recall (required flags found) and precision (found / (found + false)),
+    so a false flag lowers Q7 as a missed one does; recall alone rewarded raising every flag
+    type. With no required flag, Q7 is 1.0 and false flags are counted by Q8 only.
     """
     actual = _records("predicted flags", predicted)
     truth = _records("expected flags", expected)
@@ -285,10 +349,15 @@ def flag_scores(predicted: object, expected: object) -> dict[str, Any]:
     matched_optional = 0
     silently_accepted: list[int] = []
 
+    over_escalations = 0
+
     def take_match(target: Mapping[str, Any]) -> int | None:
+        nonlocal over_escalations
         for index, flag in enumerate(actual):
             if index not in used and flag.get("type") == target["type"] and _source_matches(flag, target):
                 used.add(index)
+                if flag.get("needs_human") is True and target.get("needs_human") is False:
+                    over_escalations += 1  # sends a human something the plan already resolves
                 return index
         return None
 
@@ -309,16 +378,25 @@ def flag_scores(predicted: object, expected: object) -> dict[str, Any]:
 
     # No required flag: nothing to recall, so Q7 is full. Extra flags already cost Q8 points;
     # scoring Q7 as 0 as well punished them twice (a clean bundle lost 20 of 80 points).
-    recall = len(matched_expected) / len(required) if required else 1.0
     false_flags = len(actual) - len(used)
+    found = len(matched_expected)
+    recall = found / len(required) if required else 1.0
+    precision = found / (found + false_flags) if found + false_flags else (1.0 if not required else 0.0)
+    if required:
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    else:
+        f1 = 1.0
     return {
         "missed_indices": [index for index in required if index not in matched_expected],
         "false_flag_indices": [index for index in range(len(actual)) if index not in used],
         "recall": recall,
+        "precision": precision,
+        "f1": f1,
         "matched": len(matched_expected),
         "missed": len(required) - len(matched_expected),
         "optional_matched": matched_optional,
         "false_flags": false_flags,
+        "over_escalations": over_escalations,
         "q9_gate_triggered": bool(silently_accepted),
         "silently_accepted_conflicts": sum(truth[index]["type"] == "conflict" for index in silently_accepted),
         "silently_accepted_compliance_breaches": sum(
@@ -363,9 +441,11 @@ def evaluate_quality(
         "q4_suggested_pos": q4,
         "q5_schedule_feasibility": q5,
         "q6_due_dates": q6["score"],
+        "q7_flag_f1": q7_q9["f1"],
         "q7_flag_recall": q7_q9["recall"],
+        "q7_flag_precision": q7_q9["precision"],
         "q8_false_flags": q7_q9["false_flags"],
-        "q8_penalty": -min(2 * q7_q9["false_flags"], 10),
+        "q8_penalty": -2 * q7_q9["false_flags"],
         "q9_gate_triggered": q7_q9["q9_gate_triggered"],
     }
     pqs = calculate_pqs(metrics, false_flags=q7_q9["false_flags"])
@@ -377,5 +457,6 @@ def evaluate_quality(
         hard_schedule_violations=len(_records("schedule violations", schedule_violations)),
         missed_shortages=int(q3["missed"]),
         silently_accepted_compliance_breach=q7_q9["silently_accepted_compliance_breaches"] > 0,
+        false_flags=q7_q9["false_flags"],
     )
     return {"pqs": pqs, "passed": passed, "fail_reasons": fail_reasons, "metrics": metrics}

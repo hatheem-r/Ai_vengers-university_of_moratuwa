@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_B_S3_typical",
+  "system_id": "B-H",
+  "created_at": "2026-11-27T16:10:41.751576+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "CHR-OFF-01",
+      "qty": 430.0,
+      "uom": "pcs",
+      "customer_po": "MWS7490",
+      "variant": {
+        "colour": null,
+        "size": null,
+        "sizes": null
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-30",
+      "planned_start": "2026-12-07T15:51:00+05:30",
+      "planned_finish": "2026-12-26T09:31:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "LAS-01",
+          "start": "2026-12-07T15:51:00+05:30",
+          "end": "2026-12-12T10:20:00+05:30",
+          "qty": 430.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-12T10:20:00+05:30",
+          "end": "2026-12-16T13:42:00+05:30",
+          "qty": 430.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-16T13:42:00+05:30",
+          "end": "2026-12-19T14:35:00+05:30",
+          "qty": 430.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 40,
+          "operation": "Assembly",
+          "machine_id": "ASM-01",
+          "start": "2026-12-19T14:35:00+05:30",
+          "end": "2026-12-24T08:50:00+05:30",
+          "qty": 430.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 50,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2026-12-24T08:50:00+05:30",
+          "end": "2026-12-26T09:31:00+05:30",
+          "qty": 430.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "CST-50",
+      "uom": "pcs",
+      "required_qty": 2172.0,
+      "on_hand_qty": 1637.0,
+      "reserved_qty": 118.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 653.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "CTN-CHR",
+      "uom": "pcs",
+      "required_qty": 430.0,
+      "on_hand_qty": 773.0,
+      "reserved_qty": 22.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "FAB-UPH-BLK",
+      "uom": "m",
+      "required_qty": 406.35,
+      "on_hand_qty": 655.85,
+      "reserved_qty": 66.52,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "FOAM-40",
+      "uom": "pcs",
+      "required_qty": 435.0,
+      "on_hand_qty": 745.0,
+      "reserved_qty": 44.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "GAS-LFT",
+      "uom": "pcs",
+      "required_qty": 430.0,
+      "on_hand_qty": 715.0,
+      "reserved_qty": 28.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PLY-SEAT",
+      "uom": "pcs",
+      "required_qty": 435.0,
+      "on_hand_qty": 844.0,
+      "reserved_qty": 49.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PWD-BLK",
+      "uom": "kg",
+      "required_qty": 116.1,
+      "on_hand_qty": 224.03,
+      "reserved_qty": 12.89,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "SCR-M6-20",
+      "uom": "pcs",
+      "required_qty": 5264.0,
+      "on_hand_qty": 8040.0,
+      "reserved_qty": 932.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-SHT-2",
+      "uom": "kg",
+      "required_qty": 501.38,
+      "on_hand_qty": 1023.62,
+      "reserved_qty": 91.22,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "STL-TUB-25",
+      "uom": "m",
+      "required_qty": 1431.04,
+      "on_hand_qty": 3148.88,
+      "reserved_qty": 205.31,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [
+    {
+      "item_code": "CST-50",
+      "uom": "pcs",
+      "shortfall_qty": 653.0,
+      "need_by": "2026-12-07",
+      "affected_work_orders": [
+        "WO-001"
+      ],
+      "cause": "insufficient_stock"
+    }
+  ],
+  "suggested_pos": [
+    {
+      "item_code": "CST-50",
+      "qty": 653.0,
+      "uom": "pcs",
+      "supplier_id": null,
+      "need_by": "2026-12-07",
+      "expedite": true,
+      "reason": "Covers the 653 pcs shortfall for WO-001."
+    }
+  ],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "shortage",
+      "severity": "high",
+      "message": "Castor 50 mm (CST-50) is short by 653 pcs for WO-001 (need 2172 incl. 1% wastage vs 1519 available); no open supplier PO covers it, so raise a PO now; castors are consumed at assembly (~19 Dec), so the supplier lead time must fit that date.",
+      "sources": [
+        {
+          "document": "inventory_status_report.xlsx",
+          "field": "Available",
+          "value": 1519,
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "bom_sapb1_export.xlsx",
+          "field": "Quantity per",
+          "value": 5,
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_MWS7490.pdf",
+          "field": "Qty",
+          "value": 430,
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Customer PO item ART-2007 (Office chair, steel frame, fabric seat) mapped to master item CHR-OFF-01 by description and BoM product match.",
+    "Stock report SCR-M6-20 converted from Box (100) to pcs (80.4 box = 8040 pcs; committed 9.32 box = 932 pcs).",
+    "Planning start 07/12/2026: the first working day after the production report date 05/12/2026.",
+    "WIP PRD-704 (100 pcs remaining on LAS-01, 471 remaining minutes as printed) loaded on LAS-01 before WO-001.",
+    "Holidays 23/12/2026 (Poya) and 25/12/2026 (Christmas) are non-working; Sundays off. Overtime not used, so the plan stays within regular hours.",
+    "Open PO 839 (PLY-SEAT, 140 pcs, Comfort Foam) due 07/12/2026 is not needed to cover the plan because on-hand stock covers it; the invoice INV-26-3374 (gas lift, 715 pcs) matches stock already received and quotes order 374, not in the bundle, so no flag.",
+    "Maintenance: PWC-01 breakdown of 27/11/2026 is Closed, so no downtime is applied.",
+    "Sub-assembly stock (SA-CHR-FRM, SA-CHR-SEAT) assumed zero, so they are made in-house via the chair BoM."
+  ],
+  "rationale": "One work order (WO-001, 430 chairs, due 30/12/2026) is planned from the single Metro PO line. The schedule run finishes on 26/12/2026, before the due date, with no overtime and no conflicts; the earlier start on 07/12 at 15:51 is caused by the WIP order PRD-704 already on the laser cutter. Material is sufficient for all components except the castors (CST-50), which are short 653 pcs with no open supplier PO, so that shortage needs human action. Overtime was not allowed in this run because the plan already meets the due date.",
+  "checker": null
+}

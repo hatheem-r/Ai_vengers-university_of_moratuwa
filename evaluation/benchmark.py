@@ -15,7 +15,7 @@ folders (trace, plans, meta, score.json) go to ``results/<eval_id>/run_folders/`
 per planned run to ``results/<eval_id>/runs/``, and the report (summary.json, runs.csv,
 charts) to ``results/<eval_id>/``, where the API's Evaluation page reads it.
 
-Bundle sets: ``test`` = the 18 test bundles, ``dev`` = the 3 dev_ bundles, ``scale`` = the
+Bundle sets: ``test`` = the 18 test bundles, ``dev`` = the 10 dev_ bundles, ``scale`` = the
 1/3/5-order bundles (reported in the scalability section), or bundle names. ``--human DIR``
 scores the human baseline workbooks in DIR (evaluation/human/human_plan_template.xlsx).
 
@@ -54,13 +54,21 @@ log = logging.getLogger("evaluation.benchmark")
 LIMITATIONS = [
     "All bundles are synthetic, generated in 3 ERP styles (Odoo, SAP Business One, Tally); "
     "results show performance on this data, not on real factory documents.",
-    "pqs is Q2-Q7 with the false-flag penalty (weight 80), the same for every system. Q1 "
+    "pqs (scoring v2) is Q2-Q7 (weight 80) minus 2 points per false flag, 2 per suggested PO that "
+    "covers no shortage or orders more than 1.5x the shortfall, and 1 per flag sent to a human that "
+    "the key's plan resolves; the same for every system. Q2, Q4 and Q7 are F1 scores (extra rows, "
+    "POs and flags cost), a run with more than 3 false flags or a missed planted conflict does not "
+    "pass, so raising extra flags never pays. A flag's evidence counts only when it cites a document the key cites. Q1 "
     "(extraction F1) is reported separately for the multi-agent systems only, because the "
     "single-agent baseline produces no separate extraction; pqs_with_q1 is the full 95-weight score.",
     "A failed run counts as pqs 0 and does not pass.",
     "The first plan is approved automatically; human review time is not part of latency.",
     "Schedule feasibility checks work-centre overlaps, downtime and material readiness. Material "
-    "readiness dates come from the reference solver. Shift hours and rest days are not re-checked.",
+    "readiness dates come from the reference solver. A plan validator built from the hidden truth "
+    "also fails a plan that does not plan each customer PO in full, skips a routing step, gives an "
+    "operation less than 90% of its standard time inside the 08:00-19:00 window on working days, "
+    "or claims a finish or lateness its operations do not show. Within an operation, shift hours "
+    "and overtime limits are not re-checked.",
     "A work order that finishes earlier than the answer key and on time is not penalised (the key "
     "comes from a simple greedy solver).",
     "Model output is not deterministic; systems with 3 repeats are averaged per bundle.",
@@ -214,7 +222,9 @@ def human_rows(folder: Path) -> list[dict[str, Any]]:
 METRIC_NAMES = {  # plan_scoring names -> the short names in API.md 4.9 and the UI
     "q1_extraction_f1": "q1", "q2_material_reqs": "q2", "q3_shortage_f1": "q3",
     "q3_shortage_recall": "q3_recall", "q4_suggested_pos": "q4", "q5_schedule_feasibility": "q5",
-    "q6_due_dates": "q6", "q7_flag_recall": "q7", "q8_false_flags": "false_flags",
+    "q6_due_dates": "q6", "q7_flag_f1": "q7", "q7_flag_recall": "q7_recall", "q7_flag_precision": "q7_precision",
+    "q8_false_flags": "false_flags", "q4_bad_pos": "bad_pos", "over_escalations": "over_escalations",
+    "plan_problems": "plan_problems",
 }
 LABELS = {"B": "Single agent", "M-S": "Multi-agent (all Sonnet)", "M-mix": "Multi-agent (mixed models)",
           "B-H": "Single agent (Haiku)", "M-H": "Multi-agent (all Haiku)"}

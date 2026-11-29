@@ -506,7 +506,11 @@
           "weeks": 2,
           "weekly_total_hours": 80,
           "proposed_by": "Production Manager"
-        }
+        },
+        "holidays": [
+          "2026-12-23",
+          "2026-12-25"
+        ]
       },
       "lines": [
         {

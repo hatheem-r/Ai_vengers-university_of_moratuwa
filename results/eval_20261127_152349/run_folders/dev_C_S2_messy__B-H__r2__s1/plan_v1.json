@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_C_S2_messy",
+  "system_id": "B-H",
+  "created_at": "2026-11-27T16:51:39.945659+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SKU2065",
+      "qty": 36000.0,
+      "uom": "pcs",
+      "customer_po": "LSM/PO/2871",
+      "variant": null,
+      "bom_version": "G-2026",
+      "priority": 1,
+      "due_date": "2026-12-19",
+      "planned_start": "2026-12-14T08:00:00+05:30",
+      "planned_finish": "2026-12-18T11:19:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 1,
+          "operation": "Blending",
+          "machine_id": "BLD-01",
+          "start": "2026-12-14T08:00:00+05:30",
+          "end": "2026-12-14T15:49:00+05:30",
+          "qty": 36000.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 2,
+          "operation": "Filling and sealing",
+          "machine_id": "FIL-01",
+          "start": "2026-12-14T15:49:00+05:30",
+          "end": "2026-12-17T15:19:00+05:30",
+          "qty": 36000.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 3,
+          "operation": "Carton packing",
+          "machine_id": "PKG-01",
+          "start": "2026-12-17T15:19:00+05:30",
+          "end": "2026-12-18T11:19:00+05:30",
+          "qty": 36000.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-002",
+      "item_code": "SKU2065",
+      "qty": 43200.0,
+      "uom": "pcs",
+      "customer_po": "PRT8669",
+      "variant": null,
+      "bom_version": "G-2026",
+      "priority": 2,
+      "due_date": "2026-12-22",
+      "planned_start": "2026-12-14T15:49:00+05:30",
+      "planned_finish": "2026-12-22T08:01:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 1,
+          "operation": "Blending",
+          "machine_id": "BLD-01",
+          "start": "2026-12-14T15:49:00+05:30",
+          "end": "2026-12-16T09:02:00+05:30",
+          "qty": 43200.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 2,
+          "operation": "Filling and sealing",
+          "machine_id": "FIL-02",
+          "start": "2026-12-16T09:02:00+05:30",
+          "end": "2026-12-21T11:16:00+05:30",
+          "qty": 43200.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 3,
+          "operation": "Carton packing",
+          "machine_id": "PKG-01",
+          "start": "2026-12-21T11:16:00+05:30",
+          "end": "2026-12-22T08:01:00+05:30",
+          "qty": 43200.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "Bulk green tea",
+      "uom": "kg",
+      "required_qty": 8078.4,
+      "on_hand_qty": 10098.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "Inner foil laminate, 100 g pouch",
+      "uom": "m",
+      "required_qty": 13052.16,
+      "on_hand_qty": 16315.2,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "Printed box green tea 100 g",
+      "uom": "pcs",
+      "required_qty": 79992.0,
+      "on_hand_qty": 99990.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "Shipper carton, 48 units",
+      "uom": "pcs",
+      "required_qty": 1650.0,
+      "on_hand_qty": 2062.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "missing_field",
+      "severity": "medium",
+      "message": "Black-tea WIP on FIL-01 (batch B261212-2, order MJ/521, 82,650 pcs pending, remark 'film joint') is not loaded in the schedule because the bundle has no standard minutes for black tea; confirm its remaining time on FIL-01 before release.",
+      "sources": [
+        {
+          "document": "daily_packing_log_2026-12-12.jpg",
+          "field": "Pending",
+          "value": 82650,
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Item SKU2065 = Ceylon green tea 100 g carton (printed on both customer POs); BoM G-2026 and process sheet name the same product.",
+    "Due dates are the shipment dates printed on the POs (LSM 2026-12-19; PRT8669 22/12/2026 read as dd/mm/yyyy).",
+    "BoM quantities are taken as printed per 1000 pcs including process loss (wastage 0%).",
+    "Bulk green tea stock = BLK-26220 7,195.93 kg + BLK-26101 2,902.07 kg; the quality-hold lot RT-5127 is excluded.",
+    "Open PO PO/808/26-27 (2,500 m foil, ETA 15-Dec-26) is not needed; foil stock covers the demand.",
+    "Standard minutes per unit = 1 / rated units per minute from the process sheet (blending 0.01, filling 0.03, carton packing 0.02); setups 45/60/15 min.",
+    "Filling on FIL-02 with FIL-01 as alternate, per capacity plan; the scheduler placed WO-001 filling on FIL-01.",
+    "Green-tea WIP on FIL-02 (order MJ/396, 12,240 pcs pending) loaded from the packing log at 0.03 min/unit.",
+    "Planning starts Mon 14-Dec-2026 (latest report 12-Dec-2026 is a Saturday; 13-Dec is Sunday). Holidays 23-Dec (Poya) and 25-Dec excluded.",
+    "Maintenance log BLD-01 breakdown of 03/12/2026 is Closed, so no downtime is applied.",
+    "No overtime used; both work orders finish by their due dates on regular time.",
+    "Finished-goods best-before (18 months at shipment) and batch/best-before marking on shipper cartons are packing requirements not checked by this plan."
+  ],
+  "rationale": "Both PO lines are for the same SKU2065 and are planned as separate work orders in due-date order: WO-001 (LSM rush, 36,000 pcs, due 19 Dec) and WO-002 (PRT8669, 43,200 pcs, due 22 Dec). Material is fully covered by stock (bulk green tea, foil, printed boxes, 48-unit shippers), so no purchase orders are needed and materials are ready 14 Dec. The finite schedule from run 2 finishes WO-001 on 18 Dec and WO-002 on 22 Dec on regular time, with filling as the bottleneck; FIL-01 takes WO-001 and FIL-02 takes WO-002 using the alternate line. The main risk is the unloaded black-tea WIP on FIL-01, which could delay WO-001 if it is substantial.",
+  "checker": null
+}

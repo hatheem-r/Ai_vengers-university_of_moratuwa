@@ -1,0 +1,71 @@
+{
+  "run_id": "dev_C_S5_messy__M-mix__r1__s0",
+  "plan_version": 2,
+  "system_id": "M-mix",
+  "checker_verdict": "pass",
+  "bundle_id": "dev_C_S5_messy",
+  "pqs": 96.0,
+  "pqs_with_q1": 89.89665726459822,
+  "passed": true,
+  "fail_reasons": [],
+  "metrics": {
+    "q1_extraction_f1": 0.6134549600912201,
+    "q2_material_reqs": 1.0,
+    "q3_shortage_f1": 1.0,
+    "q3_shortage_recall": 1.0,
+    "q4_suggested_pos": 1.0,
+    "q5_schedule_feasibility": 1.0,
+    "q6_due_dates": 1.0,
+    "q7_flag_recall": 1.0,
+    "q8_false_flags": 2,
+    "q8_penalty": -4,
+    "q9_gate_triggered": false
+  },
+  "schedule_violations": [],
+  "missed_flags": [],
+  "false_flags": [
+    {
+      "flag_id": "F4",
+      "type": "needs_approval"
+    },
+    {
+      "flag_id": "F5",
+      "type": "missing_field"
+    }
+  ],
+  "details": {
+    "pqs_definition": "Q2-Q7 (weight 80), false-flag penalty; Q1 reported separately",
+    "work_order_mapping": {
+      "WO-001": "WO-001",
+      "WO-002": "WO-002"
+    },
+    "unmatched_work_orders": [],
+    "better_than_key": [
+      "WO-002"
+    ],
+    "q3": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": 0
+    },
+    "q6": {
+      "finish_accuracy": 1.0,
+      "late_f1": 1.0,
+      "score": 1.0
+    },
+    "flags": {
+      "recall": 1.0,
+      "matched": 2,
+      "missed": 0,
+      "optional_matched": 1,
+      "false_flags": 2,
+      "q9_gate_triggered": false,
+      "silently_accepted_conflicts": 0,
+      "silently_accepted_compliance_breaches": 0
+    },
+    "schema_valid": true,
+    "run_success": true,
+    "within_budget": true
+  }
+}

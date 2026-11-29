@@ -158,8 +158,8 @@ def _perfect_quality_inputs():
         "schedule_violations": [],
         "predicted_work_orders": [{"wo_id": "WO-1", "planned_finish": "2026-11-25", "is_late": False}],
         "expected_work_orders": [{"wo_id": "WO-1", "planned_finish": "2026-11-25", "is_late": False}],
-        "predicted_flags": [{"type": "shortage", "needs_human": False, "sources": [{"field": "on_hand"}]}],
-        "expected_flags": [{"type": "shortage", "sources": [{"field": "on_hand"}]}],
+        "predicted_flags": [{"type": "shortage", "needs_human": False, "sources": [{"document": "stock.xlsx", "field": "on_hand"}]}],
+        "expected_flags": [{"type": "shortage", "sources": [{"document": "stock.xlsx", "field": "on_hand"}]}],
         "schema_valid": True,
         "run_success": True,
         "within_budget": True,
@@ -202,3 +202,50 @@ def test_silent_compliance_breach_forces_failure():
 def test_no_required_flags_gives_full_recall_and_extra_flags_cost_only_q8():
     scores = flag_scores([{"type": "shortage", "sources": [{"document": "x"}]}], [])
     assert scores["recall"] == 1.0 and scores["false_flags"] == 1
+
+
+def test_flag_q7_is_f1_of_recall_and_precision():
+    expected = [{"type": "shortage", "sources": [{"document": "stock.xlsx"}]},
+                {"type": "machine_down", "sources": [{"document": "maintenance.xlsx"}]}]
+    raised = [{"type": "shortage", "sources": [{"document": "stock.xlsx"}]},
+              {"type": "conflict", "sources": [{"document": "po.pdf"}]},
+              {"type": "conflict", "sources": [{"document": "po2.pdf"}]}]
+    s = flag_scores(raised, expected)
+    assert (s["recall"], s["precision"], s["false_flags"]) == (0.5, pytest.approx(1 / 3), 2)
+    assert s["f1"] == pytest.approx(0.4)
+
+
+def test_a_matching_field_name_alone_is_not_evidence():
+    expected = [{"type": "shortage", "sources": [{"document": "stock.xlsx", "field": "qty"}]}]
+    s = flag_scores([{"type": "shortage", "sources": [{"document": "other.pdf", "field": "qty"}]}], expected)
+    assert s["matched"] == 0 and s["false_flags"] == 1 and s["f1"] == 0.0
+
+
+# --- scoring v2 -------------------------------------------------------------------------------
+
+def test_q2_v2_charges_extra_material_rows():
+    from evaluation.metrics import material_requirements_scores
+    truth = [{"item_code": "A", "required_qty": 10, "uom": "kg"}]
+    exact = material_requirements_scores(truth, truth)
+    padded = material_requirements_scores(truth + [{"item_code": "B", "required_qty": 1, "uom": "kg"}], truth)
+    assert exact["f1"] == 1.0 and padded["recall"] == 1.0 and padded["precision"] == 0.5
+
+
+def test_q4_v2_over_ordering_and_extra_pos_are_bad():
+    from evaluation.metrics import suggested_po_scores
+    short = [{"item_code": "A", "shortfall_qty": 100, "uom": "pcs", "need_by": "2026-12-20"}]
+    po = {"item_code": "A", "uom": "pcs", "need_by": "2026-12-18"}
+    assert suggested_po_scores([dict(po, qty=120)], short)["f1"] == 1.0
+    huge = suggested_po_scores([dict(po, qty=1000)], short)
+    assert huge["recall"] == 0.0 and huge["bad_pos"] == 1
+    extra = suggested_po_scores([dict(po, qty=100), dict(po, item_code="B", qty=5)], short)
+    assert extra["recall"] == 1.0 and extra["precision"] == 0.5 and extra["bad_pos"] == 1
+
+
+def test_over_escalation_is_counted_on_matched_flags_only():
+    from evaluation.metrics import flag_scores
+    src = [{"document": "stock.xlsx", "field": "on_hand"}]
+    truth = [{"type": "shortage", "sources": src, "needs_human": False}]
+    escalated = flag_scores([{"type": "shortage", "sources": src, "needs_human": True}], truth)
+    assert escalated["over_escalations"] == 1 and escalated["f1"] == 1.0
+    assert flag_scores([{"type": "shortage", "sources": src, "needs_human": False}], truth)["over_escalations"] == 0

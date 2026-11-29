@@ -1,0 +1,76 @@
+{
+  "run_id": "dev_C_S5_messy__B__r1__s0",
+  "plan_version": 1,
+  "system_id": "B",
+  "bundle_id": "dev_C_S5_messy",
+  "pqs": 33.20238095238095,
+  "pqs_with_q1": null,
+  "passed": false,
+  "fail_reasons": [
+    "PQS is below 80.",
+    "Missed shortages detected."
+  ],
+  "metrics": {
+    "q1_extraction_f1": null,
+    "q2_material_reqs": 0.14285714285714285,
+    "q3_shortage_f1": 0.0,
+    "q3_shortage_recall": 0.0,
+    "q4_suggested_pos": 0.0,
+    "q5_schedule_feasibility": 1.0,
+    "q6_due_dates": 0.0,
+    "q7_flag_recall": 0.6666666666666666,
+    "q8_false_flags": 2,
+    "q8_penalty": -4,
+    "q9_gate_triggered": false
+  },
+  "schedule_violations": [],
+  "missed_flags": [
+    {
+      "type": "due_date_risk",
+      "description": "WO-002 (LSM/PO/8155) finishes 2026-12-19, 4 working day(s) after the due date 2026-12-15."
+    }
+  ],
+  "false_flags": [
+    {
+      "flag_id": "F2",
+      "type": "shortage"
+    },
+    {
+      "flag_id": "F4",
+      "type": "capacity_overload"
+    }
+  ],
+  "details": {
+    "pqs_definition": "Q2-Q7 (weight 80), false-flag penalty; Q1 reported separately",
+    "work_order_mapping": {},
+    "unmatched_work_orders": [
+      "WO-001",
+      "WO-002"
+    ],
+    "better_than_key": [],
+    "q3": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "missed": 1
+    },
+    "q6": {
+      "finish_accuracy": 0.0,
+      "late_f1": 0.0,
+      "score": 0.0
+    },
+    "flags": {
+      "recall": 0.6666666666666666,
+      "matched": 2,
+      "missed": 1,
+      "optional_matched": 0,
+      "false_flags": 2,
+      "q9_gate_triggered": false,
+      "silently_accepted_conflicts": 0,
+      "silently_accepted_compliance_breaches": 0
+    },
+    "schema_valid": true,
+    "run_success": true,
+    "within_budget": true
+  }
+}

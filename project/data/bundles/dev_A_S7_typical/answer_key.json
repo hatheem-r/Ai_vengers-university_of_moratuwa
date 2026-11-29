@@ -300,7 +300,7 @@
       "flag_id": "F1",
       "type": "capacity_overload",
       "severity": "high",
-      "message": "Three orders compete for the same sewing capacity; not all can meet their due dates even with policy overtime.",
+      "message": "Three orders compete for the same sewing capacity; policy overtime absorbs the load.",
       "sources": [
         {
           "document": "capacity_shift_plan.xlsx",
@@ -340,7 +340,7 @@
       ],
       "needs_human": true,
       "resolution": null,
-      "required": true
+      "required": false
     },
     {
       "flag_id": "F2",

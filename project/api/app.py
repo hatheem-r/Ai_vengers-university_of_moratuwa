@@ -15,6 +15,20 @@ from .routes import router
 from .store import LiveStore
 
 
+def _load_env_file() -> None:
+    """Load the repo's .env (ANTHROPIC_API_KEY) like the benchmark CLI does; real env vars win."""
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    from pathlib import Path
+
+    load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
+
+
+_load_env_file()
+
+
 def _env_mock_enabled() -> bool:
     return os.getenv("MOCK", "0").strip().lower() in ("1", "true", "yes", "on")
 

@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "B_S2_clean",
+  "system_id": "B-H",
+  "created_at": "2026-11-29T17:41:48.946688+05:30",
+  "planning_start": "2026-11-30",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SHF-RCK-05",
+      "qty": 160.0,
+      "uom": "pcs",
+      "customer_po": "MWS5934",
+      "variant": null,
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-08",
+      "planned_start": "2026-11-30T13:06:00+05:30",
+      "planned_finish": "2026-12-05T15:04:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "LAS-01",
+          "start": "2026-11-30T13:06:00+05:30",
+          "end": "2026-12-02T14:15:00+05:30",
+          "qty": 160.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-02T14:15:00+05:30",
+          "end": "2026-12-03T12:18:00+05:30",
+          "qty": 160.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-03T12:18:00+05:30",
+          "end": "2026-12-05T10:38:00+05:30",
+          "qty": 160.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 40,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2026-12-05T10:38:00+05:30",
+          "end": "2026-12-05T15:04:00+05:30",
+          "qty": 160.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-002",
+      "item_code": "SHF-RCK-05",
+      "qty": 270.0,
+      "uom": "pcs",
+      "customer_po": "AOI/PO/2026/4330",
+      "variant": null,
+      "bom_version": null,
+      "priority": 2,
+      "due_date": "2026-12-12",
+      "planned_start": "2026-12-02T14:15:00+05:30",
+      "planned_finish": "2026-12-12T10:06:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "LAS-01",
+          "start": "2026-12-02T14:15:00+05:30",
+          "end": "2026-12-07T09:25:00+05:30",
+          "qty": 270.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-07T09:25:00+05:30",
+          "end": "2026-12-08T11:17:00+05:30",
+          "qty": 270.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-08T11:17:00+05:30",
+          "end": "2026-12-11T10:47:00+05:30",
+          "qty": 270.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 40,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2026-12-11T10:47:00+05:30",
+          "end": "2026-12-12T10:06:00+05:30",
+          "qty": 270.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "BLT-M8-16",
+      "uom": "pcs",
+      "required_qty": 8772.0,
+      "on_hand_qty": 11592.0,
+      "reserved_qty": 627.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "CTN-SHF",
+      "uom": "pcs",
+      "required_qty": 430.0,
+      "on_hand_qty": 592.0,
+      "reserved_qty": 53.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "PWD-GRY",
+      "uom": "kg",
+      "required_qty": 571.22,
+      "on_hand_qty": 733.75,
+      "reserved_qty": 19.74,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "STL-ANG-40",
+      "uom": "m",
+      "required_qty": 3188.88,
+      "on_hand_qty": 4322.69,
+      "reserved_qty": 336.59,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "STL-SHT-1",
+      "uom": "kg",
+      "required_qty": 7675.5,
+      "on_hand_qty": 9471.96,
+      "reserved_qty": 342.36,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "Laser cutting LAS-01 needs up to 2 h/day overtime (Mon-Sat, 2 Dec to 7 Dec) to finish WO-001 by 8 Dec and WO-002 by 12 Dec; without it WO-002 is 1 working day late. The overtime is within policy HR-07 (2 h/day, 12 h/week, 60 h/week), but workers' overtime is voluntary and a planner must approve it.",
+      "sources": [
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "OT allowed (h/day)",
+          "value": 2,
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "3. Overtime limits",
+          "value": "2 h/day, 12 h/week",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_MWS5934.pdf",
+          "field": "Delivery date",
+          "value": "08/12/2026",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_AOI-PO-2026-4330.pdf",
+          "field": "Delivery date",
+          "value": "12/12/2026",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start 2026-11-30: the production report is dated 2026-11-28 (from its file name; the sheet has no date), and 29 Nov is a Sunday.",
+    "Customer item ART-2018 mapped to master item SHF-RCK-05 by matching description 'Rack shelving unit, 5 tier, 1800 mm' in the BoM and routing.",
+    "Stock report has no as-of date; used as printed (In Stock less Committed as reserved, no hold status shown).",
+    "Sub-assemblies SA-UPR-1800 and SA-SHF-900 have no stock and no routing; they are made within the SHF-RCK-05 operations. BoM scrap % used as wastage.",
+    "PWD-GRY supplier PO 681 (120 kg, ETA 30 Nov) is not needed by the plan: stock covers the 571 kg requirement, so it is not netted.",
+    "Supplier invoice INV-26-8459 (CR sheet 1.0 mm, lot STL-26541, 3788.78 kg, supplied 26 Nov) is a past receipt quoting order 380, not in the bundle; not used as an open supply.",
+    "Production report WIP (PRD-366 on LAS-01: 306 min; PRD-857 on PRS-01: 2854 min) loaded before the new jobs as printed remaining minutes.",
+    "Calendar: Sundays off, Poya day 23 Dec 2026 and Christmas 25 Dec 2026 are non-working.",
+    "Overtime used only on LAS-01 (schedule run 2); at most 2 h/day, so at most 12 h per 6-day week and 60 h total, within policy."
+  ],
+  "rationale": "Two customer POs are both for SHF-RCK-05 (ART-2018): MWS5934 160 pcs due 8 Dec (WO-001, priority 1) and AOI/PO/2026/4330 270 pcs due 12 Dec (WO-002). Material is fully covered from stock (no shortages; PO 681 not needed). The laser cutter LAS-01 is the bottleneck, and with regular time only WO-002 finishes 14 Dec, one working day late. Running schedule run 2 with up to 2 h/day overtime on LAS-01 finishes WO-001 on 5 Dec and WO-002 on 12 Dec, both on time, and stays within the HR-07 limits. The overtime is flagged for approval.",
+  "checker": null
+}

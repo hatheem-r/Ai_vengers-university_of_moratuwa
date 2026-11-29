@@ -1,0 +1,7 @@
+bundle_id,cost_usd,dataset,error_code,latency_s,llm_calls,mess_level,n_orders,passed,pqs,pqs_with_q1,repeat,run_id,scenario,success,system_id,tokens,false_flags,q1,q2,q3,q3_recall,q4,q5,q6,q7
+dev_A_S1_clean,0.17694,development,,53.201,7,clean,1,False,66.75,,1,dev_A_S1_clean__B__r1__s0,S1,True,B,181086,1,,1.0,1.0,1.0,1.0,1.0,0.5,0.0
+dev_A_S1_clean,0.631741,development,,186.43,24,clean,1,False,52.5,53.86825960607039,1,dev_A_S1_clean__M-S__r1__s0,S1,True,M-S,309711,6,0.7116564417177913,1.0,1.0,1.0,1.0,1.0,0.0,0.0
+dev_B_S3_typical,0.109369,development,,40.861,5,typical,1,False,87.0625,,1,dev_B_S3_typical__B__r1__s0,S3,True,B,116101,1,,1.0,1.0,1.0,1.0,0.75,0.5,1.0
+dev_B_S3_typical,0.267667,development,,64.1,16,typical,1,False,83.0625,82.04056319141803,1,dev_B_S3_typical__M-S__r1__s0,S3,True,M-S,109659,3,0.8259023354564756,1.0,1.0,1.0,1.0,0.75,0.5,1.0
+dev_C_S5_messy,0.14964,development,,55.997,6,messy,2,False,33.20238095238095,,1,dev_C_S5_messy__B__r1__s0,S5,True,B,161717,2,,0.14285714285714285,0.0,0.0,0.0,1.0,0.0,0.6666666666666666
+dev_C_S5_messy,0.455746,development,,127.07,22,messy,2,False,25.416666666666664,29.31738437001595,1,dev_C_S5_messy__M-S__r1__s0,S5,True,M-S,215496,7,0.6012121212121212,0.0,0.0,0.0,0.0,1.0,0.0,0.6666666666666666

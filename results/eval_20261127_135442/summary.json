@@ -1,0 +1,272 @@
+{
+  "by_mess_level": [
+    {
+      "cost_mean_usd": 0.394685,
+      "failed_runs": 0,
+      "latency_max_s": 87.001,
+      "latency_median_s": 87.001,
+      "mess_level": "messy",
+      "metrics": {
+        "false_flags_mean": 0.0,
+        "q1": 0.6658711217183771,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 1.0,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 1.0,
+      "pqs_mean": 100.0,
+      "pqs_std": 0.0,
+      "q1": 0.6658711217183771,
+      "run_success_rate": 1.0,
+      "system_id": "M-S",
+      "tokens_mean": 154920.0
+    },
+    {
+      "cost_mean_usd": 0.266102,
+      "failed_runs": 0,
+      "latency_max_s": 145.51,
+      "latency_median_s": 145.51,
+      "mess_level": "messy",
+      "metrics": {
+        "false_flags_mean": 2.0,
+        "q1": 0.6134549600912201,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 1.0,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 1.0,
+      "pqs_mean": 96.0,
+      "pqs_std": 0.0,
+      "q1": 0.6134549600912201,
+      "run_success_rate": 1.0,
+      "system_id": "M-mix",
+      "tokens_mean": 219027.0
+    }
+  ],
+  "by_scenario": [
+    {
+      "cost_mean_usd": 0.394685,
+      "failed_runs": 0,
+      "latency_max_s": 87.001,
+      "latency_median_s": 87.001,
+      "metrics": {
+        "false_flags_mean": 0.0,
+        "q1": 0.6658711217183771,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 1.0,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 1.0,
+      "pqs_mean": 100.0,
+      "pqs_std": 0.0,
+      "q1": 0.6658711217183771,
+      "run_success_rate": 1.0,
+      "scenario": "S5",
+      "system_id": "M-S",
+      "tokens_mean": 154920.0
+    },
+    {
+      "cost_mean_usd": 0.266102,
+      "failed_runs": 0,
+      "latency_max_s": 145.51,
+      "latency_median_s": 145.51,
+      "metrics": {
+        "false_flags_mean": 2.0,
+        "q1": 0.6134549600912201,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 1.0,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 1.0,
+      "pqs_mean": 96.0,
+      "pqs_std": 0.0,
+      "q1": 0.6134549600912201,
+      "run_success_rate": 1.0,
+      "scenario": "S5",
+      "system_id": "M-mix",
+      "tokens_mean": 219027.0
+    }
+  ],
+  "config": {
+    "bundles": [
+      "dev_C_S5_messy"
+    ],
+    "completed_runs": 2,
+    "eval_id": "eval_20261127_135442",
+    "fake": false,
+    "planned_runs": 2,
+    "systems": [
+      {
+        "mode": "multi_agent",
+        "model_profile": "sonnet",
+        "repeats": 1,
+        "system_id": "M-S"
+      },
+      {
+        "mode": "multi_agent",
+        "model_profile": "mix",
+        "repeats": 1,
+        "system_id": "M-mix"
+      }
+    ]
+  },
+  "created_at": "2026-11-27T08:28:34.711036+00:00",
+  "eval_id": "eval_20261127_135442",
+  "failed_runs": [],
+  "human": {
+    "bundles": 0,
+    "hourly_rate_lkr": null,
+    "participants": 0,
+    "rate_source": null,
+    "results": [],
+    "summary": null
+  },
+  "is_mock": false,
+  "limitations": [
+    "All bundles are synthetic, generated in 3 ERP styles (Odoo, SAP Business One, Tally); results show performance on this data, not on real factory documents.",
+    "pqs is Q2-Q7 with the false-flag penalty (weight 80), the same for every system. Q1 (extraction F1) is reported separately for the multi-agent systems only, because the single-agent baseline produces no separate extraction; pqs_with_q1 is the full 95-weight score.",
+    "A failed run counts as pqs 0 and does not pass.",
+    "The first plan is approved automatically; human review time is not part of latency.",
+    "Schedule feasibility checks work-centre overlaps, downtime and material readiness. Material readiness dates come from the reference solver. Shift hours and rest days are not re-checked.",
+    "A work order that finishes earlier than the answer key and on time is not penalised (the key comes from a simple greedy solver).",
+    "Model output is not deterministic; systems with 3 repeats are averaged per bundle."
+  ],
+  "overall": [
+    {
+      "cost_mean_usd": 0.394685,
+      "failed_runs": 0,
+      "latency_max_s": 87.001,
+      "latency_median_s": 87.001,
+      "metrics": {
+        "false_flags_mean": 0.0,
+        "q1": 0.6658711217183771,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 1.0,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 1.0,
+      "pqs_mean": 100.0,
+      "pqs_std": 0.0,
+      "run_success_rate": 1.0,
+      "system_id": "M-S",
+      "tokens_mean": 154920.0
+    },
+    {
+      "cost_mean_usd": 0.266102,
+      "failed_runs": 0,
+      "latency_max_s": 145.51,
+      "latency_median_s": 145.51,
+      "metrics": {
+        "false_flags_mean": 2.0,
+        "q1": 0.6134549600912201,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 1.0,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 1.0,
+      "pqs_mean": 96.0,
+      "pqs_std": 0.0,
+      "run_success_rate": 1.0,
+      "system_id": "M-mix",
+      "tokens_mean": 219027.0
+    }
+  ],
+  "paired": [
+    {
+      "a": "M-S",
+      "b": "M-mix",
+      "losses": 0,
+      "mean_pqs_diff": 4.0,
+      "n_bundles": 1,
+      "tie_threshold_points": 2,
+      "ties": 0,
+      "wilcoxon_p": null,
+      "wilcoxon_status": "not_run_fewer_than_5_nonzero_pairs",
+      "wins": 1
+    }
+  ],
+  "runs": [
+    {
+      "bundle_id": "dev_C_S5_messy",
+      "cost_usd": 0.394685,
+      "latency_s": 87.001,
+      "passed": true,
+      "pqs": 100.0,
+      "repeat": 1,
+      "run_id": "dev_C_S5_messy__M-S__r1__s0",
+      "success": true,
+      "system_id": "M-S",
+      "tokens": 154920
+    },
+    {
+      "bundle_id": "dev_C_S5_messy",
+      "cost_usd": 0.266102,
+      "latency_s": 145.51,
+      "passed": true,
+      "pqs": 96.0,
+      "repeat": 1,
+      "run_id": "dev_C_S5_messy__M-mix__r1__s0",
+      "success": true,
+      "system_id": "M-mix",
+      "tokens": 219027
+    }
+  ],
+  "scalability": [],
+  "status": "complete",
+  "systems": [
+    {
+      "label": "Multi-agent (all Sonnet)",
+      "mode": "multi_agent",
+      "model_profile": "sonnet",
+      "models": {
+        "checker": "claude-sonnet-5-5",
+        "intake": "claude-sonnet-5-5",
+        "planner": "claude-sonnet-5-5"
+      },
+      "repeats": 1,
+      "system_id": "M-S"
+    },
+    {
+      "label": "Multi-agent (mixed models)",
+      "mode": "multi_agent",
+      "model_profile": "mix",
+      "models": {
+        "checker": "claude-haiku-5-5",
+        "intake": "claude-haiku-5-5",
+        "planner": "claude-sonnet-5-5"
+      },
+      "repeats": 1,
+      "system_id": "M-mix"
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "scale_A_S1_typical_o5",
+  "system_id": "M-H",
+  "created_at": "2026-11-29T18:17:03.361512+05:30",
+  "planning_start": "2026-11-30",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "POLO-PIQ-NVY",
+      "qty": 3480.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/7664",
+      "variant": {
+        "colour": "Navy",
+        "size": null,
+        "sizes": {
+          "S": 348,
+          "M": 1044,
+          "L": 1044,
+          "XL": 696,
+          "XXL": 348
+        }
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-15",
+      "planned_start": "2026-11-30T12:59:00+05:30",
+      "planned_finish": "2026-12-15T15:29:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-11-30T12:59:00+05:30",
+          "end": "2026-12-02T13:20:00+05:30",
+          "qty": 3480.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-2",
+          "start": "2026-12-02T13:20:00+05:30",
+          "end": "2026-12-12T14:52:00+05:30",
+          "qty": 3480.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-12T14:52:00+05:30",
+          "end": "2026-12-15T15:29:00+05:30",
+          "qty": 3480.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-002",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 3240.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-6389",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 324,
+          "M": 972,
+          "L": 972,
+          "XL": 648,
+          "XXL": 324
+        }
+      },
+      "bom_version": null,
+      "priority": 2,
+      "due_date": "2026-12-17",
+      "planned_start": "2026-12-04T13:18:00+05:30",
+      "planned_finish": "2026-12-17T09:35:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-04T13:18:00+05:30",
+          "end": "2026-12-07T09:10:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-3",
+          "start": "2026-12-07T09:10:00+05:30",
+          "end": "2026-12-14T13:33:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-15T15:29:00+05:30",
+          "end": "2026-12-17T09:35:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-003",
+      "item_code": "TEE-CRW-BLK",
+      "qty": 1320.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-4812",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 132,
+          "M": 396,
+          "L": 396,
+          "XL": 264,
+          "XXL": 132
+        }
+      },
+      "bom_version": "v2",
+      "priority": 3,
+      "due_date": "2026-12-18",
+      "planned_start": "2026-12-02T13:20:00+05:30",
+      "planned_finish": "2026-12-05T12:55:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-02T13:20:00+05:30",
+          "end": "2026-12-03T09:58:00+05:30",
+          "qty": 1320.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-03T09:58:00+05:30",
+          "end": "2026-12-05T08:01:00+05:30",
+          "qty": 1320.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-05T08:01:00+05:30",
+          "end": "2026-12-05T12:55:00+05:30",
+          "qty": 1320.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-004",
+      "item_code": "TEE-CRW-BLK",
+      "qty": 1440.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-3536",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 144,
+          "M": 432,
+          "L": 432,
+          "XL": 288,
+          "XXL": 144
+        }
+      },
+      "bom_version": "v2",
+      "priority": 4,
+      "due_date": "2026-12-21",
+      "planned_start": "2026-11-30T08:00:00+05:30",
+      "planned_finish": "2026-12-03T15:03:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-11-30T08:00:00+05:30",
+          "end": "2026-11-30T12:59:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-01T10:33:00+05:30",
+          "end": "2026-12-03T09:45:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-03T09:45:00+05:30",
+          "end": "2026-12-03T15:03:00+05:30",
+          "qty": 1440.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-005",
+      "item_code": "TEE-CRW-GRY",
+      "qty": 3600.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/2897",
+      "variant": {
+        "colour": "Grey marl",
+        "size": null,
+        "sizes": {
+          "S": 360,
+          "M": 1080,
+          "L": 1080,
+          "XL": 720,
+          "XXL": 360
+        }
+      },
+      "bom_version": "v2",
+      "priority": 5,
+      "due_date": "2026-12-22",
+      "planned_start": "2026-12-03T09:58:00+05:30",
+      "planned_finish": "2026-12-12T08:16:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-03T09:58:00+05:30",
+          "end": "2026-12-04T13:18:00+05:30",
+          "qty": 3600.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-05T08:01:00+05:30",
+          "end": "2026-12-10T11:46:00+05:30",
+          "qty": 3600.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-10T11:46:00+05:30",
+          "end": "2026-12-12T08:16:00+05:30",
+          "qty": 3600.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "1x1 rib fabric, Black",
+      "uom": "kg",
+      "required_qty": 35.11,
+      "on_hand_qty": 51.25,
+      "reserved_qty": 1.77,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-003",
+        "WO-004"
+      ]
+    },
+    {
+      "item_code": "1x1 rib fabric, Grey marl",
+      "uom": "kg",
+      "required_qty": 45.8,
+      "on_hand_qty": 89.95,
+      "reserved_qty": 6.47,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "Button 4-hole 15L polyester",
+      "uom": "pcs",
+      "required_qty": 10754.0,
+      "on_hand_qty": 23685.12,
+      "reserved_qty": 1548.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Cotton spandex jersey 240 gsm, Black",
+      "uom": "kg",
+      "required_qty": 748.44,
+      "on_hand_qty": 1408.03,
+      "reserved_qty": 137.06,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "Export carton 5-ply 60x40x30",
+      "uom": "pcs",
+      "required_qty": 390.0,
+      "on_hand_qty": 723.0,
+      "reserved_qty": 52.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "Flat-knit collar, Navy",
+      "uom": "pcs",
+      "required_qty": 3550.0,
+      "on_hand_qty": 6600.0,
+      "reserved_qty": 347.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Hang tag with barcode",
+      "uom": "pcs",
+      "required_qty": 13211.0,
+      "on_hand_qty": 27031.0,
+      "reserved_qty": 2566.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "Pique knit fabric 220 gsm, Navy",
+      "uom": "kg",
+      "required_qty": 931.77,
+      "on_hand_qty": 1432.97,
+      "reserved_qty": 159.6,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Polybag 30x40 cm, printed warning",
+      "uom": "pcs",
+      "required_qty": 13211.0,
+      "on_hand_qty": 26987.0,
+      "reserved_qty": 1664.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "Printed care label",
+      "uom": "pcs",
+      "required_qty": 13211.0,
+      "on_hand_qty": 31037.0,
+      "reserved_qty": 2441.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "Sewing thread poly 40/2, 5000 m cone",
+      "uom": "cone",
+      "required_qty": 329.0,
+      "on_hand_qty": 725.0,
+      "reserved_qty": 25.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "Single jersey 180 gsm, Black",
+      "uom": "kg",
+      "required_qty": 526.61,
+      "on_hand_qty": 831.49,
+      "reserved_qty": 32.22,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-003",
+        "WO-004"
+      ]
+    },
+    {
+      "item_code": "Single jersey 180 gsm, Grey marl",
+      "uom": "kg",
+      "required_qty": 686.88,
+      "on_hand_qty": 1252.35,
+      "reserved_qty": 46.96,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-005"
+      ]
+    },
+    {
+      "item_code": "Waistband elastic 30 mm",
+      "uom": "m",
+      "required_qty": 2502.9,
+      "on_hand_qty": 5768.0,
+      "reserved_qty": 411.17,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "Woven main label",
+      "uom": "pcs",
+      "required_qty": 13211.0,
+      "on_hand_qty": 26910.0,
+      "reserved_qty": 1400.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-004",
+        "WO-005"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "conflict",
+      "severity": "high",
+      "message": "Lot FAB-26931 is listed under both Pique knit fabric 220 gsm, Navy (573.19 kg) and Single jersey 180 gsm, Black (332.6 kg); confirm the lot numbers before cutting WO-001, because without the Navy lot the usable navy pique (700.18 kg) is short of the 931.77 kg needed.",
+      "sources": [
+        {
+          "document": "stock_on_hand_odoo.xlsx",
+          "field": "Lot/Serial",
+          "value": "FAB-26931 (Pique knit fabric 220 gsm, Navy, 573.19 kg; Single jersey 180 gsm, Black, 332.6 kg)",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "KSW/26/2897 buyer reference SC-TEE-1 does not match the factory style SC-TEE-114; the plan maps it to TEE-CRW-GRY on the Grey marl colour, so sales should confirm the style with the buyer.",
+      "sources": [
+        {
+          "document": "customer_po_KSW-26-2897.pdf",
+          "field": "lines[0].buyer_ref",
+          "value": "SC-TEE-1",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_KSW-26-2897.pdf",
+          "field": "colour",
+          "value": "Grey marl",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "conflict",
+      "severity": "low",
+      "message": "The open order on LINE-2 (WH/MO/00449, style SC-POLO-261) carries item code POLO-PIQ-WHT (white), while the navy polo in WO-001 is POLO-PIQ-NVY; confirm which item that MO makes, since it changes the WIP load on LINE-2.",
+      "sources": [
+        {
+          "document": "hourly_production_report_2026-11-28.xlsx",
+          "field": "Open orders.item_code",
+          "value": "POLO-PIQ-WHT",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "hourly_production_report_2026-11-28.xlsx",
+          "field": "Open orders.style",
+          "value": "SC-POLO-261",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F5",
+      "type": "conflict",
+      "severity": "low",
+      "message": "NWO-PO-3536 is printed as 25 November 2026, but the extracted po_date is 2025-11-25; confirm the PO date (the plan does not depend on it).",
+      "sources": [
+        {
+          "document": "customer_po_NWO-PO-3536.pdf",
+          "field": "po_date",
+          "value": "2025-11-25 (printed 25 November 2026)",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start is Monday 2026-11-30: the latest report date is the hourly production report of 2026-11-28 (a Saturday), and the stock report has no as-of date.",
+    "Holidays are 2026-12-23 and 2026-12-25 as listed in the capacity plan; Sundays are rest days; the shift is 08:00 to 17:00 (480 regular min/day), matching the factory policy.",
+    "Item codes are mapped from the buyer styles: SC-POLO-26 to POLO-PIQ-NVY, SC-LEG-30 (SC-LEG-308) to LEG-LDS-BLK, SC-TEE-11 to TEE-CRW-BLK (Black), SC-TEE-1 to TEE-CRW-GRY (Grey marl). Flags F2 and F4 ask for buyer confirmation.",
+    "The export carton quantities (0.0208, 0.0417, 0.0278 per piece) equal 1/48, 1/24 and 1/36, which is consistent with a per-piece carton share, so they are used as printed.",
+    "Stock is summed across lots and locations. The Button (Gross) and Woven main label (Thousand) conversions are used as printed on the stock report. Stock remarks (count pending, shade variation, partly wet, moved from receiving bay) do not change usable quantity.",
+    "The open supplier PO P00463 (175 kg Single jersey 180 gsm, Black, ETA 2026-12-01) is not needed for the plan because stock covers the requirement, so it is not counted in mrp.",
+    "The flat-knit collar invoice INV-26-2929 (6,600 pcs, lot RIB-26340) matches the stock report; it is for a past receipt and quotes buyer order P00317, which is not in the bundle, so it is not treated as a flag.",
+    "The maintenance breakdown on CK-01 (CUT-01) was closed on 2026-11-21, so no downtime is applied and all work centres are Running.",
+    "WIP sewing balances are taken from the open-orders sheet (LINE-1 1,110 pcs, LINE-2 300 pcs, LINE-3 590 pcs) and assumed current as at 2026-11-28, as the sheet has no date. Balances are converted by the tool from remaining qty and SAM, not from printed minutes.",
+    "Sewing uses each style's native line from the routing (WO-001 LINE-2, WO-002 LINE-3, WO-003/004/005 LINE-1). Alternates were tested in run 1 and rejected because the native lines also meet all due dates.",
+    "No overtime is scheduled (allow_overtime false), so no compliance or overtime approval is needed. Every work order finishes on or before its ex-factory date; WO-001 finishes on its due date (2026-12-15), so there is little buffer.",
+    "The customer due dates are ex-factory dates (FCA Katunayake), not confirmed delivery dates; the buyers require any delay to be advised in writing immediately.",
+    "BoM versions: TEE-CRW-BLK and TEE-CRW-GRY are v2 per the tech pack; no version is printed for POLO-PIQ-NVY or LEG-LDS-BLK, so bom_version is null.",
+    "Checked, not flagged (Mapped buyer style code (SC-LEG-308); the stray digit is a print artifact, not a quantity or date conflict, and the plan already uses the mapping. The message moves to assumptions.): NWO-PO-6389 prints the style as 'SC-LEG-30' with a stray '8' on the next line; the plan maps it to LEG-LDS-BLK (SC-LEG-308), so sales should confirm the style code with the buyer."
+  ],
+  "rationale": "Mrp_tool found no shortages: all five work orders are covered by usable stock and no open PO is needed before need-by. Schedule run 2 keeps each style on its routed sewing line (LINE-1 for the tees, LINE-2 for the polo, LINE-3 for the leggings), which is the cleaner choice because run 1 moved work to alternate lines without any gain. Every work order is finished before its ex-factory date with no overtime, no conflicts and no late work orders, so no due_date_risk flags are raised. The main planning risk is data integrity rather than capacity: the duplicated lot FAB-26931 would leave the navy polo short if it is wrong, and several buyer style codes need confirmation before work orders are released.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 0,
+    "issues": [
+      "[rule_check:qty_mismatch] LEG-LDS-BLK: work orders plan 3240 but the customer POs order 0",
+      "[rule_check:qty_mismatch] POLO-PIQ-NVY: work orders plan 3480 but the customer POs order 0",
+      "[rule_check:qty_mismatch] TEE-CRW-BLK: work orders plan 2760 but the customer POs order 0",
+      "[rule_check:qty_mismatch] TEE-CRW-GRY: work orders plan 3600 but the customer POs order 0",
+      "[dropped flag F4 missing_field: Mapped buyer style code (SC-LEG-308); the stray digit is a print artifact, not a quantity or date conflict, and the plan already uses the mapping. The message moves to assumptions.] removed from the plan; do not raise it again",
+      "Note for the human: the four medium qty_mismatch results come from the PO lines having null item_code, so the rule_check could not match them to the work orders. The work-order quantities equal the PO quantities (3480, 3240, 1320, 1440, 3600) and the size splits sum correctly, so no plan change is needed.",
+      "Note for the human: the hourly report shows LINE-3 / SC-LEG-308 under buyer Kestrel Sportswear, while NWO-PO-6389 (the leggings order) is from Northwind Outfitters. This is a label on a WIP sheet and does not change the plan, but it may be worth a check."
+    ],
+    "open_issues": []
+  }
+}

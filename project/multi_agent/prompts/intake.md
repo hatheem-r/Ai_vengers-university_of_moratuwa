@@ -32,3 +32,5 @@ Rules
     minutes. If it prints a SAM / SMV per unit, copy it to std_min_per_unit. Never compute minutes.
 11. Note anything a planner should know (conflicting dates, quality hold, crossed-out values,
     handwritten changes, a machine marked DOWN) in `issues`, one short sentence each.
+12. Capacity / shift plans: put every date the plan's calendar marks as not working, other than the
+    weekly rest day (public holidays, Poya days), in `fields.holidays`.

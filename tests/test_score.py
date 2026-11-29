@@ -14,7 +14,7 @@ def metrics():
         "q4_suggested_pos": 1.0,
         "q5_schedule_feasibility": 1.0,
         "q6_due_dates": 1.0,
-        "q7_flag_recall": 1.0,
+        "q7_flag_f1": 1.0,
     }
 
 
@@ -47,7 +47,7 @@ def test_zero_scores(metrics):
         ("q4_suggested_pos", 10),
         ("q5_schedule_feasibility", 15),
         ("q6_due_dates", 10),
-        ("q7_flag_recall", 20),
+        ("q7_flag_f1", 20),
     ],
 )
 def test_each_metric_has_its_specified_weight(metrics, metric, weight):
@@ -57,7 +57,7 @@ def test_each_metric_has_its_specified_weight(metrics, metric, weight):
 
 
 def test_mixed_scores_worked_example(metrics):
-    metrics.update(q1_extraction_f1=0.8, q3_shortage_f1=0.5, q7_flag_recall=0.75)
+    metrics.update(q1_extraction_f1=0.8, q3_shortage_f1=0.5, q7_flag_f1=0.75)
     # Weighted contributions: 12 + 10 + 7.5 + 10 + 15 + 10 + 15 = 79.5.
     # Normalise to 100, then subtract four points for two false flags.
     assert calculate_pqs(metrics, false_flags=2) == pytest.approx(79.6842105263158)
@@ -65,9 +65,10 @@ def test_mixed_scores_worked_example(metrics):
 
 @pytest.mark.parametrize(
     ("false_flags", "expected"),
-    [(0, 100), (1, 98), (3, 94), (4, 92), (5, 90), (6, 90), (10**1000, 90)],
+    [(0, 100), (1, 98), (3, 94), (4, 92), (5, 90), (6, 88), (10, 80), (10**1000, 0)],
 )
-def test_false_flag_penalty_and_cap(metrics, false_flags, expected):
+def test_false_flag_penalty_has_no_cap(metrics, false_flags, expected):
+    """2 points per false flag with no cap: with a 10-point cap, raising every flag type paid."""
     assert calculate_pqs(metrics, false_flags=false_flags) == expected
 
 
@@ -88,7 +89,7 @@ def test_additional_reported_metrics_are_not_weighted(metrics):
 
 def test_q9_affected_flag_credit_is_supplied_through_q7(metrics):
     # One of two planted flags earns zero credit under Q9: Q7 recall is 1/2.
-    metrics["q7_flag_recall"] = 0.5
+    metrics["q7_flag_f1"] = 0.5
     assert calculate_pqs(metrics) == pytest.approx(89.4736842105263)
 
 
@@ -228,3 +229,29 @@ def test_aggregation_and_pass_rules_together(metrics, run_checks):
     assert determine_pass(pqs, **run_checks) == (True, [])
     penalised_pqs = calculate_pqs(metrics, false_flags=1)
     assert determine_pass(penalised_pqs, **run_checks) == (False, ["PQS is below 80."])
+
+
+def test_more_than_three_false_flags_fails_the_run():
+    common = dict(schema_valid=True, run_success=True, within_budget=True, hard_schedule_violations=0,
+                  missed_shortages=0, silently_accepted_compliance_breach=False)
+    assert determine_pass(94.0, false_flags=3, **common) == (True, [])
+    passed, reasons = determine_pass(92.0, false_flags=4, **common)
+    assert not passed and reasons == ["More than 3 false flags."]
+
+
+def test_extra_penalty_is_subtracted_and_validated():
+    from evaluation.score import calculate_pqs
+    full = {name: 1.0 for name in ("q1_extraction_f1", "q2_material_reqs", "q3_shortage_f1", "q4_suggested_pos",
+                                   "q5_schedule_feasibility", "q6_due_dates", "q7_flag_f1")}
+    assert calculate_pqs(full, extra_penalty=3) == 97.0
+    import pytest
+    with pytest.raises(ValueError):
+        calculate_pqs(full, extra_penalty=-1)
+
+
+def test_a_silently_accepted_conflict_fails_the_run():
+    from evaluation.score import determine_pass
+    passed, reasons = determine_pass(95, schema_valid=True, run_success=True, within_budget=True,
+                                     hard_schedule_violations=0, missed_shortages=0,
+                                     silently_accepted_compliance_breach=False, silently_accepted_conflict=True)
+    assert not passed and reasons == ["Planted document conflict was not raised for a human."]

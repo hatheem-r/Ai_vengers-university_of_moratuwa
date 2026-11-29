@@ -274,7 +274,11 @@
       "document": "capacity_shift_plan.xlsx",
       "doc_type": "capacity_shift_plan",
       "fields": {
-        "ot_proposal": null
+        "ot_proposal": null,
+        "holidays": [
+          "2026-12-23",
+          "2026-12-25"
+        ]
       },
       "lines": [
         {

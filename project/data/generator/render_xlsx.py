@@ -441,7 +441,8 @@ def capacity(ctx):
         ot.cell(row=r + 1, column=1, value=f"Weekly total per operator: {op['weekly_total_hours']} h")
         widths(ot, [14, 8, 14, 14, 10, 12, 16])
     save(wb, ctx.out / fname)
-    ctx.register("capacity", fname, "capacity_shift_plan", {"ot_proposal": st.get("ot_proposal")}, xl)
+    holidays = sorted(h.isoformat() for h in HOLIDAYS if ctx.start <= h < ctx.start + timedelta(days=42))
+    ctx.register("capacity", fname, "capacity_shift_plan", {"ot_proposal": st.get("ot_proposal"), "holidays": holidays}, xl)
     return fname
 
 

@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "C_S3_typical",
+  "system_id": "M-H",
+  "created_at": "2026-11-29T17:55:47.845170+05:30",
+  "planning_start": "2026-12-14",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "Ceylon green tea 100 g carton",
+      "qty": 31200.0,
+      "uom": "pcs",
+      "customer_po": "PRT8693",
+      "variant": {
+        "colour": null,
+        "size": null,
+        "sizes": {}
+      },
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-19",
+      "planned_start": "2026-12-14T08:00:00+05:30",
+      "planned_finish": "2026-12-17T14:52:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 1,
+          "operation": "Blending",
+          "machine_id": "BLD-01",
+          "start": "2026-12-14T08:00:00+05:30",
+          "end": "2026-12-14T14:52:00+05:30",
+          "qty": 31200.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 2,
+          "operation": "Filling and sealing",
+          "machine_id": "FIL-01",
+          "start": "2026-12-14T14:52:00+05:30",
+          "end": "2026-12-17T11:22:00+05:30",
+          "qty": 31200.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 3,
+          "operation": "Carton packing",
+          "machine_id": "PKG-01",
+          "start": "2026-12-17T11:22:00+05:30",
+          "end": "2026-12-17T14:52:00+05:30",
+          "qty": 31200.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "Bulk green tea",
+      "uom": "kg",
+      "required_qty": 3182.4,
+      "on_hand_qty": 5807.92,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Inner foil laminate, 100 g pouch",
+      "uom": "m",
+      "required_qty": 5141.76,
+      "on_hand_qty": 10255.89,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed box green tea 100 g",
+      "uom": "pcs",
+      "required_qty": 31512.0,
+      "on_hand_qty": 20412.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 11100.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Shipper carton, 48 units",
+      "uom": "pcs",
+      "required_qty": 650.0,
+      "on_hand_qty": 945.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [
+    {
+      "item_code": "Printed box green tea 100 g",
+      "uom": "pcs",
+      "shortfall_qty": 11100.0,
+      "need_by": "2026-12-14",
+      "affected_work_orders": [
+        "WO-001"
+      ],
+      "cause": "insufficient_stock"
+    }
+  ],
+  "suggested_pos": [
+    {
+      "item_code": "Printed box green tea 100 g",
+      "qty": 11100.0,
+      "uom": "pcs",
+      "supplier_id": null,
+      "need_by": "2026-12-14",
+      "expedite": true,
+      "reason": "Covers the 11100 pcs shortfall for WO-001."
+    }
+  ],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "shortage",
+      "severity": "high",
+      "message": "Printed box green tea 100 g is 11,100 pcs short for WO-001 (need 31,512, on hand 20,412) and no open supplier PO covers it; raise the suggested expedited PO for 11,100 pcs and confirm a supplier lead time, because the 14 Dec material-ready date is not valid until the boxes are ordered.",
+      "sources": [
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "qty (Printed box green tea 100 g, Packing Material Store)",
+          "value": "20412 pcs",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "bom_tally.xlsx",
+          "field": "Printed box green tea 100 g qty_per_1000_incl_loss",
+          "value": "1010 per 1,000 pcs",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_PRT8693.pdf",
+          "field": "lines[0].qty",
+          "value": "31200",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "conflict",
+      "severity": "high",
+      "message": "Customer PO PRT8693 line 1 prints UoM 'pcs' but the description says 'carton'; the plan uses 31,200 pcs, so sales must confirm the unit with the buyer before materials are ordered, since cartons would change the requirement by about 12 times.",
+      "sources": [
+        {
+          "document": "customer_po_PRT8693.pdf",
+          "field": "lines[0].uom",
+          "value": "pcs",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_PRT8693.pdf",
+          "field": "line 1 description",
+          "value": "carton",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "conflict",
+      "severity": "high",
+      "message": "Packing log FIL-02 (MJ/859, batch B261212-5) prints pending 12,710, but target 12,800 less packed 7,880 gives 4,920; the plan uses the printed 12,710 as FIL-02 WIP, so the planner must confirm the correct balance, which decides whether FIL-02 or FIL-01 is used for WO-001. The remark 'film joint issue' on this line should also be checked by the line supervisor before FIL-02 is used again.",
+      "sources": [
+        {
+          "document": "daily_packing_log_2026-12-12.xlsx",
+          "field": "lines[FIL-02].pending_of_order",
+          "value": "12710",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "daily_packing_log_2026-12-12.xlsx",
+          "field": "lines[FIL-02].target_packs less packed",
+          "value": "12800 - 7880 = 4920",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "daily_packing_log_2026-12-12.xlsx",
+          "field": "lines[FIL-02].remarks",
+          "value": "film joint issue",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F4",
+      "type": "missing_field",
+      "severity": "medium",
+      "message": "The packing log shows FIL-01 still loaded with MJ/360 (Ceylon black tea BOP 200 g, 10,770 pcs pending), but the bundle has no standard minutes for that product, so this load is not in the schedule and the FIL-01 filling dates for WO-001 may be optimistic; planning should supply the SAM for MJ/360 and reschedule. The FIL-01 row's packed, target and pending figures also do not reconcile, so they need checking.",
+      "sources": [
+        {
+          "document": "daily_packing_log_2026-12-12.xlsx",
+          "field": "lines[FIL-01].pending_of_order",
+          "value": "10770",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "daily_packing_log_2026-12-12.xlsx",
+          "field": "lines[FIL-01].product",
+          "value": "Ceylon black tea BOP 200 g carton",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start is Monday 14 Dec 2026: the latest report date is Saturday 12 Dec 2026 (stock as_of and packing log date), and Sunday 13 Dec is not a working day.",
+    "PO buyer article SKU2065 has no factory code. It is matched to WO-001 by the style mapping to the BoM/routing style 'Ceylon green tea 100 g carton', which is used as the item code because no document prints a master-data code. The rule check reports 0 ordered for this item because the PO line is not matched by code; the 31,200 pcs in the PO is the quantity planned.",
+    "BoM quantities are printed per 1,000 pcs of product and were converted to per-unit values (divided by 1,000). The BoM states the figures include process loss and gives no loss percentage, so wastage is 0.",
+    "The routing std_min_per_unit values were derived from rated speed (1 / rated units per min) and are not a confirmed SMV; the FIL-02 rated speed 33.33 is a rounded value.",
+    "The routing gives no FIL-01 rate, so the filling time on FIL-01 uses the FIL-02 standard (0.030003 min per unit). The times are as printed by schedule_tool run 2.",
+    "Filling is placed on FIL-01, the listed alternate of FIL-02, because FIL-02 carries the MJ/859 balance of 12,710 pcs as printed. The printed balance is used even though it does not reconcile with target minus packed (see F3).",
+    "WIP on FIL-01 (MJ/360) is not loaded because no SAM is available (see F4).",
+    "Stock: bulk green tea 3,484.75 + 2,323.17 kg, foil 100 g 10,255.89 m, printed box green tea 100 g 20,412 pcs and shipper 48 units 945 pcs, all treated as usable and unreserved. The shipper lot CTN-26270 on invoice TI/26/3201 (945 pcs, supplied 8 Dec) matches the stock report, so it is not counted twice. RT-5178 (150 kg bulk black tea, quality hold) is not used by this product.",
+    "No open supplier PO exists in the bundle, so no supply is netted against the box shortage.",
+    "Holidays 23 and 25 Dec 2026 come from the capacity plan; no Poya days are listed in the bundle. No maintenance entry is open (FIL-02 motor breakdown closed 30 Nov), so no work centre is marked down.",
+    "Overtime is not used (allow_overtime false); the plan finishes within regular hours, so no approval or policy escalation is needed.",
+    "Shipment date 19 Dec 2026 is the FOB shipment date, not a confirmed delivery date. The PO's best-before (18 months remaining) and carton batch/best-before marking requirements are for the packing stage and are not planned here."
+  ],
+  "rationale": "WO-001 (31,200 pcs of Ceylon green tea 100 g cartons, due 19 Dec) is the only work order and is the top priority. The schedule finishes on 17 Dec within regular hours, so no overtime is needed and no work centre is down. Materials are short only for the printed box (11,100 pcs), which needs an expedited PO before the 14 Dec start is valid. The plan rests on two unresolved inputs a person must confirm: the PO unit (pcs vs cartons) and the FIL-02 balance, which decides the filling line. The filling time on FIL-01 uses the FIL-02 standard because no FIL-01 rate is given, and the FIL-01 MJ/360 load is excluded for lack of a SAM.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 1,
+    "issues": [
+      "[rule_check:qty_mismatch] Ceylon green tea 100 g carton: work orders plan 31200 but the customer POs order 0",
+      "Minor note for the human: rule_check reports a medium qty_mismatch for WO-001 (plans 31,200, POs order 0) because PO line SKU2065 is matched by style, not by item code. The assumptions already explain this, so it does not need a plan change, but the item code mapping should be confirmed when master data is available."
+    ],
+    "open_issues": []
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "B_S2_clean",
+  "system_id": "M-H",
+  "created_at": "2026-11-29T17:43:46.297120+05:30",
+  "planning_start": "2026-11-30",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "ART-2018",
+      "qty": 160.0,
+      "uom": "pcs",
+      "customer_po": "MWS5934",
+      "variant": null,
+      "bom_version": null,
+      "priority": 1,
+      "due_date": "2026-12-08",
+      "planned_start": "2026-11-30T13:06:00+05:30",
+      "planned_finish": "2026-12-05T15:04:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "LAS-01",
+          "start": "2026-11-30T13:06:00+05:30",
+          "end": "2026-12-02T14:15:00+05:30",
+          "qty": 160.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-02T14:15:00+05:30",
+          "end": "2026-12-03T12:18:00+05:30",
+          "qty": 160.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-03T12:18:00+05:30",
+          "end": "2026-12-05T10:38:00+05:30",
+          "qty": 160.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 40,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2026-12-05T10:38:00+05:30",
+          "end": "2026-12-05T15:04:00+05:30",
+          "qty": 160.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-002",
+      "item_code": "ART-2018",
+      "qty": 270.0,
+      "uom": "pcs",
+      "customer_po": "AOI/PO/2026/4330",
+      "variant": null,
+      "bom_version": null,
+      "priority": 2,
+      "due_date": "2026-12-12",
+      "planned_start": "2026-12-02T14:15:00+05:30",
+      "planned_finish": "2026-12-12T10:06:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Laser cutting",
+          "machine_id": "LAS-01",
+          "start": "2026-12-02T14:15:00+05:30",
+          "end": "2026-12-07T09:25:00+05:30",
+          "qty": 270.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 20,
+          "operation": "Welding",
+          "machine_id": "WLD-01",
+          "start": "2026-12-07T09:25:00+05:30",
+          "end": "2026-12-08T11:17:00+05:30",
+          "qty": 270.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Powder coating",
+          "machine_id": "PWC-01",
+          "start": "2026-12-08T11:17:00+05:30",
+          "end": "2026-12-11T10:47:00+05:30",
+          "qty": 270.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 40,
+          "operation": "Packing",
+          "machine_id": "PCK-01",
+          "start": "2026-12-11T10:47:00+05:30",
+          "end": "2026-12-12T10:06:00+05:30",
+          "qty": 270.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "BLT-M8-16",
+      "uom": "pcs",
+      "required_qty": 8772.0,
+      "on_hand_qty": 11592.0,
+      "reserved_qty": 627.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "CTN-SHF",
+      "uom": "pcs",
+      "required_qty": 430.0,
+      "on_hand_qty": 592.0,
+      "reserved_qty": 53.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "PWD-GRY",
+      "uom": "kg",
+      "required_qty": 571.22,
+      "on_hand_qty": 733.75,
+      "reserved_qty": 19.74,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "STL-ANG-40",
+      "uom": "m",
+      "required_qty": 3188.88,
+      "on_hand_qty": 4322.69,
+      "reserved_qty": 336.59,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "STL-SHT-1",
+      "uom": "kg",
+      "required_qty": 7675.5,
+      "on_hand_qty": 9471.96,
+      "reserved_qty": 342.36,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "needs_approval",
+      "severity": "high",
+      "message": "Approve voluntary overtime on LAS-01 laser cutting (up to 120 min/day, 2026-11-30 to about 2026-12-07) so WO-001 (MWS5934, due 2026-12-08) and WO-002 (AOI/PO/2026/4330, due 2026-12-12) finish on time; the MWS rush capacity confirmation within 24 h depends on this plan.",
+      "sources": [
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "LAS-01 ot_max_min_per_day",
+          "value": "120",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "section 2, 3, 4, 5",
+          "value": "OT voluntary; max 2 h/day and 12 h/week; 60 h per 7 days; 1 day off per 7 days",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_MWS5934.pdf",
+          "field": "delivery_date",
+          "value": "2026-12-08",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_AOI-PO-2026-4330.pdf",
+          "field": "delivery_date",
+          "value": "2026-12-12",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "conflict",
+      "severity": "high",
+      "message": "Confirm that buyer article ART-2018 is factory item SHF-RCK-05 and that the SHF-RCK-05 BoM and routing apply: ART-2018 is printed as the item code on the AOI PO, the MWS PO has no item code (buyer_ref only), and no document maps it to a factory code. The plan uses the SHF-RCK-05 BoM and routing under ART-2018 for both orders (430 pcs total).",
+      "sources": [
+        {
+          "document": "customer_po_AOI-PO-2026-4330.pdf",
+          "field": "lines[0].item_code",
+          "value": "ART-2018",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "customer_po_MWS5934.pdf",
+          "field": "lines[0].buyer_ref",
+          "value": "ART-2018",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "bom_sapb1_export.xlsx",
+          "field": "products",
+          "value": "SHF-RCK-05, SA-UPR-1800, SA-SHF-900",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "routing_sapb1_stages.xlsx",
+          "field": "item",
+          "value": "SHF-RCK-05",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "Confirm the calendar: the capacity plan marks 2026-12-26 (Boxing Day) and 2027-01-01 (New Year's Day) as working days, but they are public holidays and the policy makes them non-working unless the factory manager approves a substitute in writing. The plan treats both as non-working.",
+      "sources": [
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "calendar",
+          "value": "2026-12-26, 2027-01-01 marked working",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "section 6",
+          "value": "Public and Poya holidays are non-working unless manager approves substitute",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": "Plan treats both dates as holidays; the schedule finishes on 2026-12-12 either way."
+    },
+    {
+      "flag_id": "F4",
+      "type": "conflict",
+      "severity": "medium",
+      "message": "Confirm the work centre for PRD-857 laser cutting: the WIP report shows PRS-01 (55% efficiency alternate) while the routing and PRD-366 use LAS-01. The plan loads PRD-857 on PRS-01 at the printed 2854 remaining minutes.",
+      "sources": [
+        {
+          "document": "daily_production_report_2026-11-28.xlsx",
+          "field": "lines[PRD-857].work_centre",
+          "value": "PRS-01",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "routing_sapb1_stages.xlsx",
+          "field": "SHF-RCK-05 seq 10 work_centre",
+          "value": "LAS-01",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start 2026-11-30: the production report is dated 2026-11-28 from its file name (no date printed), a Saturday, so the next working day is Monday 2026-11-30.",
+    "The stock report has no as-of date; its quantities are taken as current. PWD-GRY on-hand is 733.75 kg (the 120 kg on order is excluded). Open PO 681 (120 kg, ETA 2026-11-30) is not needed to cover demand, so no shortage or suggested PO arises.",
+    "Stock reserved quantities are taken from the committed column. No lots are on hold or expired. Stock remarks do not change usable quantities.",
+    "Both customer PO lines are planned under item ART-2018 (430 pcs in total: 270 AOI, 160 MWS), using the SHF-RCK-05 BoM and routing as a provisional mapping; see flag F2.",
+    "Sub-assemblies SA-UPR-1800 and SA-SHF-900 have no routing and are made within the parent's operations; their materials are exploded through the BoM.",
+    "Routing used as printed: Laser cutting LAS-01 (6.5 min/unit, 45 min setup), Welding WLD-01 (5.0, 30), Powder coating PWC-01 (4.5, 60), Packing PCK-01 (4.0, 15).",
+    "Overtime is applied only to LAS-01 laser cutting (seq 10) for WO-001 and WO-002, staying within the 2 h/day and 12 h/week limits and the 60 h/7-day limit; no Sunday work is scheduled. Welding, powder coating and packing run on regular time.",
+    "WIP: PRD-366 on LAS-01 (40 pcs, 306 min remaining) and PRD-857 on PRS-01 (1570 pcs, 2854 min remaining) are loaded at the printed load minutes.",
+    "The LAS-01 breakdown on 2026-11-21 is Closed with no expected-return date, so no downtime is applied. No work centre is DOWN.",
+    "Supplier invoice INV/26/8459 (CR sheet, lot STL-26541, supplied 2026-11-26) is a past receipt that quotes buyer order 380, not an open PO; it is not used for planning. Its item is not mapped to a master-data code and it does not affect this plan.",
+    "On the AOI PO the customer is read as Atlas Office Interiors and the factory as Meridian Steelcraft, consistent with PO 681 and the invoice.",
+    "No variant colour or size breakdown is printed on either PO, so variant is null and bom_version is null.",
+    "Supplier PO 681 is treated as the supplier record; its supplier lead time is not known, so no supplier options are given to MRP.",
+    "Checked, not flagged (Report arithmetic off by rejects (1568 vs printed 1570) is on the Not-flags list; it is not a real problem for the plan.): Confirm the PRD-857 remaining quantity: planned 3050 minus completed 1480 minus rejected 2 gives 1568, but the report prints 1570 (PRD-366 follows the same pattern). The plan uses the printed 1570 and 2854 minutes."
+  ],
+  "rationale": "Both customer PO lines are planned as ART-2018 work orders (MWS5934 160 pcs due 2026-12-08 as WO-001; AOI/PO/2026/4330 270 pcs due 2026-12-12 as WO-002), matching the quantities on the customer POs. The SHF-RCK-05 BoM and routing are applied under ART-2018 because they are the only BoM and routing in the bundle, and that mapping is the main item to confirm (F2). Material is sufficient from stock for both orders, so no shortage or purchase order is raised, and the open PO 681 is not needed. The schedule meets both due dates, but only with voluntary overtime on the laser cutter (LAS-01), which needs approval (F1) and stays within the policy limits. The PRD-857 work centre and remaining-quantity discrepancies are left as printed and flagged for confirmation, and the 26 Dec and 1 Jan calendar dates are treated as holidays pending the manager's confirmation.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 1,
+    "issues": [
+      "[rule_check:qty_mismatch] ART-2018: work orders plan 430 but the customer POs order 270",
+      "[dropped flag F5 conflict: Report arithmetic off by rejects (1568 vs printed 1570) is on the Not-flags list; it is not a real problem for the plan.] removed from the plan; do not raise it again",
+      "rule_check's qty_mismatch (medium) compares the combined 430 pcs on ART-2018 against the AOI PO alone (270). Each customer PO line is planned at its ordered quantity (MWS5934 160 pcs, AOI/PO/2026/4330 270 pcs), so this is not a plan error. Keep the per-PO quantities and note the tool's comparison in the rationale for the human."
+    ],
+    "open_issues": []
+  }
+}

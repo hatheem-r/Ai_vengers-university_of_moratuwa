@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "A_S4_messy",
+  "system_id": "B-H",
+  "created_at": "2026-11-29T17:00:42.320335+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "LEG-LDS-BLK",
+      "qty": 3240.0,
+      "uom": "pcs",
+      "customer_po": "KSW/26/4743",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 324,
+          "M": 972,
+          "L": 972,
+          "XL": 648,
+          "XXL": 324
+        }
+      },
+      "bom_version": "v1",
+      "priority": 1,
+      "due_date": "2026-12-17",
+      "planned_start": "2026-12-07T08:00:00+05:30",
+      "planned_finish": "2026-12-17T08:31:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-07T08:00:00+05:30",
+          "end": "2026-12-08T11:52:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-09T14:44:00+05:30",
+          "end": "2026-12-15T14:25:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-15T14:25:00+05:30",
+          "end": "2026-12-17T08:31:00+05:30",
+          "qty": 3240.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "Cotton spandex jersey 240 gsm, Black",
+      "uom": "kg",
+      "required_qty": 748.44,
+      "on_hand_qty": 1217.1,
+      "reserved_qty": 122.13,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Export carton 5-ply 60x40x30",
+      "uom": "pcs",
+      "required_qty": 68.0,
+      "on_hand_qty": 121.0,
+      "reserved_qty": 9.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Hang tag with barcode",
+      "uom": "pcs",
+      "required_qty": 3273.0,
+      "on_hand_qty": 5891.0,
+      "reserved_qty": 352.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Polybag 30x40 cm, printed warning",
+      "uom": "pcs",
+      "required_qty": 3273.0,
+      "on_hand_qty": 6505.0,
+      "reserved_qty": 427.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed care label",
+      "uom": "pcs",
+      "required_qty": 3273.0,
+      "on_hand_qty": 7314.0,
+      "reserved_qty": 331.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Sewing thread poly 40/2, 5000 m cone",
+      "uom": "cone",
+      "required_qty": 86.0,
+      "on_hand_qty": 192.0,
+      "reserved_qty": 12.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Waistband elastic 30 mm",
+      "uom": "m",
+      "required_qty": 2502.9,
+      "on_hand_qty": 5378.06,
+      "reserved_qty": 492.1,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Woven main label",
+      "uom": "pcs",
+      "required_qty": 3273.0,
+      "on_hand_qty": 6360.0,
+      "reserved_qty": 520.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "machine_down",
+      "severity": "high",
+      "message": "LINE-3 (Flatlock FL-305) is down until 11 Dec 2026 with the repair still open; WIP order WH/MO/00687 (630 pcs balance) on LINE-3 cannot run until then, so confirm the repair date or move that WIP to LINE-1/LINE-2.",
+      "sources": [
+        {
+          "document": "maintenance_log.xlsx",
+          "field": "Status",
+          "value": "Open - awaiting repair",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "maintenance_log.xlsx",
+          "field": "Expected return",
+          "value": "2026-12-11",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "Status",
+          "value": "DOWN - see maintenance log",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": "WO-001 sewing is planned on LINE-1 (alternate listed in the capacity plan), so it is not affected."
+    },
+    {
+      "flag_id": "F2",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "The buyer's PO carries a handwritten note 'pls confirm ex-fty date'; confirm the 17 Dec 2026 ex-factory date with the buyer, since the plan finishes on 17 Dec with almost no slack.",
+      "sources": [
+        {
+          "document": "customer_po_KSW-26-4743.pdf",
+          "field": "delivery_date",
+          "value": "2026-12-17",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start 7 Dec 2026: latest report is the 5 Dec hourly report (Saturday), 6 Dec is Sunday.",
+    "Item code LEG-LDS-BLK mapped from style SC-LEG-308 (stock/WIP reports); holidays 23 Dec (Poya) and 25 Dec (Christmas) excluded; Sundays are rest days.",
+    "Stock remarks (shade variation keep-aside on FAB-26951, partly wet, count pending) do not change usable quantity; the cotton spandex requirement of 748.44 kg needs the 486.84 kg lot FAB-26951 in addition to FAB-26170 (608.13 kg usable), so confirm that lot is usable for this order.",
+    "Woven main label stock is shown in Thousand; converted to 6360 pcs on hand and 520 pcs reserved.",
+    "Cotton spandex stock is two lots (FAB-26170 730.26 kg, FAB-26951 486.84 kg) summed.",
+    "Sewing routed to LINE-1 (alternate of LINE-3) at 62% efficiency; no overtime used.",
+    "WIP from the 5 Dec hourly report loaded by balance to sew x SAM on each line.",
+    "Polybag PO P00720 (1000 pcs, ETA printed 12/07/2026) is not needed: usable polybag stock covers the requirement; ETA read as DD/MM and left unresolved.",
+    "Thread invoice SI/26/2145 (192 cones, lot THR-26700) matches stock on hand; it quotes PO P00327, not in the bundle, which is not a problem for this plan."
+  ],
+  "rationale": "One work order (WO-001, 3240 pcs leggings, 5 sizes, due 17 Dec) is planned from the customer PO. All materials are covered by usable stock, so there are no shortages and no purchase orders. Cutting runs on CUT-01 (7-8 Dec), sewing moves from the routed LINE-3 to LINE-1 because the Flatlock breakdown keeps LINE-3 down until 11 Dec (9-15 Dec), and packing finishes on PACK-01 at 08:31 on 17 Dec, on time with no overtime. The schedule leaves almost no slack, so the ex-factory date needs confirming with the buyer.",
+  "checker": null
+}

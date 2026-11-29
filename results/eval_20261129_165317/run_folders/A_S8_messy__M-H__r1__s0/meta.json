@@ -1,0 +1,65 @@
+{
+  "run_id": "A_S8_messy__M-H__r1__s0",
+  "status": "completed",
+  "plan_version": 1,
+  "error": null,
+  "updated_at": "2026-11-29T17:28:47.727747+05:30",
+  "metrics": {
+    "events": 60,
+    "llm_calls": 17,
+    "tool_calls": 4,
+    "tool_calls_by_tool": {
+      "mrp_tool": 1,
+      "schedule_tool": 2,
+      "rule_check": 1
+    },
+    "input_tokens": 161128,
+    "cached_input_tokens": 110966,
+    "output_tokens": 41483,
+    "tokens": 202611,
+    "cost_usd": 0.02812,
+    "cost_complete": true,
+    "llm_latency_ms": 198016,
+    "wall_seconds": 1195.004,
+    "active_seconds": 1195.003,
+    "handoffs": 3,
+    "revisions": 0,
+    "errors": 1,
+    "by_agent": {
+      "intake": {
+        "llm_calls": 12,
+        "input_tokens": 38254,
+        "output_tokens": 19168,
+        "cost_usd": 0.011033
+      },
+      "planner": {
+        "llm_calls": 4,
+        "input_tokens": 106710,
+        "output_tokens": 16123,
+        "cost_usd": 0.011971
+      },
+      "checker": {
+        "llm_calls": 1,
+        "input_tokens": 16164,
+        "output_tokens": 6192,
+        "cost_usd": 0.005116
+      }
+    },
+    "status": "completed"
+  },
+  "config": {
+    "mode": "multi_agent",
+    "model_profile": "haiku",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 600000,
+      "max_seconds": 600.0
+    },
+    "seed": 0,
+    "system_id": "M-H"
+  },
+  "system_id": "M-H",
+  "bundle_id": "A_S8_messy",
+  "started_at": "2026-11-29T17:08:52.722441+05:30"
+}

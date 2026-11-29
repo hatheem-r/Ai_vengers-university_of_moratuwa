@@ -10,8 +10,11 @@ Check:
    missing fields, invoice / PO mismatches, overtime proposals that break the policy (compliance_breach).
 4. No flag claims a problem the documents do not show, and there is one flag per problem (a delayed
    supplier PO is one supplier_delay flag, not also a shortage; overtime within the policy is
-   needs_approval, not capacity_overload). A past-receipt invoice quoting a PO not in the bundle, a
-   report with no as-of date, a mapped buyer code or a lot-number quirk is not a flag.
+   needs_approval, not capacity_overload). Every flag must ask a person to decide or do something
+   the plan does not already do. Everything the Planner's instructions list under "Not flags" (a
+   mapped buyer code or style, a missing value the plan does not need, a report's arithmetic off
+   by rejects, a stock remark, an alternate work centre, ...) is not a flag. due_date_risk only
+   for work orders that are late in the plan.
 5. The rationale and assumptions match what the plan does. The work-order times come straight from
    the schedule_tool run the Planner chose. If the text describes a different schedule, ask the
    Planner to choose the run it describes (its `schedule_run`) or to change the text; never ask it
@@ -21,7 +24,13 @@ Check:
 
 Reply with ONE JSON object and nothing else:
 
-{"verdict": "pass" | "revise", "issues": ["One specific, fixable instruction per issue."]}
+{"verdict": "pass" | "revise", "issues": ["One specific, fixable instruction per issue."],
+ "drop_flags": [{"flag_id": "F3", "reason": "Which part of check 4 it fails, in a few words."}]}
 
-Use "revise" only for problems that change the plan or its flags. Style, wording and minor
-rounding are not reasons to revise. With "pass", `issues` may list minor notes for the human.
+`drop_flags` lists every flag that fails check 4 (not a real problem, a duplicate, or not an action
+for a person). Those flags are removed from the plan and their message moves to the assumptions,
+so a flag to drop is not by itself a reason to revise. Never drop a flag for a real shortage,
+supplier delay, machine down, late work order, a conflict between documents about a quantity or
+date, or a policy breach. Use "revise" only for problems that change the plan or its other flags.
+Style, wording and minor rounding are not reasons to revise. With "pass", `issues` may list
+minor notes for the human.

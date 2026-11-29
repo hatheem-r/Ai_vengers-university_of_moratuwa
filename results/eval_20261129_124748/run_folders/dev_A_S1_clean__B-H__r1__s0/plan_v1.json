@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_A_S1_clean",
+  "system_id": "B-H",
+  "created_at": "2026-11-29T12:48:43.439488+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "SC-LEG-308",
+      "qty": 2760.0,
+      "uom": "pcs",
+      "customer_po": "NWO-PO-2408",
+      "variant": {
+        "colour": "Black",
+        "size": null,
+        "sizes": {
+          "S": 276,
+          "M": 828,
+          "L": 828,
+          "XL": 552,
+          "XXL": 276
+        }
+      },
+      "bom_version": "v1",
+      "priority": 1,
+      "due_date": "2026-12-17",
+      "planned_start": "2026-12-07T08:00:00+05:30",
+      "planned_finish": "2026-12-14T13:34:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 10,
+          "operation": "Cutting",
+          "machine_id": "CUT-01",
+          "start": "2026-12-07T08:00:00+05:30",
+          "end": "2026-12-08T10:13:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 20,
+          "operation": "Sewing",
+          "machine_id": "LINE-1",
+          "start": "2026-12-08T10:51:00+05:30",
+          "end": "2026-12-12T12:53:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 30,
+          "operation": "Finishing and packing",
+          "machine_id": "PACK-01",
+          "start": "2026-12-12T12:53:00+05:30",
+          "end": "2026-12-14T13:34:00+05:30",
+          "qty": 2760.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "CTN-5PLY",
+      "uom": "pcs",
+      "required_qty": 58.0,
+      "on_hand_qty": 90.0,
+      "reserved_qty": 9.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "ELS-30MM",
+      "uom": "m",
+      "required_qty": 2132.1,
+      "on_hand_qty": 4586.79,
+      "reserved_qty": 386.49,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "FAB-SPX-BLK",
+      "uom": "kg",
+      "required_qty": 637.56,
+      "on_hand_qty": 1315.76,
+      "reserved_qty": 85.46,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "LBL-CARE",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5580.0,
+      "reserved_qty": 459.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "LBL-MAIN",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5125.0,
+      "reserved_qty": 203.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "PLY-BAG",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 4153.0,
+      "reserved_qty": 168.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "TAG-HNG",
+      "uom": "pcs",
+      "required_qty": 2788.0,
+      "on_hand_qty": 5602.0,
+      "reserved_qty": 430.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "THR-PL-40",
+      "uom": "cone",
+      "required_qty": 73.0,
+      "on_hand_qty": 128.0,
+      "reserved_qty": 5.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    }
+  ],
+  "shortages": [],
+  "suggested_pos": [],
+  "flags": [],
+  "assumptions": [
+    "Planning start 2026-12-07: the latest report is the hourly sewing report dated 05/12/2026 (Saturday); 06/12 is Sunday, so the first working day is Monday 07/12. The stock report has no as-of date.",
+    "PO style printed as 'SC-LEG-30' with '8' on the next line, read as SC-LEG-308 (matches BoM, routing and bulletin).",
+    "Stock: usable = on hand minus reserved for all BoM items; no quality hold or expired lots reported. Required quantities: FAB-SPX-BLK 637.56 kg, ELS-30MM 2132.1 m, THR-PL-40 73 cones, labels 2788 pcs each, PLY-BAG and TAG-HNG 2788 pcs, CTN-5PLY 58 pcs (stock 81 usable, so the open PO P00805 is not needed for WO-001).",
+    "Supplier invoice INV/26/3931 (Lanka Trims, lot LBL-26050, 5125 pcs) matches the stock report quantity and is a past receipt; it quotes order P00314, which is not in the bundle. Not a planning issue.",
+    "PO P00805 (PackPro, 25 pcs CTN-5PLY) dates read as US format (12/08/2026 = 8 Dec 2026, order deadline 2 Dec 2026); arrival is before the sewing need anyway.",
+    "Work-in-progress loaded from the hourly report 'Open orders' balance-to-sew: LINE-3 230 pcs (WH/MO/00707, SAM 11.4), LINE-1 1140 pcs (WH/MO/00323, SAM 9.2), LINE-2 190 pcs (WH/MO/00805, SAM 18.5). The 60 pcs sewn but not packed on WH/MO/00707 are not loaded on PACK-01.",
+    "Holidays: Poya day 23 Dec 2026 and Christmas 25 Dec 2026 are non-working; Sundays are the weekly rest day. Shift 08:00-17:00 with lunch, 480 regular minutes per day.",
+    "Overtime not used; WO-001 finishes on time without it. Sewing is scheduled on LINE-1 (listed alternate for LINE-3) to fit the WIP load; the routing still names LINE-3.",
+    "Maintenance log: the only entry (BH-201 buttonhole machine, LINE-2, 28/11/2026) is closed, so no downtime is applied."
+  ],
+  "rationale": "One work order for the 2,760-piece customer PO NWO-PO-2408 (SC-LEG-308, Black, S-XXL, due 17 Dec 2026). All BoM materials are covered from usable stock, so material is ready on 7 Dec with no purchase needed. The finite schedule runs cutting on CUT-01 (7-8 Dec), sewing on LINE-1 (8-12 Dec, after the existing WIP on the lines), and packing on PACK-01 (12-14 Dec), finishing 14 Dec, three days before the ex-factory date. Overtime is not needed, so no policy limit is approached. The one choice was to sew on the alternate line LINE-1 rather than the routed LINE-3, which the capacity plan allows.",
+  "checker": null
+}

@@ -1,0 +1,521 @@
+{
+  "by_mess_level": [
+    {
+      "cost_mean_usd": 0.17694,
+      "failed_runs": 0,
+      "latency_max_s": 53.201,
+      "latency_median_s": 53.201,
+      "mess_level": "clean",
+      "metrics": {
+        "false_flags_mean": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 0.5,
+        "q7": 0.0
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 66.75,
+      "pqs_std": 0.0,
+      "q1": null,
+      "run_success_rate": 1.0,
+      "system_id": "B",
+      "tokens_mean": 181086.0
+    },
+    {
+      "cost_mean_usd": 0.14964,
+      "failed_runs": 0,
+      "latency_max_s": 55.997,
+      "latency_median_s": 55.997,
+      "mess_level": "messy",
+      "metrics": {
+        "false_flags_mean": 2.0,
+        "q2": 0.14285714285714285,
+        "q3": 0.0,
+        "q3_recall": 0.0,
+        "q4": 0.0,
+        "q5": 1.0,
+        "q6": 0.0,
+        "q7": 0.6666666666666666
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 33.20238095238095,
+      "pqs_std": 0.0,
+      "q1": null,
+      "run_success_rate": 1.0,
+      "system_id": "B",
+      "tokens_mean": 161717.0
+    },
+    {
+      "cost_mean_usd": 0.109369,
+      "failed_runs": 0,
+      "latency_max_s": 40.861,
+      "latency_median_s": 40.861,
+      "mess_level": "typical",
+      "metrics": {
+        "false_flags_mean": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 0.75,
+        "q6": 0.5,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 87.0625,
+      "pqs_std": 0.0,
+      "q1": null,
+      "run_success_rate": 1.0,
+      "system_id": "B",
+      "tokens_mean": 116101.0
+    },
+    {
+      "cost_mean_usd": 0.631741,
+      "failed_runs": 0,
+      "latency_max_s": 186.43,
+      "latency_median_s": 186.43,
+      "mess_level": "clean",
+      "metrics": {
+        "false_flags_mean": 6.0,
+        "q1": 0.7116564417177913,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 0.0,
+        "q7": 0.0
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 52.5,
+      "pqs_std": 0.0,
+      "q1": 0.7116564417177913,
+      "run_success_rate": 1.0,
+      "system_id": "M-S",
+      "tokens_mean": 309711.0
+    },
+    {
+      "cost_mean_usd": 0.455746,
+      "failed_runs": 0,
+      "latency_max_s": 127.07,
+      "latency_median_s": 127.07,
+      "mess_level": "messy",
+      "metrics": {
+        "false_flags_mean": 7.0,
+        "q1": 0.6012121212121212,
+        "q2": 0.0,
+        "q3": 0.0,
+        "q3_recall": 0.0,
+        "q4": 0.0,
+        "q5": 1.0,
+        "q6": 0.0,
+        "q7": 0.6666666666666666
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 25.416666666666664,
+      "pqs_std": 0.0,
+      "q1": 0.6012121212121212,
+      "run_success_rate": 1.0,
+      "system_id": "M-S",
+      "tokens_mean": 215496.0
+    },
+    {
+      "cost_mean_usd": 0.267667,
+      "failed_runs": 0,
+      "latency_max_s": 64.1,
+      "latency_median_s": 64.1,
+      "mess_level": "typical",
+      "metrics": {
+        "false_flags_mean": 3.0,
+        "q1": 0.8259023354564756,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 0.75,
+        "q6": 0.5,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 83.0625,
+      "pqs_std": 0.0,
+      "q1": 0.8259023354564756,
+      "run_success_rate": 1.0,
+      "system_id": "M-S",
+      "tokens_mean": 109659.0
+    }
+  ],
+  "by_scenario": [
+    {
+      "cost_mean_usd": 0.17694,
+      "failed_runs": 0,
+      "latency_max_s": 53.201,
+      "latency_median_s": 53.201,
+      "metrics": {
+        "false_flags_mean": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 0.5,
+        "q7": 0.0
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 66.75,
+      "pqs_std": 0.0,
+      "q1": null,
+      "run_success_rate": 1.0,
+      "scenario": "S1",
+      "system_id": "B",
+      "tokens_mean": 181086.0
+    },
+    {
+      "cost_mean_usd": 0.109369,
+      "failed_runs": 0,
+      "latency_max_s": 40.861,
+      "latency_median_s": 40.861,
+      "metrics": {
+        "false_flags_mean": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 0.75,
+        "q6": 0.5,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 87.0625,
+      "pqs_std": 0.0,
+      "q1": null,
+      "run_success_rate": 1.0,
+      "scenario": "S3",
+      "system_id": "B",
+      "tokens_mean": 116101.0
+    },
+    {
+      "cost_mean_usd": 0.14964,
+      "failed_runs": 0,
+      "latency_max_s": 55.997,
+      "latency_median_s": 55.997,
+      "metrics": {
+        "false_flags_mean": 2.0,
+        "q2": 0.14285714285714285,
+        "q3": 0.0,
+        "q3_recall": 0.0,
+        "q4": 0.0,
+        "q5": 1.0,
+        "q6": 0.0,
+        "q7": 0.6666666666666666
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 33.20238095238095,
+      "pqs_std": 0.0,
+      "q1": null,
+      "run_success_rate": 1.0,
+      "scenario": "S5",
+      "system_id": "B",
+      "tokens_mean": 161717.0
+    },
+    {
+      "cost_mean_usd": 0.631741,
+      "failed_runs": 0,
+      "latency_max_s": 186.43,
+      "latency_median_s": 186.43,
+      "metrics": {
+        "false_flags_mean": 6.0,
+        "q1": 0.7116564417177913,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 1.0,
+        "q6": 0.0,
+        "q7": 0.0
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 52.5,
+      "pqs_std": 0.0,
+      "q1": 0.7116564417177913,
+      "run_success_rate": 1.0,
+      "scenario": "S1",
+      "system_id": "M-S",
+      "tokens_mean": 309711.0
+    },
+    {
+      "cost_mean_usd": 0.267667,
+      "failed_runs": 0,
+      "latency_max_s": 64.1,
+      "latency_median_s": 64.1,
+      "metrics": {
+        "false_flags_mean": 3.0,
+        "q1": 0.8259023354564756,
+        "q2": 1.0,
+        "q3": 1.0,
+        "q3_recall": 1.0,
+        "q4": 1.0,
+        "q5": 0.75,
+        "q6": 0.5,
+        "q7": 1.0
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 83.0625,
+      "pqs_std": 0.0,
+      "q1": 0.8259023354564756,
+      "run_success_rate": 1.0,
+      "scenario": "S3",
+      "system_id": "M-S",
+      "tokens_mean": 109659.0
+    },
+    {
+      "cost_mean_usd": 0.455746,
+      "failed_runs": 0,
+      "latency_max_s": 127.07,
+      "latency_median_s": 127.07,
+      "metrics": {
+        "false_flags_mean": 7.0,
+        "q1": 0.6012121212121212,
+        "q2": 0.0,
+        "q3": 0.0,
+        "q3_recall": 0.0,
+        "q4": 0.0,
+        "q5": 1.0,
+        "q6": 0.0,
+        "q7": 0.6666666666666666
+      },
+      "n_runs": 1,
+      "pass_rate": 0.0,
+      "pqs_mean": 25.416666666666664,
+      "pqs_std": 0.0,
+      "q1": 0.6012121212121212,
+      "run_success_rate": 1.0,
+      "scenario": "S5",
+      "system_id": "M-S",
+      "tokens_mean": 215496.0
+    }
+  ],
+  "config": {
+    "bundles": [
+      "dev_A_S1_clean",
+      "dev_B_S3_typical",
+      "dev_C_S5_messy"
+    ],
+    "completed_runs": 6,
+    "eval_id": "eval_20261127_102156",
+    "fake": false,
+    "planned_runs": 6,
+    "systems": [
+      {
+        "mode": "baseline",
+        "model_profile": "sonnet",
+        "repeats": 1,
+        "system_id": "B"
+      },
+      {
+        "mode": "multi_agent",
+        "model_profile": "sonnet",
+        "repeats": 1,
+        "system_id": "M-S"
+      }
+    ]
+  },
+  "created_at": "2026-11-27T05:00:44.204766+00:00",
+  "eval_id": "eval_20261127_102156",
+  "failed_runs": [],
+  "human": {
+    "bundles": 0,
+    "hourly_rate_lkr": null,
+    "participants": 0,
+    "rate_source": null,
+    "results": [],
+    "summary": null
+  },
+  "is_mock": false,
+  "limitations": [
+    "All bundles are synthetic, generated in 3 ERP styles (Odoo, SAP Business One, Tally); results show performance on this data, not on real factory documents.",
+    "pqs is Q2-Q7 with the false-flag penalty (weight 80), the same for every system. Q1 (extraction F1) is reported separately for the multi-agent systems only, because the single-agent baseline produces no separate extraction; pqs_with_q1 is the full 95-weight score.",
+    "A failed run counts as pqs 0 and does not pass.",
+    "The first plan is approved automatically; human review time is not part of latency.",
+    "Schedule feasibility checks work-centre overlaps, downtime and material readiness. Material readiness dates come from the reference solver. Shift hours and rest days are not re-checked.",
+    "A work order that finishes earlier than the answer key and on time is not penalised (the key comes from a simple greedy solver).",
+    "Model output is not deterministic; systems with 3 repeats are averaged per bundle."
+  ],
+  "overall": [
+    {
+      "cost_mean_usd": 0.14531633333333333,
+      "failed_runs": 0,
+      "latency_max_s": 55.997,
+      "latency_median_s": 53.201,
+      "metrics": {
+        "false_flags_mean": 1.3333333333333333,
+        "q2": 0.7142857142857143,
+        "q3": 0.6666666666666666,
+        "q3_recall": 0.6666666666666666,
+        "q4": 0.6666666666666666,
+        "q5": 0.9166666666666666,
+        "q6": 0.3333333333333333,
+        "q7": 0.5555555555555556
+      },
+      "n_runs": 3,
+      "pass_rate": 0.0,
+      "pqs_mean": 62.33829365079365,
+      "pqs_std": 22.208488927129416,
+      "run_success_rate": 1.0,
+      "system_id": "B",
+      "tokens_mean": 152968.0
+    },
+    {
+      "cost_mean_usd": 0.451718,
+      "failed_runs": 0,
+      "latency_max_s": 186.43,
+      "latency_median_s": 127.07,
+      "metrics": {
+        "false_flags_mean": 5.333333333333333,
+        "q1": 0.7129236327954627,
+        "q2": 0.6666666666666666,
+        "q3": 0.6666666666666666,
+        "q3_recall": 0.6666666666666666,
+        "q4": 0.6666666666666666,
+        "q5": 0.9166666666666666,
+        "q6": 0.16666666666666666,
+        "q7": 0.5555555555555556
+      },
+      "n_runs": 3,
+      "pass_rate": 0.0,
+      "pqs_mean": 53.65972222222222,
+      "pqs_std": 23.548096057475618,
+      "run_success_rate": 1.0,
+      "system_id": "M-S",
+      "tokens_mean": 211622.0
+    }
+  ],
+  "paired": [
+    {
+      "a": "M-S",
+      "b": "B",
+      "losses": 3,
+      "mean_pqs_diff": -8.678571428571429,
+      "n_bundles": 3,
+      "tie_threshold_points": 2,
+      "ties": 0,
+      "wilcoxon_p": null,
+      "wilcoxon_status": "not_run_fewer_than_5_nonzero_pairs",
+      "wins": 0
+    }
+  ],
+  "runs": [
+    {
+      "bundle_id": "dev_A_S1_clean",
+      "cost_usd": 0.17694,
+      "latency_s": 53.201,
+      "passed": false,
+      "pqs": 66.75,
+      "repeat": 1,
+      "run_id": "dev_A_S1_clean__B__r1__s0",
+      "success": true,
+      "system_id": "B",
+      "tokens": 181086
+    },
+    {
+      "bundle_id": "dev_A_S1_clean",
+      "cost_usd": 0.631741,
+      "latency_s": 186.43,
+      "passed": false,
+      "pqs": 52.5,
+      "repeat": 1,
+      "run_id": "dev_A_S1_clean__M-S__r1__s0",
+      "success": true,
+      "system_id": "M-S",
+      "tokens": 309711
+    },
+    {
+      "bundle_id": "dev_B_S3_typical",
+      "cost_usd": 0.109369,
+      "latency_s": 40.861,
+      "passed": false,
+      "pqs": 87.0625,
+      "repeat": 1,
+      "run_id": "dev_B_S3_typical__B__r1__s0",
+      "success": true,
+      "system_id": "B",
+      "tokens": 116101
+    },
+    {
+      "bundle_id": "dev_B_S3_typical",
+      "cost_usd": 0.267667,
+      "latency_s": 64.1,
+      "passed": false,
+      "pqs": 83.0625,
+      "repeat": 1,
+      "run_id": "dev_B_S3_typical__M-S__r1__s0",
+      "success": true,
+      "system_id": "M-S",
+      "tokens": 109659
+    },
+    {
+      "bundle_id": "dev_C_S5_messy",
+      "cost_usd": 0.14964,
+      "latency_s": 55.997,
+      "passed": false,
+      "pqs": 33.20238095238095,
+      "repeat": 1,
+      "run_id": "dev_C_S5_messy__B__r1__s0",
+      "success": true,
+      "system_id": "B",
+      "tokens": 161717
+    },
+    {
+      "bundle_id": "dev_C_S5_messy",
+      "cost_usd": 0.455746,
+      "latency_s": 127.07,
+      "passed": false,
+      "pqs": 25.416666666666664,
+      "repeat": 1,
+      "run_id": "dev_C_S5_messy__M-S__r1__s0",
+      "success": true,
+      "system_id": "M-S",
+      "tokens": 215496
+    }
+  ],
+  "scalability": [],
+  "status": "complete",
+  "systems": [
+    {
+      "label": "Single agent",
+      "mode": "baseline",
+      "model_profile": "sonnet",
+      "models": {
+        "agent": "claude-sonnet-5-5"
+      },
+      "repeats": 1,
+      "system_id": "B"
+    },
+    {
+      "label": "Multi-agent (all Sonnet)",
+      "mode": "multi_agent",
+      "model_profile": "sonnet",
+      "models": {
+        "checker": "claude-sonnet-5-5",
+        "intake": "claude-sonnet-5-5",
+        "planner": "claude-sonnet-5-5"
+      },
+      "repeats": 1,
+      "system_id": "M-S"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "dev_C_S5_messy",
+  "system_id": "M-S",
+  "created_at": "2026-11-27T13:55:51.235581+05:30",
+  "planning_start": "2026-12-07",
+  "work_orders": [
+    {
+      "wo_id": "WO-001",
+      "item_code": "Ceylon black tea BOP 200 g carton",
+      "qty": 28800.0,
+      "uom": "pcs",
+      "customer_po": "LSM/PO/3403",
+      "variant": {
+        "colour": null,
+        "size": null,
+        "sizes": {}
+      },
+      "bom_version": "B-2026",
+      "priority": 1,
+      "due_date": "2026-12-14",
+      "planned_start": "2026-12-16T08:00:00+05:30",
+      "planned_finish": "2026-12-19T15:16:00+05:30",
+      "is_late": true,
+      "days_late": 5,
+      "operations": [
+        {
+          "seq": 1,
+          "operation": "Blending",
+          "machine_id": "BLD-01",
+          "start": "2026-12-16T08:00:00+05:30",
+          "end": "2026-12-17T08:40:00+05:30",
+          "qty": 28800.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 2,
+          "operation": "Filling and sealing",
+          "machine_id": "FIL-01",
+          "start": "2026-12-17T08:40:00+05:30",
+          "end": "2026-12-19T11:16:00+05:30",
+          "qty": 28800.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 3,
+          "operation": "Carton packing",
+          "machine_id": "PKG-01",
+          "start": "2026-12-19T11:16:00+05:30",
+          "end": "2026-12-19T15:16:00+05:30",
+          "qty": 28800.0,
+          "uses_overtime": false
+        }
+      ]
+    },
+    {
+      "wo_id": "WO-002",
+      "item_code": "Ceylon black tea BOP 100 g carton",
+      "qty": 33600.0,
+      "uom": "pcs",
+      "customer_po": "LSM/PO/8155",
+      "variant": {
+        "colour": null,
+        "size": null,
+        "sizes": {}
+      },
+      "bom_version": "B-2026",
+      "priority": 2,
+      "due_date": "2026-12-15",
+      "planned_start": "2026-12-07T08:00:00+05:30",
+      "planned_finish": "2026-12-10T11:45:00+05:30",
+      "is_late": false,
+      "days_late": 0,
+      "operations": [
+        {
+          "seq": 1,
+          "operation": "Blending",
+          "machine_id": "BLD-01",
+          "start": "2026-12-07T08:00:00+05:30",
+          "end": "2026-12-07T15:05:00+05:30",
+          "qty": 33600.0,
+          "uses_overtime": false
+        },
+        {
+          "seq": 2,
+          "operation": "Filling and sealing",
+          "machine_id": "FIL-01",
+          "start": "2026-12-07T15:05:00+05:30",
+          "end": "2026-12-09T17:05:00+05:30",
+          "qty": 33600.0,
+          "uses_overtime": true
+        },
+        {
+          "seq": 3,
+          "operation": "Carton packing",
+          "machine_id": "PKG-01",
+          "start": "2026-12-10T08:00:00+05:30",
+          "end": "2026-12-10T11:45:00+05:30",
+          "qty": 33600.0,
+          "uses_overtime": false
+        }
+      ]
+    }
+  ],
+  "material_requirements": [
+    {
+      "item_code": "Bulk black tea BOP grade",
+      "uom": "kg",
+      "required_qty": 9256.8,
+      "on_hand_qty": 15295.72,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001",
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "Inner foil laminate, 100 g pouch",
+      "uom": "m",
+      "required_qty": 5537.28,
+      "on_hand_qty": 11232.48,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "Inner foil laminate, 200 g pouch",
+      "uom": "m",
+      "required_qty": 6229.44,
+      "on_hand_qty": 11646.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Printed box BOP 100 g",
+      "uom": "pcs",
+      "required_qty": 33936.0,
+      "on_hand_qty": 66841.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-002"
+      ]
+    },
+    {
+      "item_code": "Printed box BOP 200 g",
+      "uom": "pcs",
+      "required_qty": 29088.0,
+      "on_hand_qty": 8088.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 21000.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Shipper carton, 24 units",
+      "uom": "pcs",
+      "required_qty": 1201.0,
+      "on_hand_qty": 1860.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-001"
+      ]
+    },
+    {
+      "item_code": "Shipper carton, 48 units",
+      "uom": "pcs",
+      "required_qty": 700.0,
+      "on_hand_qty": 1474.0,
+      "reserved_qty": 0.0,
+      "on_order_qty": 0.0,
+      "net_shortage_qty": 0.0,
+      "for_work_orders": [
+        "WO-002"
+      ]
+    }
+  ],
+  "shortages": [
+    {
+      "item_code": "Printed box BOP 200 g",
+      "uom": "pcs",
+      "shortfall_qty": 21000.0,
+      "need_by": "2026-12-07",
+      "affected_work_orders": [
+        "WO-001"
+      ],
+      "cause": "supplier_delay"
+    }
+  ],
+  "suggested_pos": [
+    {
+      "item_code": "Printed box BOP 200 g",
+      "qty": 21000.0,
+      "uom": "pcs",
+      "supplier_id": null,
+      "need_by": "2026-12-07",
+      "expedite": true,
+      "reason": "Open PO PO/550/26-27 is only usable on 2026-12-16, after the need-by date 2026-12-07; order 21000 pcs elsewhere or accept the delay. Needs approval."
+    }
+  ],
+  "flags": [
+    {
+      "flag_id": "F1",
+      "type": "supplier_delay",
+      "severity": "high",
+      "message": "PO/550/26-27 (Kandy Print & Box, 25,000 Printed box BOP 200 g) slipped from 2026-12-08 to 2026-12-15 and is usable only from 2026-12-16. WO-001 is short 21,000 boxes until then. Ask the supplier for a part shipment now, or source the boxes elsewhere (MRP suggested an expedited PO for 21,000 pcs).",
+      "sources": [
+        {
+          "document": "supplier_email_PO-550-26-27.txt",
+          "field": "new_eta",
+          "value": "2026-12-15",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "purchase_order_PO-550-26-27.pdf",
+          "field": "expected_arrival_printed",
+          "value": "2026-12-08",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "godown_summary_tally.xlsx",
+          "field": "Printed box BOP 200 g qty",
+          "value": "8088",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F2",
+      "type": "due_date_risk",
+      "severity": "high",
+      "message": "WO-001 (28,800 x 200 g cartons, LSM/PO/3403) cannot start until 2026-12-16 because of the box shortage. It finishes 2026-12-19, 5 days after its 2026-12-14 shipment date. Agree a revised date with Lakeside, or secure boxes earlier.",
+      "sources": [
+        {
+          "document": "customer_po_LSM-PO-3403.pdf",
+          "field": "delivery_date",
+          "value": "2026-12-14",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "schedule_tool run 1",
+          "field": "WO-001 planned_finish",
+          "value": "2026-12-19T15:16:00+05:30",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    },
+    {
+      "flag_id": "F3",
+      "type": "needs_approval",
+      "severity": "medium",
+      "message": "The schedule uses overtime (up to 120 min/day) on BLD-01 and FIL-01 for WO-001 and WO-002. This is within policy HR-07 (max 2 h/day, 12 h/week, voluntary, paid at 125% or more). The factory manager must approve it and operators must agree to it.",
+      "sources": [
+        {
+          "document": "factory_policy_working_hours.pdf",
+          "field": "max_ot_hours_day / max_ot_hours_week",
+          "value": "2 / 12",
+          "page": null,
+          "row": null
+        },
+        {
+          "document": "capacity_shift_plan.xlsx",
+          "field": "ot_max_min_per_day",
+          "value": "120",
+          "page": null,
+          "row": null
+        }
+      ],
+      "needs_human": true,
+      "resolution": null
+    }
+  ],
+  "assumptions": [
+    "Planning start is Monday 2026-12-07. The latest report date is Sat 2026-12-05 and Sunday is non-working.",
+    "Calendar holidays 2026-12-23 (Poya) and 2026-12-25 (Christmas) are treated as non-working. Mon-Sat day shift.",
+    "No item codes are printed anywhere. Product and component names are used as printed. Buyer refs SKU2059 and SKU2058 are mapped to the 200 g and 100 g cartons (a mapping, not a flag).",
+    "The customer PO shipment date is used as the due date.",
+    "Both PO lines give no colour or size breakdown, so the variant is empty.",
+    "BoM quantities are per 1,000 pcs including process loss, so wastage_pct is 0.",
+    "The 200 kg of black tea in the Quality Hold Godown (RT-5146) is excluded from usable stock. Black tea is sufficient (9,257 kg needed vs 15,296 kg usable), so PO/884/26-27 (due 2026-12-08, 2,800 kg) is not needed to cover these orders.",
+    "The printed Due-on dates on the supplier POs do not match their 30-day credit terms. They are treated as delivery dates. PO/550 uses the supplier-email ETA of 2026-12-15.",
+    "Invoice TI/26/2404 is a past receipt of 66,841 Printed box BOP 100 g (already in stock) quoting an order not in the bundle. It is not treated as open supply.",
+    "Routing std_min_per_unit values are derived from rated speed (1/speed) and should be verified.",
+    "The FIL-02 WIP line (MJ/559, green tea, 13,180 pending) has no routing or SMV. The 0.03 min/unit of the black tea 100 g filling step was used as a proxy. No job in this plan runs on FIL-02, so the schedule is not affected.",
+    "FIL-01 WIP (MJ/344, 8,180 pending at 0.036 min/unit) is loaded before the new jobs.",
+    "BLD-01 is treated as Running: the 2026-11-21 breakdown is Closed.",
+    "Receipt lag is 1 working day (default). Overtime is allowed within policy limits but needs approval."
+  ],
+  "rationale": "Black tea, foil, 100 g boxes and shipper cartons are covered by stock, so WO-002 (100 g, due 12-15) can start 12-07 and finishes 12-10, on time. WO-001 (200 g, due 12-14) is short 21,000 printed 200 g boxes. The only open PO (PO/550) slipped to 12-15 and is usable from 12-16, so WO-001 cannot start until then and finishes 12-19, 5 days late. The late finish comes from the material, not capacity, and nothing in the capacity plan fixes it. An alternate filler (FIL-02) is slower and would not help. Overtime within the policy limits is already used in the schedule and needs approval. The real fix is expediting the boxes (a part shipment or another supplier) or agreeing a new ship date with the customer.",
+  "checker": {
+    "verdict": "pass",
+    "revisions_used": 0,
+    "issues": [
+      "[rule_check:qty_mismatch] Ceylon black tea BOP 100 g carton: work orders plan 33600 but the customer POs order 0",
+      "[rule_check:qty_mismatch] Ceylon black tea BOP 200 g carton: work orders plan 28800 but the customer POs order 0",
+      "The two rule_check qty_mismatch violations (medium severity) look like a mapping artefact. Intake left item_code null on both customer PO lines because SKU2059 and SKU2058 are buyer refs. The plan maps them to the 200 g and 100 g cartons, and the quantities match: 28,800 for LSM/PO/3403 and 33,600 for LSM/PO/8155. The due dates also match, 2026-12-14 and 2026-12-15. No revision is needed.",
+      "The shortage, supplier delay and late-order flags are consistent with the documents. WO-001 needs 29,088 printed 200 g boxes and 8,088 are on hand, so it is short 21,000. PO/550 slips to 12-15 and is usable from 12-16, which makes WO-001 finish 5 days late. The supplier delay is flagged once and not duplicated as a shortage.",
+      "Overtime is correctly flagged as needs_approval, not as a breach. It stays within HR-07 limits of 2 h/day and 12 h/week.",
+      "For the human: the customer requires at least 18 months of best-before life at shipment. The plan does not check this, and it cannot be checked from the documents because no finished-goods best-before is given. Quality should confirm it for both orders."
+    ],
+    "open_issues": []
+  }
+}

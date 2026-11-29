@@ -173,9 +173,16 @@ def expected_flags(state, master, plan, ctx):
                 f"{w['wo_id']} ({w['customer_po']}) finishes {w['finish_date']}, {w['days_late']} working day(s) after the due date {w['due_date']}.",
                 [src(po_file[w["customer_po"]], "delivery_date", w["due_date"], page=1)], True)
     if state["scenario"] == "S7":
-        add("capacity_overload", "high", "Three orders compete for the same sewing capacity; not all can meet their due dates even with policy overtime.",
+        # Required only when the key's plan still has a late order. When overtime within the
+        # policy absorbs the overload, nothing is left for a planner to act on (the overtime has
+        # its own needs_approval flag), so the flag is optional: raising it is not wrong.
+        late = any(w["is_late"] for w in plan["work_orders"])
+        add("capacity_overload", "high",
+            "Three orders compete for the same sewing capacity; not all can meet their due dates even with policy overtime."
+            if late else "Three orders compete for the same sewing capacity; policy overtime absorbs the load.",
             [src(f["capacity"], "units"), src(f["production_report"], "remaining_qty")] +
-            [src(po_file[o["po_no"]], "delivery_date", o["lines"][0]["due_date"], page=1) for o in state["orders"]], True)
+            [src(po_file[o["po_no"]], "delivery_date", o["lines"][0]["due_date"], page=1) for o in state["orders"]], True,
+            required=late)
     for cf in state["conflicts"]:
         if cf["kind"] == "qty_mismatch":
             add("conflict", "high", f"Customer PO {cf['po_no']} says {cf['customer_po_qty']:,} pcs but the sales order confirmation says "

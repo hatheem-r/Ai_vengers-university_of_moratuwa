@@ -1,0 +1,61 @@
+{
+  "run_id": "dev_B_S8_messy__M-H__r2__s1",
+  "status": "failed",
+  "plan_version": 0,
+  "error": {
+    "code": "schema_invalid",
+    "message": "SchemaRepairFailed: planner gave no usable final answer after 2 repair(s): work orders ['WO-001'] are not in schedule_tool run #2 (scheduled: []). Call schedule_tool with every work order, using the same wo_id values."
+  },
+  "updated_at": "2026-11-27T16:46:57.421143+05:30",
+  "metrics": {
+    "events": 49,
+    "llm_calls": 17,
+    "tool_calls": 3,
+    "tool_calls_by_tool": {
+      "mrp_tool": 1,
+      "schedule_tool": 2
+    },
+    "input_tokens": 166390,
+    "cached_input_tokens": 139023,
+    "output_tokens": 36161,
+    "tokens": 202551,
+    "cost_usd": 0.02289,
+    "cost_complete": true,
+    "llm_latency_ms": 144420,
+    "wall_seconds": 86.36,
+    "active_seconds": 86.36,
+    "handoffs": 1,
+    "revisions": 0,
+    "errors": 1,
+    "by_agent": {
+      "intake": {
+        "llm_calls": 12,
+        "input_tokens": 36860,
+        "output_tokens": 14438,
+        "cost_usd": 0.00776
+      },
+      "planner": {
+        "llm_calls": 5,
+        "input_tokens": 129530,
+        "output_tokens": 21723,
+        "cost_usd": 0.01513
+      }
+    },
+    "status": "failed"
+  },
+  "config": {
+    "mode": "multi_agent",
+    "model_profile": "haiku",
+    "auto_approve": true,
+    "budget": {
+      "max_llm_calls": 40,
+      "max_tokens": 600000,
+      "max_seconds": 600.0
+    },
+    "seed": 1,
+    "system_id": "M-H"
+  },
+  "system_id": "M-H",
+  "bundle_id": "dev_B_S8_messy",
+  "started_at": "2026-11-27T16:45:31.059940+05:30"
+}

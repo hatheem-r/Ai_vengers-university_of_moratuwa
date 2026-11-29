@@ -39,6 +39,8 @@ code in `project/`.
 | Review | Checker agent, at most 1 revision (enforced in code) | the agent calls `rule_check` itself; "revise once" is a prompt instruction, not enforced in code | The rule checks are the same code. Enforcing a limit inside one agent's loop would mean adding a mechanism the baseline doesn't otherwise have. |
 | `rule_check` input | the Checker passes the full plan | the agent passes its draft; the plan is assembled from its latest tool outputs exactly as for its final answer | Same checks on the same plan. |
 | Schema repair | Intake and Checker: one repair call each | repairs happen inside its loop | Same error message for the final answer. |
+| Tool arguments (Step C) | the Planner may leave mrp_tool / schedule_tool arguments out; `multi_agent/prefill.py` fills them from Intake's extractions with the rules the shared Planner prompt states | the agent writes every argument itself (strict tool schemas) | Only the multi-agent system has validated extractions to fill from: this is a benefit of the Intake step, and the rules are the same text both systems read. |
+| Flag pruning (Step C) | the Checker's `drop_flags` removes flags that ask no action (shortage, supplier delay, machine down, late work order, planted conflicts and breaches are protected in code), and due_date_risk on an on-time work order is always removed | the same Checker text tells the agent to leave such flags out of its final answer | Same rules; the multi-agent system has an independent reviewer that applies them, which is the thing being compared. |
 
 ## Not yet verified
 
